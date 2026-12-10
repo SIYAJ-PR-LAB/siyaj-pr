@@ -1,122 +1,192 @@
-/**
- * SIYAJ PR - Cloudflare Worker
- * Reads public YouTube comments through the official YouTube Data API v3.
- * Required Worker secrets/variables:
- *   YOUTUBE_API_KEY (Secret)
- *   ALLOWED_ORIGIN (Variable; exact GitHub Pages origin, e.g. https://USERNAME.github.io)
- */
-const corsHeaders = (origin, allowedOrigin) => ({
-  "Access-Control-Allow-Origin": allowedOrigin === "*" ? "*" : (origin === allowedOrigin ? origin : "null"),
-  "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-  "Access-Control-Allow-Headers": "Content-Type, X-Session-Id",
-  "Vary": "Origin",
-  "Content-Type": "application/json; charset=utf-8",
-});
-
-function json(data, status, headers) {
-  return new Response(JSON.stringify(data), { status, headers });
-}
-
-function getVideoId(rawUrl) {
-  let u;
-  try { u = new URL(rawUrl); } catch { return null; }
-  const host = u.hostname.toLowerCase().replace(/^www\./, "");
-  if (host === "youtu.be") return u.pathname.split("/").filter(Boolean)[0] || null;
-  if (!["youtube.com", "m.youtube.com", "youtube-nocookie.com"].includes(host)) return null;
-  if (u.pathname === "/watch") return u.searchParams.get("v");
-  const parts = u.pathname.split("/").filter(Boolean);
-  if (["shorts", "embed", "live"].includes(parts[0])) return parts[1] || null;
-  return null;
-}
-
 export default {
   async fetch(request, env) {
-    const origin = request.headers.get("Origin") || "";
-    const allowedOrigin = (env.ALLOWED_ORIGIN || "").trim();
-    const headers = corsHeaders(origin, allowedOrigin);
-    const url = new URL(request.url);
+    const allowedOrigin = env.ALLOWED_ORIGIN || "*";
+    const corsHeaders = {
+      "Access-Control-Allow-Origin": allowedOrigin,
+      "Access-Control-Allow-Methods": "GET, OPTIONS",
+      "Access-Control-Allow-Headers": "Content-Type"
+    };
 
     if (request.method === "OPTIONS") {
-      if (allowedOrigin && allowedOrigin !== "*" && origin !== allowedOrigin) {
-        return new Response(null, { status: 403 });
-      }
-      return new Response(null, { status: 204, headers });
+      return new Response(null, { status: 204, headers: corsHeaders });
     }
 
-    if (allowedOrigin && allowedOrigin !== "*" && origin !== allowedOrigin) {
-      return json({ error: "ORIGIN_NOT_ALLOWED", message: "هذا النطاق غير مسموح له باستخدام خدمة سِياج." }, 403, headers);
+    const urlObj = new URL(request.url);
+    const targetUrl = urlObj.searchParams.get("url");
+
+    if (urlObj.pathname === "/health") {
+      return jsonResponse({ ok: true, service: "siyaj-multi-source-worker" }, 200, corsHeaders);
     }
 
-    if (url.pathname === "/api/health" && request.method === "GET") {
-      return json({ ok: true, service: "SIYAJ YouTube comments API" }, 200, headers);
+    if (!targetUrl) {
+      return jsonResponse({ ok: false, error: "يرجى تمرير معامل url" }, 400, corsHeaders);
     }
 
-    if (url.pathname !== "/api/fetch-comments" || request.method !== "POST") {
-      return json({ error: "NOT_FOUND", message: "المسار غير موجود." }, 404, headers);
+    let parsedTarget;
+    try {
+      parsedTarget = new URL(targetUrl);
+    } catch {
+      return jsonResponse({ ok: false, error: "الرابط غير صالح" }, 400, corsHeaders);
     }
 
-    if (!env.YOUTUBE_API_KEY) {
-      return json({ error: "MISSING_API_KEY", message: "لم يتم إعداد مفتاح YouTube API في أسرار Worker." }, 500, headers);
+    if (!["http:", "https:"].includes(parsedTarget.protocol)) {
+      return jsonResponse({ ok: false, error: "يُسمح فقط بروابط http و https" }, 400, corsHeaders);
     }
 
-    let body;
-    try { body = await request.json(); }
-    catch { return json({ error: "INVALID_JSON", message: "تعذر قراءة الطلب." }, 400, headers); }
-
-    const videoId = getVideoId(String(body.url || "").trim());
-    if (!videoId || !/^[A-Za-z0-9_-]{11}$/.test(videoId)) {
-      return json({ error: "INVALID_YOUTUBE_URL", message: "أدخل رابط فيديو YouTube صالحاً." }, 400, headers);
+    const hostname = parsedTarget.hostname.toLowerCase();
+    if (hostname === "localhost" || hostname === "127.0.0.1" || hostname.endsWith(".local")) {
+      return jsonResponse({ ok: false, error: "لا يُسمح بالوصول إلى العناوين المحلية" }, 403, corsHeaders);
     }
-
-    const comments = [];
-    const seen = new Set();
-    let pageToken = "";
-    const maxPages = 10; // Up to 1,000 top-level comment threads per request.
 
     try {
-      for (let page = 0; page < maxPages; page++) {
-        const apiUrl = new URL("https://www.googleapis.com/youtube/v3/commentThreads");
-        apiUrl.searchParams.set("part", "snippet,replies");
-        apiUrl.searchParams.set("videoId", videoId);
-        apiUrl.searchParams.set("maxResults", "100");
-        apiUrl.searchParams.set("textFormat", "plainText");
-        apiUrl.searchParams.set("order", "relevance");
-        apiUrl.searchParams.set("key", env.YOUTUBE_API_KEY);
-        if (pageToken) apiUrl.searchParams.set("pageToken", pageToken);
-
-        const apiResponse = await fetch(apiUrl.toString());
-        const payload = await apiResponse.json().catch(() => ({}));
-        if (!apiResponse.ok) {
-          const apiReason = payload?.error?.errors?.[0]?.reason || "YOUTUBE_API_ERROR";
-          const apiMessage = payload?.error?.message || "فشل YouTube API في جلب التعليقات.";
-          const status = apiResponse.status === 404 ? 404 : (apiResponse.status === 403 ? 403 : 502);
-          return json({ error: apiReason, message: apiMessage }, status, headers);
+      // 1) مسار يوتيوب الرسمي
+      if (hostname.includes("youtube.com") || hostname === "youtu.be") {
+        const videoId = extractYouTubeId(parsedTarget);
+        if (!videoId) {
+          return jsonResponse({ ok: false, error: "تعذر استخراج معرّف فيديو YouTube" }, 400, corsHeaders);
+        }
+        if (!env.YOUTUBE_API_KEY) {
+          return jsonResponse({ ok: false, error: "مفتاح YOUTUBE_API_KEY غير مضبوط في Worker" }, 500, corsHeaders);
         }
 
-        for (const thread of (payload.items || [])) {
-          const top = thread?.snippet?.topLevelComment?.snippet?.textDisplay;
-          if (top) {
-            const clean = String(top).replace(/\s+/g, " ").trim();
-            if (clean && !seen.has(clean)) { seen.add(clean); comments.push(clean); }
-          }
-          for (const reply of (thread?.replies?.comments || [])) {
-            const text = reply?.snippet?.textDisplay;
-            if (text) {
-              const clean = String(text).replace(/\s+/g, " ").trim();
-              if (clean && !seen.has(clean)) { seen.add(clean); comments.push(clean); }
-            }
-          }
-        }
-        pageToken = payload.nextPageToken || "";
-        if (!pageToken) break;
+        const comments = await fetchYouTubeComments(videoId, env.YOUTUBE_API_KEY);
+        return jsonResponse({
+          ok: true,
+          source: "youtube",
+          videoId,
+          count: comments.length,
+          comments
+        }, 200, corsHeaders);
       }
 
-      if (!comments.length) {
-        return json({ error: "NO_COMMENTS", message: "لم يعثر YouTube API على تعليقات متاحة لهذا الفيديو. قد تكون التعليقات معطلة أو غير متاحة." }, 200, headers);
+      // 2) مسار المواقع والصفحات العامة المفتوحة
+      const response = await fetch(parsedTarget.toString(), {
+        headers: {
+          "User-Agent": "Mozilla/5.0 (compatible; SiyajAnalyzer/1.0)"
+        }
+      });
+
+      if (!response.ok) {
+        return jsonResponse({
+          ok: false,
+          error: `تعذر جلب الصفحة من الموقع (رمز الحالة: ${response.status})`
+        }, 502, corsHeaders);
       }
-      return json({ ok: true, videoId, count: comments.length, comments, source: "YouTube Data API v3" }, 200, headers);
-    } catch (error) {
-      return json({ error: "UPSTREAM_FAILURE", message: "تعذر الاتصال بخدمة YouTube حالياً." }, 502, headers);
+
+      const html = await response.text();
+      const extractedItems = extractTextBlocksFromHtml(html);
+
+      return jsonResponse({
+        ok: true,
+        source: "webpage",
+        url: parsedTarget.toString(),
+        count: extractedItems.length,
+        comments: extractedItems
+      }, 200, corsHeaders);
+
+    } catch (err) {
+      return jsonResponse({
+        ok: false,
+        error: err && err.message ? err.message : "حدث خطأ أثناء المعالجة"
+      }, 500, corsHeaders);
     }
   }
 };
+
+function jsonResponse(data, status, extraHeaders = {}) {
+  return new Response(JSON.stringify(data, null, 2), {
+    status,
+    headers: {
+      "Content-Type": "application/json; charset=utf-8",
+      ...extraHeaders
+    }
+  });
+}
+
+function extractYouTubeId(url) {
+  if (url.hostname === "youtu.be") {
+    return url.pathname.replace("/", "").trim() || null;
+  }
+  if (url.searchParams.get("v")) {
+    return url.searchParams.get("v").trim();
+  }
+  const parts = url.pathname.split("/").filter(Boolean);
+  const idx = parts.findIndex((p) => ["shorts", "embed", "v"].includes(p));
+  if (idx !== -1 && parts[idx + 1]) {
+    return parts[idx + 1].trim();
+  }
+  return null;
+}
+
+async function fetchYouTubeComments(videoId, apiKey) {
+  const allComments = [];
+  let pageToken = "";
+  let pages = 0;
+
+  while (pages < 10) {
+    const apiUrl = new URL("https://www.googleapis.com/youtube/v3/commentThreads");
+    apiUrl.searchParams.set("part", "snippet");
+    apiUrl.searchParams.set("videoId", videoId);
+    apiUrl.searchParams.set("maxResults", "100");
+    apiUrl.searchParams.set("textFormat", "plainText");
+    apiUrl.searchParams.set("key", apiKey);
+    if (pageToken) {
+      apiUrl.searchParams.set("pageToken", pageToken);
+    }
+
+    const res = await fetch(apiUrl.toString());
+    const data = await res.json();
+
+    if (!res.ok || data.error) {
+      throw new Error(data.error?.message || "فشل جلب تعليقات YouTube API");
+    }
+
+    for (const item of data.items || []) {
+      const top = item.snippet?.topLevelComment?.snippet;
+      if (top?.textDisplay) {
+        allComments.push({
+          author: top.authorDisplayName || "مستخدم",
+          text: top.textDisplay.trim(),
+          publishedAt: top.publishedAt || ""
+        });
+      }
+    }
+
+    pageToken = data.nextPageToken || "";
+    pages += 1;
+    if (!pageToken) break;
+  }
+
+  return allComments;
+}
+
+function extractTextBlocksFromHtml(html) {
+  const cleanedHtml = html
+    .replace(/<script[\s\S]*?<\/script>/gi, " ")
+    .replace(/<style[\s\S]*?<\/style>/gi, " ")
+    .replace(/<noscript[\s\S]*?<\/noscript>/gi, " ");
+
+  const blocks = [];
+  const matches = cleanedHtml.match(/<(p|li|article|blockquote|div)[^>]*>([\s\S]*?)<\/\1>/gi) || [];
+
+  for (const rawBlock of matches) {
+    const text = rawBlock
+      .replace(/<[^>]+>/g, " ")
+      .replace(/&nbsp;/gi, " ")
+      .replace(/&amp;/gi, "&")
+      .replace(/&quot;/gi, '"')
+      .replace(/&#39;/gi, "'")
+      .replace(/\s+/g, " ")
+      .trim();
+
+    if (text.length >= 15 && text.length <= 1500 && !blocks.includes(text)) {
+      blocks.push(text);
+    }
+    if (blocks.length >= 200) break;
+  }
+
+  return blocks.map((text, index) => ({
+    author: `مصدر_ويب_${index + 1}`,
+    text
+  }));
+}
