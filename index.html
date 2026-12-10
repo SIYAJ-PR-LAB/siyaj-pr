@@ -1,14 +1,725 @@
-<!DOCTYPE html>
+[10/12/2026 19:21] Tissemlal Abderrazak: <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <title>سِياج</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سِياج | منصة تحليل التعليقات والرأي العام</title>
+  <style>
+    body {
+      font-family: Tahoma, Arial, sans-serif;
+      background-color: #0d1526;
+      color: #ffffff;
+      margin: 0;
+      padding: 16px;
+      line-height: 1.6;
+    }
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+    .box {
+      background-color: #162238;
+      border: 1px solid #2b3f63;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .topbar {
+      overflow: hidden;
+    }
+    .title-area {
+      float: right;
+    }
+    .title-area h1 {
+      margin: 0;
+      font-size: 20px;
+      color: #facc15;
+    }
+    .title-area p {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+    .nav-area {
+      float: left;
+      margin-top: 4px;
+    }
+    .clear {
+      clear: both;
+    }
+    .col-half {
+      width: 48%;
+      float: right;
+      margin-left: 2%;
+      background-color: #1e2e4a;
+      border: 1px solid #324a73;
+      border-radius: 8px;
+      padding: 12px;
+      box-sizing: border-box;
+    }
+    .col-half.last {
+      margin-left: 0;
+    }
+    @media (max-width: 720px) {
+      .col-half {
+        width: 100%;
+        float: none;
+        margin-left: 0;
+        margin-bottom: 12px;
+      }
+      .title-area, .nav-area {
+        float: none;
+      }
+      .nav-area {
+        margin-top: 10px;
+      }
+    }
+    h2 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      color: #ffffff;
+    }
+    h3 {
+      margin: 0 0 10px;
+      font-size: 14px;
+      color: #facc15;
+    }
+    .sub {
+      margin: 0 0 12px;
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+    .field {
+      margin-bottom: 10px;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 4px;
+      color: #e2e8f0;
+    }
+    input[type="text"],
+    input[type="url"],
+    select,
+    textarea {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: 1px solid #475569;
+      background-color: #0b1220;
+      color: #ffffff;
+      font-family: Tahoma, Arial, sans-serif;
+      font-size: 13px;
+    }
+    textarea {
+      min-height: 140px;
+    }
+    button {
+      padding: 8px 14px;
+      border-radius: 6px;
+      border: none;
+      font-family: Tahoma, Arial, sans-serif;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-left: 6px;
+      margin-bottom: 6px;
+    }
+    .btn-gold {
+      background-color: #eab308;
+      color: #0f172a;
+    }
+    .btn-blue {
+      background-color: #2563eb;
+      color: #ffffff;
+    }
+    .btn-gray {
+      background-color: #334155;
+      color: #ffffff;
+    }
+    .status {
+      margin-top: 8px;
+      font-size: 13px;
+      color: #38bdf8;
+    }
+    .banner {
+      background-color: #172554;
+      border: 1px solid #3b82f6;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      display: none;
+    }
+    .stats-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 14px;
+    }
+    .stats-table td {
+      background-color: #1e2e4a;
+      border: 1px solid #334155;
+      padding: 10px;
+      text-align: center;
+      width: 20%;
+    }
+    .stat-num {
+      display: block;
+      font-size: 20px;
+      font-weight: bold;
+      color: #facc15;
+      margin-top: 4px;
+    }
+    .tag {
+      display: inline-block;
+      background-color: #1e293b;
+      border: 1px solid #475569;
+      border-radius: 14px;
+      padding: 3px 9px;
+      font-size: 12px;
+      margin: 2px;
+    }
+    .comment-row {
+      background-color: #1e2e4a;
+      border: 1px solid #334155;
+[10/12/2026 19:21] Tissemlal Abderrazak: border-radius: 6px;
+      padding: 8px 10px;
+      margin-bottom: 6px;
+      font-size: 13px;
+    }
+    .badge {
+      float: left;
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: bold;
+      background-color: #334155;
+      color: #ffffff;
+    }
+    .preview-box {
+      background-color: #0b1220;
+      border: 1px solid #334155;
+      border-radius: 6px;
+      padding: 10px;
+      margin-top: 10px;
+      font-size: 13px;
+      display: none;
+    }
+  </style>
 </head>
-<body style="background:#0d1526; color:#ffffff; font-family:Tahoma,Arial,sans-serif; padding:20px;">
-  <h1>منصة سِياج (Siyaj PR)</h1>
-  <p>إذا ظهرت هذه الجملة بوضوح فالموقع يعمل والمشكلة كانت في تنسيق أو كود النسخة السابقة.</p>
-  <textarea id="txt" rows="5" cols="50" placeholder="اكتب أو الصق تعليقاً هنا للتجربة..."></textarea><br><br>
-  <button onclick="document.getElementById('out').innerText = 'تم استلام: ' + document.getElementById('txt').value;">تجربة الزر</button>
-  <p id="out"></p>
+<body>
+  <div class="wrap">
+    <div class="box topbar">
+      <div class="title-area">
+        <h1>منصة سِياج (Siyaj PR)</h1>
+        <p>إدارة السياق وتحليل التعليقات عبر جميع المنصات والمواقع</p>
+      </div>
+      <div class="nav-area">
+        <button type="button" class="btn-gold" onclick="goSec('sec-init')">1. البيانات الأولية</button>
+        <button type="button" class="btn-blue" onclick="goSec('sec-import')">2. استيراد التعليقات</button>
+        <button type="button" class="btn-gray" onclick="goSec('sec-results')">3. لوحة التحليل</button>
+      </div>
+      <div class="clear"></div>
+    </div>
+
+    <div id="contextBanner" class="banner"></div>
+
+    <div id="sec-init" class="box">
+      <h2>البيانات الأولية للمشروع (بيانات المدير وبيانات المستخدم)</h2>
+      <p class="sub">أدخل بيانات المدير والجهة أو المستخدم واحفظها محلياً.</p>
+
+      <div class="col-half">
+        <h3>بيانات المدير</h3>
+        <div class="field">
+          <label for="adminName">اسم المدير / المسؤول</label>
+          <input id="adminName" type="text" placeholder="مثال: مسؤول العلاقات العامة" />
+        </div>
+        <div class="field">
+          <label for="adminRole">الصفة أو الدور الوظيفي</label>
+          <input id="adminRole" type="text" placeholder="مثال: مدير الاتصال والتحليل" />
+        </div>
+        <div class="field">
+          <label for="adminOrg">المؤسسة أو القسم</label>
+          <input id="adminOrg" type="text" placeholder="مثال: وحدة التواصل والإعلام" />
+        </div>
+      </div>
+
+      <div class="col-half last">
+        <h3>بيانات المستخدم والجهة المستهدفة</h3>
+        <div class="field">
+          <label for="userName">اسم المستخدم أو الحساب</label>
+          <input id="userName" type="text" placeholder="مثال: محلل المحتوى / صفحة العلامة" />
+        </div>
+        <div class="field">
+          <label for="userPlatform">المنصة أو الموقع الأساسي</label>
+          <select id="userPlatform">
+            <option value="جميع المنصات">جميع المنصات والمواقع</option>
+            <option value="يوتيوب">يوتيوب (YouTube)</option>
+            <option value="فيسبوك">فيسبوك (Facebook)</option>
+            <option value="تيك توك">تيك توك (TikTok)</option>
+            <option value="إنستغرام">إنستغرام (Instagram)</option>
+            <option value="موقع إلكتروني">موقع إلكتروني مفتوح</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="userTopic">موضوع الحملة أو المحتوى المحلَّل</label>
+          <input id="userTopic" type="text" placeholder="مثال: تفاعل الجمهور مع الإطلاق الأخير" />
+        </div>
+      </div>
+      <div class="clear"></div>
+
+      <div style="margin-top: 10px;">
+        <button type="button" class="btn-gold" onclick="saveProfile()">حفظ البيانات والانتقال إلى الاستيراد</button>
+        <button type="button" class="btn-blue" onclick="goSec('sec-import')">متابعة مباشرة إلى التعليقات</button>
+        <button type="button" class="btn-gray" onclick="clearProfile()">مسح البيانات الأولية</button>
+      </div>
+      <div id="profileStatus" class="status"></div>
+    </div>
+
+    <div id="sec-import" class="box">
+      <h2>استيراد ولصق التعليقات (جميع المنصات والمواقع)</h2>
+      <p class="sub">الصق التعليقات أو ارفع ملف TXT / CSV أو اجلبها عبر الخادم ثم جهّزها للتحليل.</p>
+
+      <div class="field">
+[10/12/2026 19:21] Tissemlal Abderrazak: <label for="sourceUrlInput">رابط فيديو أو صفحة للجلب عبر الخادم (اختياري)</label>
+        <input id="sourceUrlInput" type="url" placeholder="https://www.youtube.com/watch?v=... أو رابط صفحة" />
+        <div style="margin-top: 6px;">
+          <button type="button" class="btn-blue" onclick="fetchViaWorker()">جلب عبر الخادم</button>
+          <button type="button" class="btn-gray" onclick="copyConsoleCode()">نسخ كود سحب Console</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="fileInput">رفع ملف (TXT / CSV)</label>
+        <input id="fileInput" type="file" accept=".txt,.csv,text/plain,text/csv" onchange="handleFile(event)" />
+        <span id="fileNameLabel" class="sub">لم يتم اختيار ملف</span>
+      </div>
+
+      <div class="field">
+        <label>
+          <input id="cleanDuplicates" type="checkbox" checked="checked" />
+          تنظيف الزوائد والتكرارات تلقائياً
+        </label>
+      </div>
+
+      <div class="field">
+        <textarea id="commentsInput" placeholder="الصق التعليقات هنا (تعليق في كل سطر)..."></textarea>
+      </div>
+
+      <div>
+        <button type="button" class="btn-gold" onclick="prepareComments()">تجهيز التعليقات للتحليل</button>
+        <button type="button" class="btn-gray" onclick="clearComments()">مسح</button>
+      </div>
+
+      <div id="importStatus" class="status">جاهز لاستقبال التعليقات — الخادم متصل</div>
+
+      <div id="previewBox" class="preview-box">
+        <strong>معاينة أولية للتعليقات المستخرجة:</strong>
+        <ul id="previewList"></ul>
+      </div>
+    </div>
+
+    <div id="sec-results" class="box">
+      <h2>لوحة التحليل والتصنيف الفوري</h2>
+      <p class="sub">نتائج تصنيف التعليقات حسب الاتجاه والاستفسارات والكلمات الأكثر تداولاً.</p>
+
+      <div style="margin-bottom: 10px;">
+        <button type="button" class="btn-gray" onclick="exportCsv()">تصدير النتائج CSV</button>
+      </div>
+
+      <table class="stats-table">
+        <tr>
+          <td>إجمالي التعليقات<span id="statTotal" class="stat-num">0</span></td>
+          <td>إيجابي<span id="statPos" class="stat-num">0%</span></td>
+          <td>سلبي<span id="statNeg" class="stat-num">0%</span></td>
+          <td>استفسار<span id="statAsk" class="stat-num">0%</span></td>
+          <td>محايد<span id="statNeu" class="stat-num">0%</span></td>
+        </tr>
+      </table>
+
+      <div class="field">
+        <label>أبرز الكلمات المتكررة:</label>
+        <div id="topKeywords"><span class="tag">لا توجد بيانات محللة بعد</span></div>
+      </div>
+
+      <div style="margin-bottom: 10px;">
+        <button type="button" class="btn-gold" onclick="setFilter('all')">الكل</button>
+        <button type="button" class="btn-gray" onclick="setFilter('positive')">إيجابي</button>
+        <button type="button" class="btn-gray" onclick="setFilter('negative')">سلبي</button>
+        <button type="button" class="btn-gray" onclick="setFilter('question')">استفسار</button>
+        <button type="button" class="btn-gray" onclick="setFilter('neutral')">محايد</button>
+      </div>
+
+      <div id="commentList">
+        <div class="comment-row">قم بتجهيز التعليقات في القسم السابق لعرض نتائج التحليل هنا.</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    var WORKER_URL = "https://siyaj-worker.tissemlalabdou5.workers.dev";
+    var PROFILE_KEY = "siyaj_pr_profile_v1";
+
+    var POS_WORDS = ["ممتاز", "رائع", "جميل", "شكرا", "شكراً", "بالتوفيق", "أحسن", "احسن", "مفيد", "قوي", "مبدع", "سريع", "حب", "أحب", "تمام", "عظيم", "good", "great", "awesome", "love", "nice", "best"];
+    var NEG_WORDS = ["سيء", "سيئ", "رديء", "ضعيف", "مشكلة", "بطيء", "يتوقف", "فشل", "غالي", "مزعج", "للأسف", "للاسف", "تأخير", "تاخير", "سوء", "bad", "poor", "slow", "bug", "issue", "terrible", "worst"];
+
+    var CONSOLE_SNIPPET = "(function(){var nodes=document.querySelectorAll('[data-testid*=\"comment\"],[aria-label*=\"Comment\"],[aria-label*=\"تعليق\"],.comment-body,.comment-text,article p,span[dir=\"auto\"]');var arr=[];var seen={};for(var i=0;i<nodes.length;i++){var t=(nodes[i].innerText||'').replace(/\\s+/g,'
+[10/12/2026 19:21] Tissemlal Abderrazak: ').trim();if(t.length>=4&&t.length<=600&&!seen[t]){seen[t]=1;arr.push(t);}}var out=arr.join('\\n');if(navigator.clipboard&&out){navigator.clipboard.writeText(out);}console.log(out);return arr;})();";
+
+    var analyzedItems = [];
+    var currentFilter = "all";
+
+    function byId(id) {
+      return document.getElementById(id);
+    }
+
+    function esc(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function goSec(id) {
+      var el = byId(id);
+      if (el && el.scrollIntoView) {
+        el.scrollIntoView({ behavior: "smooth" });
+      }
+    }
+
+    function getProfile() {
+      try {
+        return JSON.parse(localStorage.getItem(PROFILE_KEY) || "{}");
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function renderContextBanner() {
+      var p = getProfile();
+      var parts = [];
+      if (p.adminName) parts.push("المدير: " + p.adminName + (p.adminRole ? " (" + p.adminRole + ")" : ""));
+      if (p.userName) parts.push("المستخدم: " + p.userName);
+      if (p.userPlatform) parts.push("المنصة: " + p.userPlatform);
+      if (p.userTopic) parts.push("الموضوع: " + p.userTopic);
+
+      var banner = byId("contextBanner");
+      if (parts.length > 0) {
+        banner.style.display = "block";
+        banner.innerHTML = "السياق النشط — " + esc(parts.join(" | "));
+      } else {
+        banner.style.display = "none";
+      }
+    }
+
+    function loadProfileToForm() {
+      var p = getProfile();
+      byId("adminName").value = p.adminName || "";
+      byId("adminRole").value = p.adminRole || "";
+      byId("adminOrg").value = p.adminOrg || "";
+      byId("userName").value = p.userName || "";
+      byId("userPlatform").value = p.userPlatform || "جميع المنصات";
+      byId("userTopic").value = p.userTopic || "";
+      renderContextBanner();
+    }
+
+    function saveProfile() {
+      var data = {
+        adminName: byId("adminName").value.replace(/^\s+|\s+$/g, ""),
+        adminRole: byId("adminRole").value.replace(/^\s+|\s+$/g, ""),
+        adminOrg: byId("adminOrg").value.replace(/^\s+|\s+$/g, ""),
+        userName: byId("userName").value.replace(/^\s+|\s+$/g, ""),
+        userPlatform: byId("userPlatform").value,
+        userTopic: byId("userTopic").value.replace(/^\s+|\s+$/g, "")
+      };
+      try {
+        localStorage.setItem(PROFILE_KEY, JSON.stringify(data));
+      } catch (e) {}
+      renderContextBanner();
+      byId("profileStatus").innerHTML = "تم حفظ البيانات الأولية بنجاح.";
+      goSec("sec-import");
+    }
+
+    function clearProfile() {
+      try {
+        localStorage.removeItem(PROFILE_KEY);
+      } catch (e) {}
+      byId("adminName").value = "";
+      byId("adminRole").value = "";
+      byId("adminOrg").value = "";
+      byId("userName").value = "";
+      byId("userPlatform").value = "جميع المنصات";
+      byId("userTopic").value = "";
+      renderContextBanner();
+      byId("profileStatus").innerHTML = "تم مسح البيانات الأولية المحفوظة.";
+    }
+
+    function copyConsoleCode() {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(CONSOLE_SNIPPET).then(function () {
+          byId("importStatus").innerHTML = "تم نسخ كود سحب Console؛ الصقه في Console المتصفح داخل صفحة التعليقات.";
+        }, function () {
+          byId("importStatus").innerHTML = "تعذر النسخ التلقائي؛ افتح Console والصق الكود يدوياً.";
+        });
+      } else {
+        byId("importStatus").innerHTML = "تعذر النسخ التلقائي؛ افتح Console والصق الكود يدوياً.";
+      }
+    }
+
+    function fetchViaWorker() {
+      var targetUrl = byId("sourceUrlInput").value.replace(/^\s+|\s+$/g, "");
+      if (!targetUrl) {
+        byId("importStatus").innerHTML = "أدخل رابطاً أولاً لاستخدام الجلب عبر الخادم.";
+[10/12/2026 19:21] Tissemlal Abderrazak: return;
+      }
+      byId("importStatus").innerHTML = "جاري الاتصال بالخادم وجلب البيانات...";
+      fetch(WORKER_URL + "?url=" + encodeURIComponent(targetUrl))
+        .then(function (res) { return res.json(); })
+        .then(function (data) {
+          var extracted = [];
+          if (data && data.comments && data.comments.length) {
+            extracted = data.comments;
+          } else if (data && typeof data.text === "string") {
+            extracted = data.text.split(/\r?\n/);
+          }
+          var clean = [];
+          for (var i = 0; i < extracted.length; i++) {
+            var line = String(extracted[i] || "").replace(/^\s+|\s+$/g, "");
+            if (line) clean.push(line);
+          }
+          if (clean.length > 0) {
+            byId("commentsInput").value = clean.join("\n");
+            byId("importStatus").innerHTML = "تم جلب " + clean.length + " سطراً بنجاح عبر الخادم.";
+          } else {
+            byId("importStatus").innerHTML = "تم الاتصال بالخادم ولم يتم العثور على تعليقات مباشرة؛ يمكنك لصقها يدوياً.";
+          }
+        })
+        .catch(function () {
+          byId("importStatus").innerHTML = "تعذر الجلب التلقائي من هذا الرابط؛ يمكنك لصق التعليقات مباشرة في المربع.";
+        });
+    }
+
+    function handleFile(e) {
+      var files = e.target && e.target.files;
+      var file = files && files[0];
+      if (!file) return;
+      byId("fileNameLabel").innerHTML = esc(file.name);
+      var reader = new FileReader();
+      reader.onload = function (ev) {
+        var text = String(ev.target.result || "");
+        var rawLines = text.split(/\r?\n/);
+        var lines = [];
+        for (var i = 0; i < rawLines.length; i++) {
+          var l = rawLines[i].replace(/^"|"$/g, "").replace(/^\s+|\s+$/g, "");
+          if (l) lines.push(l);
+        }
+        byId("commentsInput").value = lines.join("\n");
+        byId("importStatus").innerHTML = "تم تحميل " + lines.length + " سطراً من الملف " + esc(file.name) + ".";
+      };
+      reader.readAsText(file);
+    }
+
+    function classifyComment(text) {
+      var lower = text.toLowerCase();
+      var trimmed = text.replace(/^\s+|\s+$/g, "");
+      if (text.indexOf("؟") !== -1  text.indexOf("?") !== -1  /^(كم|كيف|لماذا|متى|أين|اين|هل|ما|ماذا|what|how|why|when|where|who)\b/i.test(trimmed)) {
+        return "question";
+      }
+      var posHits = 0;
+      var negHits = 0;
+      for (var i = 0; i < POS_WORDS.length; i++) {
+        if (lower.indexOf(POS_WORDS[i].toLowerCase()) !== -1) posHits++;
+      }
+      for (var j = 0; j < NEG_WORDS.length; j++) {
+        if (lower.indexOf(NEG_WORDS[j].toLowerCase()) !== -1) negHits++;
+      }
+      if (posHits > negHits) return "positive";
+      if (negHits > posHits) return "negative";
+      return "neutral";
+    }
+
+    function labelName(type) {
+      if (type === "positive") return "إيجابي";
+      if (type === "negative") return "سلبي";
+      if (type === "question") return "استفسار";
+      return "محايد";
+    }
+
+    function extractTopKeywords(texts) {
+      var stop = {
+        "في": 1, "من": 1, "على": 1, "الى": 1, "إلى": 1, "عن": 1, "مع": 1,
+        "هذا": 1, "هذه": 1, "ذلك": 1, "التي": 1, "الذي": 1, "كان": 1, "كانت": 1,
+        "ما": 1, "لا": 1, "لم": 1, "لن": 1, "يا": 1, "كل": 1, "قد": 1, "هو": 1,
+        "هي": 1, "هم": 1, "او": 1, "أو": 1, "ثم": 1, "بعد": 1, "قبل": 1,
+        "جدا": 1, "جداً": 1, "the": 1, "and": 1, "for": 1, "with": 1, "that": 1,
+        "this": 1, "is": 1, "are": 1, "to": 1, "of": 1, "in": 1
+      };
+      var freq = {};
+      for (var i = 0; i < texts.length; i++) {
+        var cleaned = String(texts[i] || "").replace(/[.,!?;:؟،"'()\[\]{}\/\\|@#$%^&*+=~`<>_-]+/g, " ");
+        var words = cleaned.split(/\s+/);
+        for (var j = 0; j < words.length; j++) {
+          var w = words[j].replace(/^\s+|\s+$/g, "").toLowerCase();
+[10/12/2026 19:21] Tissemlal Abderrazak: if (w.length >= 2 && !stop[w]) {
+            freq[w] = (freq[w] || 0) + 1;
+          }
+        }
+      }
+      var list = [];
+      for (var k in freq) {
+        if (freq.hasOwnProperty(k)) {
+          list.push([k, freq[k]]);
+        }
+      }
+      list.sort(function (a, b) { return b[1] - a[1]; });
+      return list.slice(0, 8);
+    }
+
+    function renderAnalysis() {
+      var total = analyzedItems.length;
+      if (!total) {
+        byId("statTotal").innerHTML = "0";
+        byId("statPos").innerHTML = "0%";
+        byId("statNeg").innerHTML = "0%";
+        byId("statAsk").innerHTML = "0%";
+        byId("statNeu").innerHTML = "0%";
+        byId("topKeywords").innerHTML = '<span class="tag">لا توجد بيانات محللة بعد</span>';
+        byId("commentList").innerHTML = '<div class="comment-row">قم بتجهيز التعليقات في القسم السابق لعرض نتائج التحليل هنا.</div>';
+        return;
+      }
+
+      var counts = { positive: 0, negative: 0, question: 0, neutral: 0 };
+      var texts = [];
+      for (var i = 0; i < analyzedItems.length; i++) {
+        var t = analyzedItems[i].type;
+        counts[t] = (counts[t] || 0) + 1;
+        texts.push(analyzedItems[i].text);
+      }
+
+      var pct = function (n) { return Math.round((n / total) * 100) + "%"; };
+      byId("statTotal").innerHTML = String(total);
+      byId("statPos").innerHTML = pct(counts.positive);
+      byId("statNeg").innerHTML = pct(counts.negative);
+      byId("statAsk").innerHTML = pct(counts.question);
+      byId("statNeu").innerHTML = pct(counts.neutral);
+
+      var kw = extractTopKeywords(texts);
+      if (kw.length > 0) {
+        var kwHtml = "";
+        for (var k = 0; k < kw.length; k++) {
+          kwHtml += '<span class="tag">' + esc(kw[k][0]) + " (" + kw[k][1] + ")</span>";
+        }
+        byId("topKeywords").innerHTML = kwHtml;
+      } else {
+        byId("topKeywords").innerHTML = '<span class="tag">لا توجد كلمات بارزة</span>';
+      }
+
+      var listHtml = "";
+      var shown = 0;
+      for (var m = 0; m < analyzedItems.length; m++) {
+        var item = analyzedItems[m];
+        if (currentFilter === "all" || item.type === currentFilter) {
+          shown++;
+          listHtml += '<div class="comment-row"><span class="badge">' + esc(labelName(item.type)) + '</span>' + esc(item.text) + '<div class="clear"></div></div>';
+        }
+      }
+      if (shown === 0) {
+        listHtml = '<div class="comment-row">لا توجد تعليقات ضمن هذا التصنيف.</div>';
+      }
+      byId("commentList").innerHTML = listHtml;
+    }
+
+    function prepareComments() {
+      var raw = byId("commentsInput").value.split(/\r?\n/);
+      var dedup = byId("cleanDuplicates").checked;
+      var lines = [];
+      var seen = {};
+      for (var i = 0; i < raw.length; i++) {
+        var line = raw[i].replace(/\s+/g, " ").replace(/^\s+|\s+$/g, "");
+        if (!line) continue;
+        if (dedup) {
+          if (seen[line]) continue;
+          seen[line] = 1;
+        }
+        lines.push(line);
+      }
+
+      if (lines.length === 0) {
+        byId("importStatus").innerHTML = "يرجى لصق تعليقات أو رفع ملف قبل التجهيز.";
+        byId("previewBox").style.display = "none";
+        return;
+      }
+
+      byId("importStatus").innerHTML = "تم تجهيز " + lines.length + " تعليقاً بنجاح.";
+      byId("previewBox").style.display = "block";
+      var prevHtml = "";
+      var limit = lines.length < 10 ? lines.length : 10;
+      for (var j = 0; j < limit; j++) {
+        prevHtml += "<li>" + esc(lines[j]) + "</li>";
+      }
+      byId("previewList").innerHTML = prevHtml;
+
+      analyzedItems = [];
+      for (var x = 0; x < lines.length; x++) {
+        analyzedItems.push({
+          text: lines[x],
+          type: classifyComment(lines[x])
+        });
+      }
+      renderAnalysis();
+    }
+
+    function clearComments() {
+[10/12/2026 19:21] Tissemlal Abderrazak: byId("commentsInput").value = "";
+      byId("fileInput").value = "";
+      byId("fileNameLabel").innerHTML = "لم يتم اختيار ملف";
+      byId("previewBox").style.display = "none";
+      byId("previewList").innerHTML = "";
+      byId("importStatus").innerHTML = "جاهز لاستقبال التعليقات — الخادم متصل";
+      analyzedItems = [];
+      renderAnalysis();
+    }
+
+    function setFilter(f) {
+      currentFilter = f;
+      renderAnalysis();
+    }
+
+    function exportCsv() {
+      if (!analyzedItems.length) return;
+      var p = getProfile();
+      var rows = [["المدير", "المستخدم", "المنصة", "التعليق", "التصنيف"]];
+      for (var i = 0; i < analyzedItems.length; i++) {
+        var item = analyzedItems[i];
+        rows.push([
+          p.adminName || "",
+          p.userName || "",
+          p.userPlatform || "",
+          item.text,
+          labelName(item.type)
+        ]);
+      }
+      var csvLines = [];
+      for (var r = 0; r < rows.length; r++) {
+        var cells = [];
+        for (var c = 0; c < rows[r].length; c++) {
+          cells.push('"' + String(rows[r][c]).replace(/"/g, '""') + '"');
+        }
+        csvLines.push(cells.join(","));
+      }
+      var csvContent = "\uFEFF" + csvLines.join("\n");
+      var blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = "siyaj-pr-analysis.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    loadProfileToForm();
+  </script>
 </body>
 </html>
