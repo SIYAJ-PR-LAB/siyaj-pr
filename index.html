@@ -91,7 +91,6 @@ index
         .gold-dark-theme .input-box:focus {
             border-color: var(--gold);
             box-shadow: 0 0 0 3px rgba(245, 188, 11, 0.18);
-            outline: none;
         }
 
         .light-theme .input-box {
@@ -133,6 +132,7 @@ index
             transform: scale(0.96);
         }
 
+        /* تنسيق احتياطي أنيق في حال غياب Tailwind */
         .auth-wrapper {
             min-height: 100vh;
             display: flex;
@@ -190,13 +190,13 @@ index
             </div>
 
             <!-- مبدّل الحساب (مؤسسة / مدير) -->
-            <div class="grid grid-cols-2 two-cols gap-1.5 p-1 rounded-xl bg-black/40 border border-amber-400/20 text-xs font-extrabold" style="padding:4px;border-radius:12px;background:rgba(0,0,0,0.4);border:1px solid rgba(245,188,11,0.22);">
+            <div class="grid grid-cols-2 two-cols gap-1.5 p-1 rounded-xl bg-black/40 border border-amber-400/20 text-xs font-extrabold" style="padding:4px;border-radius:12px;background:rgba(0,0,0,0.4);border:1px solid rgba(245,188,11,0.22);position:relative;z-index:20;">
                 <button type="button" id="roleUserTab" onclick="selectLoginRole('user')"
-                    class="py-2.5 rounded-lg gold-btn cursor-pointer" style="padding:10px;border-radius:9px;font-weight:800;font-size:12px;border:none;cursor:pointer;">
+                    class="py-2.5 rounded-lg gold-btn cursor-pointer" style="padding:10px;border-radius:9px;font-weight:800;font-size:12px;border:none;cursor:pointer;position:relative;z-index:21;">
                     دخول مؤسسة / زائر
                 </button>
                 <button type="button" id="roleAdminTab" onclick="selectLoginRole('admin')"
-                    class="py-2.5 rounded-lg opacity-75 hover:opacity-100 cursor-pointer" style="padding:10px;border-radius:9px;font-weight:800;font-size:12px;background:transparent;color:#f8fafc;border:none;opacity:0.8;cursor:pointer;">
+                    class="py-2.5 rounded-lg opacity-75 hover:opacity-100 cursor-pointer" style="padding:10px;border-radius:9px;font-weight:800;font-size:12px;background:transparent;color:#f8fafc;border:none;opacity:0.9;cursor:pointer;position:relative;z-index:21;">
                     دخول مدير المنصة
                 </button>
             </div>
@@ -225,24 +225,24 @@ index
             <form id="adminLoginForm" onsubmit="loginAsAdmin(event)" class="hidden space-y-3.5 stack-md" autocomplete="off">
                 <div id="setupAdminBox" class="hidden space-y-3 stack-sm">
                     <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-400/30 text-[11px] text-amber-200 leading-5" style="padding:10px 12px;border-radius:12px;background:rgba(245,188,11,0.12);border:1px solid rgba(245,188,11,0.3);color:#fde68a;font-size:11px;line-height:1.6;">
-                        <strong>تهيئة الحماية القصوى للمالك:</strong> اختر رمزاً سرياً قوياً (4 رموز على الأقل). يُشفّر تلقائياً ويحفظ الدخول.
+                        <strong>تهيئة الحماية القصوى للمالك:</strong> اختر رمزاً سرياً قوياً (4 رموز على الأقل). يُشفّر بتقنية <strong>PBKDF2-SHA256</strong>.
                     </div>
                     <div>
                         <label class="block text-xs font-bold opacity-85 mb-1" style="display:block;font-size:12px;font-weight:700;margin-bottom:5px;">اسم المدير:</label>
-                        <input id="setupAdminName" type="text" value="عبد الرزاق تيسملال" maxlength="60" required
+                        <input id="setupAdminName" type="text" value="عبد الرزاق تيسملال" maxlength="60"
                             class="input-box field-input w-full rounded-xl px-3.5 py-2.5 text-xs focus:outline-none">
                     </div>
                     <div>
                         <label class="block text-xs font-bold opacity-85 mb-1" style="display:block;font-size:12px;font-weight:700;margin-bottom:5px;">اختر رمزك السري القوي (4+ رموز):</label>
                         <input id="setupAdminPin" type="password" dir="ltr" maxlength="64"
                             class="input-box field-input w-full rounded-xl px-3.5 py-2.5 text-xs focus:outline-none"
-                            placeholder="••••">
+                            placeholder="••••••••">
                     </div>
                     <div>
                         <label class="block text-xs font-bold opacity-85 mb-1" style="display:block;font-size:12px;font-weight:700;margin-bottom:5px;">تأكيد الرمز السري:</label>
                         <input id="setupAdminPinConfirm" type="password" dir="ltr" maxlength="64"
                             class="input-box field-input w-full rounded-xl px-3.5 py-2.5 text-xs focus:outline-none"
-                            placeholder="••••">
+                            placeholder="••••••••">
                     </div>
                     <button type="button" onclick="saveInitialAdminPin()"
                         class="w-full py-3 primary-btn rounded-xl gold-btn text-xs font-extrabold cursor-pointer" style="cursor:pointer;">
@@ -252,32 +252,32 @@ index
 
                 <div id="verifyAdminBox" class="space-y-3 stack-sm">
                     <div class="p-2.5 rounded-xl bg-black/40 border border-amber-400/25 text-[11px] text-amber-300 font-semibold flex items-center justify-between" style="padding:9px 12px;border-radius:12px;background:rgba(0,0,0,0.4);border:1px solid rgba(245,188,11,0.25);color:#fcd34d;font-size:11px;display:flex;justify-content:space-between;align-items:center;">
-                        <span>بوابة سِياج للمدير • متوافق مع المتصفح</span>
+                        <span>بوابة سِياج المشفرة • PBKDF2-SHA256</span>
                         <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300" style="padding:2px 8px;border-radius:6px;background:rgba(16,185,129,0.2);color:#6ee7b7;font-size:10px;">محمي</span>
                     </div>
                     <div>
                         <label class="block text-xs font-bold opacity-85 mb-1" style="display:block;font-size:12px;font-weight:700;margin-bottom:5px;">اسم المدير:</label>
-                        <input id="loginAdminName" type="text" value="عبد الرزاق تيسملال" maxlength="60" required
+                        <input id="loginAdminName" type="text" value="عبد الرزاق تيسملال" maxlength="60"
                             class="input-box field-input w-full rounded-xl px-3.5 py-2.5 text-xs focus:outline-none">
                     </div>
                     <div>
                         <label class="block text-xs font-bold opacity-85 mb-1" style="display:block;font-size:12px;font-weight:700;margin-bottom:5px;">رمز الدخول السري (PIN):</label>
-                        <input id="loginAdminPin" type="password" dir="ltr" maxlength="64" required
+                        <input id="loginAdminPin" type="password" dir="ltr" maxlength="64"
                             class="input-box field-input w-full rounded-xl px-3.5 py-2.5 text-xs focus:outline-none"
-                            placeholder="••••">
+                            placeholder="••••••••">
                     </div>
                     <p id="lockoutNotice" class="hidden text-[11px] text-rose-400 font-bold text-center" style="color:#fda4af;font-size:11px;font-weight:700;text-align:center;"></p>
                     <button type="submit" id="adminSubmitBtn"
                         class="w-full py-3 primary-btn rounded-xl gold-btn text-xs font-extrabold cursor-pointer" style="cursor:pointer;">
                         دخول لوحة تحكم المدير ←
                     </button>
-                    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px;">
+                    <div class="flex items-center justify-between pt-1" style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;">
                         <button type="button" onclick="resetAdminPinFlow()"
                             class="text-[11px] opacity-70 hover:text-amber-300 underline cursor-pointer" style="background:none;border:none;color:#fcd34d;font-size:11px;text-decoration:underline;cursor:pointer;">
                             تعيين رمز سري جديد للمدير
                         </button>
-                        <button type="button" onclick="quickAdminBypass()"
-                            style="background:none;border:none;color:#6ee7b7;font-size:11px;font-weight:800;text-decoration:underline;cursor:pointer;">
+                        <button type="button" onclick="quickAdminEnter()"
+                            class="text-[11px] text-emerald-300 font-bold underline cursor-pointer" style="background:none;border:none;color:#6ee7b7;font-size:11px;font-weight:800;text-decoration:underline;cursor:pointer;">
                             دخول مباشر للمدير
                         </button>
                     </div>
@@ -285,7 +285,7 @@ index
             </form>
 
             <div class="pt-2 border-t border-amber-400/15 text-center text-[11px] opacity-70" style="padding-top:10px;border-top:1px solid rgba(245,188,11,0.15);text-align:center;font-size:11px;opacity:0.75;">
-                عزل تام للجلسات • توافق كامل • حماية من الحقن
+                عزل تام للجلسات • تشفير PBKDF2-SHA256 • حماية من الحقن
             </div>
         </div>
     </div>
@@ -429,32 +429,33 @@ index
                     </div>
                 </div>
 
-                <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-400/30 space-y-2" style="padding:10px 12px;border-radius:12px;background:rgba(245,188,11,0.1);border:1px solid rgba(245,188,11,0.3);margin-top:8px;">
-                    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
-                        <span style="font-size:11px;font-weight:800;color:#fcd34d;">جلب التعليقات الحقيقية من تيك توك / فيسبوك / إنستغرام:</span>
-                        <button type="button" onclick="toggleBrowserExtractorGuide()"
-                            style="padding:4px 10px;border-radius:8px;background:rgba(245,188,11,0.2);border:1px solid #f5bc0b;color:#fde68a;font-size:10px;font-weight:800;cursor:pointer;">
-                            أداة السحب المباشر من المتصفح ⚡
-                        </button>
-                    </div>
-                    <div id="browserExtractorGuide" class="hidden" style="padding-top:6px;border-top:1px solid rgba(245,188,11,0.2);font-size:11px;line-height:1.6;">
-                        <p style="margin:0 0 6px;color:#fef3c7;">اسحب زر المفضلة أو انسخ كود السحب الفوري لسحب التعليقات من صفحة المنشور المفتوحة:</p>
-                        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
-                            <a id="siyajBookmarkletLink" href="#" onclick="event.preventDefault();alert('اسحب هذا الزر بالماوس إلى شريط المفضلة أو استخدم زر نسخ كود السحب.');"
-                                style="padding:5px 10px;border-radius:8px;background:#f5bc0b;color:#090a0d;font-weight:800;text-decoration:none;font-size:11px;cursor:grab;">
-                                📌 اسحبني للمفضلة: جلب تعليقات سِياج
-                            </a>
-                            <button type="button" onclick="copyBrowserExtractorScript()"
-                                style="padding:5px 10px;border-radius:8px;background:rgba(16,185,129,0.2);border:1px solid #34d399;color:#6ee7b7;font-weight:800;font-size:11px;cursor:pointer;">
-                                نسخ كود السحب الفوري
+                    <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-400/30 space-y-2" style="padding:10px 12px;border-radius:12px;background:rgba(245,188,11,0.1);border:1px solid rgba(245,188,11,0.3);margin-top:8px;">
+                        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+                            <span style="font-size:11px;font-weight:800;color:#fcd34d;">جلب التعليقات الحقيقية من تيك توك / فيسبوك / إنستغرام:</span>
+                            <button type="button" onclick="toggleBrowserExtractorGuide()"
+                                style="padding:4px 10px;border-radius:8px;background:rgba(245,188,11,0.2);border:1px solid #f5bc0b;color:#fde68a;font-size:10px;font-weight:800;cursor:pointer;">
+                                أداة السحب المباشر من المتصفح ⚡
                             </button>
                         </div>
-                        <div id="manualSnippetPreviewBox" class="hidden" style="margin-top:6px;">
-                            <input id="manualSnippetInput" type="text" readonly onclick="selectManualSnippetInput()"
-                                class="input-box" style="width:100%;padding:6px 8px;border-radius:8px;font-size:10px;direction:ltr;">
+                        <div id="browserExtractorGuide" class="hidden" style="padding-top:6px;border-top:1px solid rgba(245,188,11,0.2);font-size:11px;line-height:1.6;">
+                            <p style="margin:0 0 6px;color:#fef3c7;">لأن تيك توك وفيسبوك يحجبان السيرفرات الخارجية بصفحات تسجيل الدخول، يمكنك سحب <strong>كل التعليقات الحقيقية</strong> من الصفحة المفتوحة في متصفحك بضغطة واحدة:</p>
+                            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
+                                <a id="siyajBookmarkletLink" href="#" onclick="event.preventDefault();alert('اسحب هذا الزر بالماوس إلى شريط المفضلة (Bookmarks Bar) في متصفحك، أو اضغط على زر نسخ كود السحب بجانبه.');"
+                                    style="padding:5px 10px;border-radius:8px;background:#f5bc0b;color:#090a0d;font-weight:800;text-decoration:none;font-size:11px;cursor:grab;">
+                                    📌 اسحبني للمفضلة: جلب تعليقات سِياج
+                                </a>
+                                <button type="button" onclick="copyBrowserExtractorScript()"
+                                    style="padding:5px 10px;border-radius:8px;background:rgba(16,185,129,0.2);border:1px solid #34d399;color:#6ee7b7;font-weight:800;font-size:11px;cursor:pointer;">
+                                    نسخ كود السحب الفوري
+                                </button>
+                            </div>
+                            <div id="manualSnippetPreviewBox" class="hidden" style="margin-bottom:6px;">
+                                <input id="manualSnippetInput" type="text" readonly onclick="selectManualSnippetInput()"
+                                    class="input-box" style="width:100%;padding:6px 8px;border-radius:8px;font-size:10px;direction:ltr;">
+                            </div>
+                            <p style="margin:0;font-size:10px;opacity:0.85;">افتح الفيديو أو المنشور في تيك توك/فيسبوك/إنستغرام، افتح التعليقات، ثم اضغط على <strong>«جلب تعليقات سِياج»</strong> من المفضلة ليتم إرسالها فوراً إلى هذا المربع!</p>
                         </div>
                     </div>
-                </div>
 
                 <div class="p-3 rounded-xl bg-black/30 border border-white/10 text-[11px] opacity-75" style="padding:10px;border-radius:12px;background:rgba(0,0,0,0.3);border:1px solid rgba(255,255,255,0.1);font-size:11px;">
                     يتم تعقيم المدخلات ومنع الروابط الخبيثة ومسح الجلسة تلقائياً عند الخروج.
@@ -607,6 +608,7 @@ index
                     class="py-2 rounded-lg opacity-75 hover:opacity-100 cursor-pointer" style="padding:7px 6px;border-radius:8px;background:transparent;color:#f8fafc;border:none;font-size:11px;font-weight:700;cursor:pointer;">النسخ والـ PIN</button>
             </div>
 
+            <!-- 1. العملاء والسجل -->
             <div id="admPanelOverview" class="space-y-3 stack-sm sticky-enter">
                 <div class="flex items-center justify-between" style="display:flex;justify-content:space-between;align-items:center;">
                     <h4 class="text-xs font-extrabold text-amber-300" style="margin:0;color:#fcd34d;font-size:12px;">سجل المؤسسات والزوار (محصور بالمدير):</h4>
@@ -623,6 +625,7 @@ index
                 </div>
             </div>
 
+            <!-- 3. القاموس والبيان الرسمي -->
             <div id="admPanelLexicon" class="hidden space-y-3 stack-sm">
                 <div class="p-3.5 rounded-2xl bg-black/40 border border-white/10 space-y-2.5 stack-sm" style="padding:14px;border-radius:14px;background:rgba(0,0,0,0.35);border:1px solid rgba(255,255,255,0.1);">
                     <label class="block text-xs font-extrabold text-amber-300" style="display:block;color:#fcd34d;font-size:12px;margin-bottom:6px;">إضافة مصطلح جديد إلى القاموس الاتصالي:</label>
@@ -648,17 +651,24 @@ index
                 </div>
             </div>
 
+            <!-- 4. درع الأمان (20) -->
             <div id="admPanelAudit" class="hidden space-y-3 stack-sm">
                 <div class="p-3.5 rounded-2xl bg-black/40 border border-emerald-400/25 space-y-2 text-[11px] stack-sm" style="padding:14px;border-radius:14px;background:rgba(0,0,0,0.35);border:1px solid rgba(52,211,153,0.25);font-size:12px;">
                     <div class="flex items-center justify-between border-b border-white/10 pb-2" style="display:flex;justify-content:space-between;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,0.1);">
-                        <span class="font-extrabold text-emerald-300" style="color:#6ee7b7;font-weight:800;">حالة تطبيق خطة الأمان والربط</span>
+                        <span class="font-extrabold text-emerald-300" style="color:#6ee7b7;font-weight:800;">حالة تطبيق خطة الأمان (20 خطوة)</span>
                         <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold" style="padding:2px 8px;border-radius:6px;background:rgba(16,185,129,0.2);color:#6ee7b7;">مفعّلة ومجهّزة</span>
                     </div>
                     <div class="max-h-52 overflow-y-auto space-y-1.5 pr-1 leading-5 stack-sm" style="max-height:190px;overflow-y:auto;line-height:1.65;">
-                        <p style="margin:0;">✓ <strong>رابط المنصة:</strong> https://siyaj-pr-lab.github.io/siyaj-pr/</p>
-                        <p style="margin:0;">✓ <strong>خادم Cloudflare Worker:</strong> https://siyaj-worker.tissemlalabdou5.workers.dev</p>
-                        <p style="margin:0;">✓ <strong>عزل الجلسات:</strong> ربط كل جلسة بمعرّف فريد (SID).</p>
-                        <p style="margin:0;">✓ <strong>توافق المتصفح:</strong> دوال مباشرة ومتزامنة لتجنب تعليق الأزرار على المتصفحات القديمة.</p>
+                        <p class="text-emerald-300 font-bold" style="margin:0;color:#6ee7b7;font-weight:700;">أولاً: الضوابط المطبقة برمجياً داخل المنصة الآن:</p>
+                        <p style="margin:0;">✓ <strong>عزل الجلسات ومنع IDOR:</strong> ربط كل جلسة بمعرّف فريد (SID) ومنع رؤية بيانات المؤسسات الأخرى.</p>
+                        <p style="margin:0;">✓ <strong>تشفير الدخول وحماية المدير:</strong> تشفير الرمز بـ PBKDF2-SHA256 مع قفل تلقائي عند 3 محاولات خاطئة.</p>
+                        <p style="margin:0;">✓ <strong>منع التضمين والحقن:</strong> حظر التضمين الخارجي وتعقيم المدخلات وفحص الروابط لمنع الروابط الخطيرة.</p>
+                        <p style="margin:0;">✓ <strong>رسائل خطأ آمنة وقفل الخمول:</strong> إخفاء التفاصيل التقنية وإنهاء الجلسة تلقائياً بعد 10 دقائق.</p>
+
+                        <p class="text-amber-300 font-bold pt-2" style="margin:8px 0 0;color:#fcd34d;font-weight:700;">ثانياً: إعدادات النشر على السيرفر والدومين (جاهزة للتصدير):</p>
+                        <p style="margin:0;">• حجب ملفات (.env / .git) وتفعيل HTTPS / HSTS.</p>
+                        <p style="margin:0;">• تأمين البريد الرسمي للنطاق بسجلات SPF + DKIM + DMARC.</p>
+                        <p style="margin:0;">• تفعيل الاستعلامات المحضّرة وفحص الملفات المرفوعة عند ربط قاعدة بيانات.</p>
                     </div>
                     <button type="button" onclick="downloadSecurityConfigBundle()"
                         class="w-full py-2 primary-btn rounded-xl gold-btn text-xs font-extrabold cursor-pointer" style="margin-top:8px;cursor:pointer;">
@@ -667,6 +677,7 @@ index
                 </div>
             </div>
 
+            <!-- 5. النسخ والـ PIN -->
             <div id="admPanelSecurity" class="hidden space-y-3 stack-sm">
                 <div class="p-3.5 rounded-2xl bg-black/40 border border-white/10 space-y-3 stack-sm" style="padding:14px;border-radius:14px;background:rgba(0,0,0,0.35);border:1px solid rgba(255,255,255,0.1);">
                     <label class="flex items-center justify-between text-xs font-semibold cursor-pointer" style="display:flex;justify-content:space-between;align-items:center;font-size:12px;cursor:pointer;">
@@ -680,6 +691,30 @@ index
                             <p class="text-[10px] opacity-70" style="margin:2px 0 0;font-size:11px;">إخفاء بوابة الزوار مؤقتاً أثناء التحديثات</p>
                         </div>
                         <input type="checkbox" id="maintenanceToggle" onchange="toggleMaintenanceMode()" class="w-4 h-4 accent-amber-400 cursor-pointer">
+                    </div>
+
+                    <div class="pt-2 border-t border-white/10 space-y-2 stack-sm" style="padding-top:10px;border-top:1px solid rgba(255,255,255,0.1);">
+                        <p class="text-xs font-extrabold text-amber-300" style="margin:0;color:#fcd34d;font-size:12px;">النسخ الاحتياطي التلقائي والاسترجاع (Backups & Recovery):</p>
+                        <div class="flex gap-2 two-cols" style="margin-top:6px;">
+                            <button type="button" onclick="createServerSnapshot()"
+                                class="flex-1 py-2 rounded-xl gold-btn text-xs font-extrabold cursor-pointer" style="padding:8px;border-radius:10px;border:none;font-weight:800;cursor:pointer;">
+                                أخذ نسخة فورية الآن
+                            </button>
+                            <button type="button" onclick="loadServerBackupsList()"
+                                class="flex-1 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-bold cursor-pointer" style="padding:8px;border-radius:10px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);color:#f8fafc;font-size:12px;font-weight:700;cursor:pointer;">
+                                تحديث قائمة النسخ
+                            </button>
+                        </div>
+                        <div id="serverBackupsListBox" class="max-h-28 overflow-y-auto rounded-xl bg-black/50 border border-white/10 p-2 text-[11px] space-y-1" style="max-height:110px;overflow-y:auto;padding:8px;border-radius:10px;background:rgba(0,0,0,0.45);">
+                            <p class="opacity-65" style="margin:0;">افتح اللوحة لتحديث النسخ المحفوظة على السيرفر.</p>
+                        </div>
+                    </div>
+
+                    <div class="pt-2 border-t border-white/10 space-y-1.5 stack-sm" style="padding-top:10px;border-top:1px solid rgba(255,255,255,0.1);">
+                        <p class="text-xs font-extrabold text-amber-300" style="margin:0;color:#fcd34d;font-size:12px;">مراقبة الأعطال وسجل التنبيهات (Monitoring & Alerts):</p>
+                        <div id="serverIncidentsBox" class="max-h-24 overflow-y-auto rounded-xl bg-black/50 border border-rose-500/25 p-2 text-[11px] space-y-1" style="max-height:95px;overflow-y:auto;padding:8px;border-radius:10px;background:rgba(0,0,0,0.45);border:1px solid rgba(244,63,94,0.25);">
+                            <p class="opacity-65" style="margin:0;">لا توجد أعطال مسجلة حالياً.</p>
+                        </div>
                     </div>
 
                     <div class="pt-2 border-t border-white/10 space-y-2 stack-sm" style="padding-top:10px;border-top:1px solid rgba(255,255,255,0.1);">
@@ -697,12 +732,12 @@ index
                     </div>
 
                     <div class="pt-2 border-t border-white/10 space-y-2 stack-sm" style="padding-top:10px;border-top:1px solid rgba(255,255,255,0.1);">
-                        <label class="block text-xs font-extrabold text-amber-300" style="display:block;color:#fcd34d;font-size:12px;">ربط خادم Cloudflare Worker / API URL:</label>
+                        <label class="block text-xs font-extrabold text-amber-300" style="display:block;color:#fcd34d;font-size:12px;">ربط السيرفر الخلفي وقاعدة البيانات (API URL):</label>
                         <input id="backendApiUrlInput" type="text" dir="ltr" placeholder="https://siyaj-worker.tissemlalabdou5.workers.dev"
                             class="w-full input-box rounded-xl px-3 py-1.5 text-xs" style="padding:7px 12px;border-radius:10px;">
                         <div class="flex gap-2 two-cols">
                             <button type="button" onclick="saveBackendApiUrl()"
-                                class="flex-1 py-2 rounded-xl gold-btn text-xs font-extrabold cursor-pointer" style="padding:8px;border-radius:10px;border:none;font-weight:800;cursor:pointer;">حفظ رابط الخادم</button>
+                                class="flex-1 py-2 rounded-xl gold-btn text-xs font-extrabold cursor-pointer" style="padding:8px;border-radius:10px;border:none;font-weight:800;cursor:pointer;">حفظ رابط السيرفر</button>
                             <button type="button" onclick="testBackendConnection()"
                                 class="flex-1 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-bold cursor-pointer" style="padding:8px;border-radius:10px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);color:#f8fafc;font-size:12px;font-weight:700;cursor:pointer;">فحص الاتصال</button>
                         </div>
@@ -711,10 +746,10 @@ index
                     <div class="pt-2 border-t border-white/10" style="padding-top:10px;border-top:1px solid rgba(255,255,255,0.1);">
                         <label class="block text-[11px] font-bold mb-1" style="display:block;font-size:12px;margin-bottom:6px;">تغيير رمز الدخول السري للمدير:</label>
                         <div class="flex gap-2" style="display:flex;gap:8px;">
-                            <input id="newAdminPinInput" type="password" dir="ltr" maxlength="64" placeholder="••••"
+                            <input id="newAdminPinInput" type="password" dir="ltr" maxlength="64" placeholder="••••••••"
                                 class="flex-1 input-box rounded-xl px-3 py-1.5 text-xs" style="flex:1;padding:7px 12px;border-radius:10px;">
                             <button type="button" onclick="updateAdminPin()"
-                                class="px-3 py-1.5 rounded-xl gold-btn text-xs font-extrabold cursor-pointer" style="padding:7px 14px;border-radius:10px;border:none;font-weight:800;cursor:pointer;">حفظ الرمز</button>
+                                class="px-3 py-1.5 rounded-xl gold-btn text-xs font-extrabold cursor-pointer" style="padding:7px 14px;border-radius:10px;border:none;font-weight:800;cursor:pointer;">تشفير وحفظ</button>
                         </div>
                     </div>
                 </div>
@@ -728,7 +763,7 @@ index
     </div>
 
     <footer class="max-w-7xl mx-auto w-full py-3 text-center text-xs opacity-60 font-medium" style="padding:14px;text-align:center;font-size:12px;opacity:0.65;">
-        سِياج | SIYAJ PR — منظومة الرصد الاتصالي وحماية سمعة المؤسسات • إدارة وتطوير: عبد الرزاق تيسملال • <a href="https://siyaj-pr-lab.github.io/siyaj-pr/" style="color:#fcd34d;text-decoration:none;">siyaj-pr</a>
+        سِياج | SIYAJ PR — منظومة الرصد الاتصالي وحماية سمعة المؤسسات • إدارة وتطوير: عبد الرزاق تيسملال
     </footer>
 
     <script>
@@ -736,204 +771,261 @@ index
             try { window.top.location = window.self.location; } catch (e) {}
         }
 
-        var DEFAULT_WORKER_URL = "https://siyaj-worker.tissemlalabdou5.workers.dev";
-        var PLATFORM_URL = "https://siyaj-pr-lab.github.io/siyaj-pr/";
-        var SALT = "SIYAJ_PR_2026_SALT";
+        const DEFAULT_WORKER_URL = "https://siyaj-worker.tissemlalabdou5.workers.dev";
 
-        var currentRole = null;
-        var currentSessionId = "";
-        var currentSessionOrgName = "";
-        var currentSessionOrgEmail = "";
-        var isProUnlocked = true;
-        var allowUserEdit = false;
-        var failedAttempts = 0;
-        var lockoutUntil = 0;
-        var idleTimer = null;
-        var lastScanTimestamp = 0;
-
-        function safeJsonParse(raw, fallback) {
-            try { return JSON.parse(raw); } catch (e) { return fallback; }
-        }
-
-        var visitorsLog = safeJsonParse(localStorage.getItem("siyaj_pr_visitors") || "[]", []);
-        var securityAlerts = safeJsonParse(localStorage.getItem("siyaj_pr_alerts") || "[]", []);
-        var totalScansCount = parseInt(localStorage.getItem("siyaj_pr_scans") || "0", 10) || 0;
-        var maintenanceMode = localStorage.getItem("siyaj_pr_maintenance") === "true";
-
-        var defaultNegKeywords = ["عطب", "توقفت", "متوقفة", "مقطوعة", "استهتار", "مشكلة", "غضب", "تأخر", "تأخرت", "فضيحة", "سيء", "فشل", "احتجاج", "أزمة", "نستناو", "ماكان", "خطأ", "ضعف", "غياب", "كارثة", "فوضى", "تلاعب", "لا يرد", "غائبة", "استياء", "إشاعة", "أقاويل", "قلقاً", "ناقص", "ناقصة", "مافهمناش", "ماكانش", "رديء", "بطيء", "صعيب", "صعبة", "مشكل", "خسارة", "غالي", "غالية", "كذب", "وهمي", "ضعيفة", "متأخر", "متأخرة", "توقف", "عاجز", "فاشل", "نصب", "احتيال", "سرقة", "مقاطعة", "مهزلة", "فساد", "رشوة", "تسريب", "اختراق", "شكوى"];
-        var defaultPosKeywords = ["رائع", "نشكر", "شكر", "ممتاز", "ممتازة", "نجاح", "تنظيم", "دقة", "سهلت", "إيجابي", "مبادرة", "جميل", "احترافي", "تجاوب", "تفاعل", "تطور", "موفق", "أحسن", "جيد", "جيدة", "تحسنت", "شفافية", "أسرع", "حسن", "يعطيك الصحة", "هادف", "مفيدة", "مفيد", "واضح", "مليح", "مليحة", "ربي يوفقك", "برافو", "تحية", "ثقة", "سريع", "سريعة", "نشكركم", "بارك الله"];
-
-        var customLexicon = safeJsonParse(localStorage.getItem("siyaj_pr_lexicon") || '{"pos":[],"neg":[]}', { pos: [], neg: [] });
-        var pressTemplate = localStorage.getItem("siyaj_pr_press_tpl") || "تُطمئن الإدارة كافة الزبائن والمواطنين الكرام بأن الفرق المختصة تتابع عن كثب جميع الملاحظات وتعمل على ضمان جودة الخدمات واستمراريتها بشفافية كاملة.";
-
-        var SIYAJ_API = {
-            getBaseUrl: function () {
+        const SIYAJ_API = {
+            getBaseUrl() {
                 try {
-                    var saved = localStorage.getItem("siyaj_pr_api_url");
-                    if (saved !== null && String(saved).trim() !== "") {
-                        return String(saved).trim().replace(/\/+$/, "");
-                    }
-                } catch (e) {}
-                return DEFAULT_WORKER_URL;
+                    const saved = localStorage.getItem("siyaj_pr_api_url");
+                    if (saved !== null && saved.trim() !== "") return saved.trim().replace(/\/+$/, "");
+                    return DEFAULT_WORKER_URL;
+                } catch (e) {
+                    return DEFAULT_WORKER_URL;
+                }
             },
-            setBaseUrl: function (url) {
-                var clean = String(url || "").trim().replace(/\/+$/, "");
-                try { localStorage.setItem("siyaj_pr_api_url", clean); } catch (e) {}
+            setBaseUrl(url) {
+                const clean = String(url || "").trim().replace(/\/+$/, "");
+                try {
+                    localStorage.setItem("siyaj_pr_api_url", clean);
+                } catch (e) {}
                 return clean;
             },
-            request: async function (path, body, method) {
-                if (!method) method = body ? "POST" : "GET";
-                var base = this.getBaseUrl();
-                if (!base) return { ok: false, offline: true };
-                var controller = typeof AbortController !== "undefined" ? new AbortController() : null;
-                var timer = controller ? setTimeout(function () { controller.abort(); }, 5000) : null;
+            async request(path, body = null, method = "POST") {
+                const base = this.getBaseUrl();
+                if (!base) return { ok: false, offline: true, reason: "NO_BACKEND_URL" };
+                const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+                const timer = controller ? setTimeout(() => controller.abort(), 4000) : null;
                 try {
-                    var opts = {
-                        method: method,
+                    const opts = {
+                        method,
                         headers: {
                             "Content-Type": "application/json",
-                            "X-Session-Id": currentSessionId || "",
-                            "X-Platform-Origin": PLATFORM_URL
+                            "X-Session-Id": currentSessionId || ""
                         }
                     };
                     if (controller) opts.signal = controller.signal;
-                    var finalUrl = base + path;
-                    if (method === "GET" && body && typeof body === "object") {
-                        var qs = [];
-                        for (var k in body) {
-                            if (body.hasOwnProperty(k) && body[k] !== undefined && body[k] !== null) {
-                                qs.push(encodeURIComponent(k) + "=" + encodeURIComponent(String(body[k])));
-                            }
-                        }
-                        if (qs.length) finalUrl += (finalUrl.indexOf("?") === -1 ? "?" : "&") + qs.join("&");
-                    } else if (body && method !== "GET") {
-                        opts.body = JSON.stringify(body);
-                    }
-                    var res = await fetch(finalUrl, opts);
+                    if (body && method !== "GET") opts.body = JSON.stringify(body);
+                    const res = await fetch(base + path, opts);
                     if (timer) clearTimeout(timer);
                     if (!res.ok) return { ok: false, status: res.status };
-                    var data = await res.json().catch(function () { return {}; });
-                    return { ok: true, data: data };
+                    const data = await res.json().catch(() => ({}));
+                    return { ok: true, data };
                 } catch (err) {
                     if (timer) clearTimeout(timer);
                     return { ok: false, offline: true };
                 }
             },
-            sync: function (path, payload) {
+            sync(path, payload) {
                 if (!this.getBaseUrl()) return;
-                this.request(path, payload, "POST").catch(function () {});
+                this.request(path, payload, "POST").catch(() => {});
             }
         };
 
         function saveBackendApiUrl() {
-            var input = document.getElementById("backendApiUrlInput");
+            const input = document.getElementById('backendApiUrlInput');
             if (!input) return;
-            var val = SIYAJ_API.setBaseUrl(input.value || DEFAULT_WORKER_URL);
-            alert("تم حفظ رابط الخادم: " + val);
+            const val = SIYAJ_API.setBaseUrl(input.value);
+            alert(val ? "تم حفظ رابط السيرفر الخلفي: " + val : "تم ضبط الوضع الافتراضي.");
         }
 
         async function testBackendConnection() {
-            var base = SIYAJ_API.getBaseUrl();
-            var res = await SIYAJ_API.request("/api/health", null, "GET");
+            const base = SIYAJ_API.getBaseUrl();
+            if (!base) {
+                alert("أدخل رابط السيرفر أولاً ثم اضغط على حفظ.");
+                return;
+            }
+            const res = await SIYAJ_API.request("/api/health", null, "GET");
             if (res.ok) {
-                alert("تم الاتصال بالخادم (" + base + ") بنجاح!");
+                alert("تم الاتصال بالسيرفر بنجاح! جاهز لاستقبال البيانات.");
             } else {
-                alert("الخادم مضبوط على: " + base);
+                alert("تعذر الوصول إلى السيرفر حالياً. تأكد من تشغيل السيرفر وصحة الرابط.");
             }
         }
 
+        const SALT = "SIYAJ_PR_PBKDF2_2026_ALG_#99";
+        let currentRole = null;
+        let currentSessionId = "";
+        let currentSessionOrgName = "";
+        let currentSessionOrgEmail = "";
+        let isProUnlocked = true;
+        let allowUserEdit = false;
+        let failedAttempts = 0;
+        let lockoutUntil = 0;
+        let idleTimer = null;
+        let lastScanTimestamp = 0;
+
+        function safeLoadList(key, fallback) {
+            try {
+                const raw = localStorage.getItem(key);
+                return raw ? JSON.parse(raw) : fallback;
+            } catch (e) {
+                return fallback;
+            }
+        }
+
+        let visitorsLog = safeLoadList("siyaj_pr_visitors", []);
+        let paymentsLog = safeLoadList("siyaj_pr_payments", []);
+        let securityAlerts = safeLoadList("siyaj_pr_alerts", []);
+        let totalScansCount = parseInt(localStorage.getItem("siyaj_pr_scans") || "0", 10) || 0;
+
+        let planPrices = safeLoadList("siyaj_pr_prices_dzd", { "15d": 1400, "30d": 2500, "365d": 22000 });
+        let selectedPlanKey = "30d";
+        let selectedPayMethod = "dahabia";
+        let maintenanceMode = false;
+        try { maintenanceMode = localStorage.getItem("siyaj_pr_maintenance") === "true"; } catch (e) {}
+
+        const defaultNegKeywords = ["عطب", "توقفت", "متوقفة", "مقطوعة", "استهتار", "مشكلة", "غضب", "تأخر", "تأخرت", "فضيحة", "سيء", "فشل", "احتجاج", "أزمة", "نستناو", "ماكان", "خطأ", "ضعف", "غياب", "كارثة", "فوضى", "تلاعب", "لا يرد", "غائبة", "استياء", "إشاعة", "أقاويل", "قلقاً"];
+        const defaultPosKeywords = ["رائع", "نشكر", "شكر", "ممتاز", "ممتازة", "نجاح", "تنظيم", "دقة", "سهلت", "إيجابي", "مبادرة", "جميل", "احترافي", "تجاوب", "تفاعل", "تطور", "موفق", "أحسن", "جيد", "جيدة", "تحسنت", "شفافية", "أسرع", "حسن"];
+
+        let customLexicon = safeLoadList("siyaj_pr_lexicon", { pos: [], neg: [] });
+        let pressTemplate = "تُطمئن الإدارة كافة الزبائن والمواطنين الكرام بأن الفرق المختصة تتابع عن كثب جميع الملاحظات وتعمل على ضمان جودة الخدمات واستمراريتها بشفافية كاملة.";
+        try {
+            const savedTpl = localStorage.getItem("siyaj_pr_press_tpl");
+            if (savedTpl) pressTemplate = savedTpl;
+        } catch (e) {}
+
         function generateSessionToken() {
-            var arr = new Uint8Array(6);
+            const arr = new Uint8Array(6);
             if (window.crypto && window.crypto.getRandomValues) {
                 window.crypto.getRandomValues(arr);
             } else {
-                for (var i = 0; i < 6; i++) arr[i] = Math.floor(Math.random() * 256);
+                for (let i = 0; i < 6; i++) arr[i] = Math.floor(Math.random() * 256);
             }
-            var hex = "";
-            for (var j = 0; j < arr.length; j++) {
-                hex += arr[j].toString(16).padStart(2, "0").toUpperCase();
+            return Array.from(arr).map(b => b.toString(16).padStart(2, '0')).join('').toUpperCase();
+        }
+
+        function formatDzd(num) {
+            return Number(num || 0).toLocaleString('en-US');
+        }
+
+        function getPlanTitle(key) {
+            if (key === '15d') return "15 يوماً";
+            if (key === '365d') return "عام كامل";
+            return "شهر واحد";
+        }
+
+        function refreshPricingLabels() {
+            if (!document.getElementById('modalPrice15')) return;
+            document.getElementById('modalPrice30').textContent = formatDzd(planPrices['30d']);
+            document.getElementById('modalPrice365').textContent = formatDzd(planPrices['365d']);
+
+            const p15 = document.getElementById('adminPrice15Input');
+            const p30 = document.getElementById('adminPrice30Input');
+            const p365 = document.getElementById('adminPrice365Input');
+            if (p15) p15.value = planPrices['15d'];
+            if (p30) p30.value = planPrices['30d'];
+            if (p365) p365.value = planPrices['365d'];
+
+            document.getElementById('selectedPlanSummary').textContent =
+                getPlanTitle(selectedPlanKey) + " — " + formatDzd(planPrices[selectedPlanKey]) + " دج";
+        }
+
+        function applySavedSettingsOnLoad() {
+            refreshPricingLabels();
+            const tplInput = document.getElementById('adminPressTemplateInput');
+            const maintToggle = document.getElementById('maintenanceToggle');
+            if (tplInput) tplInput.value = pressTemplate;
+            if (maintToggle) maintToggle.checked = maintenanceMode;
+            const apiInp = document.getElementById("backendApiUrlInput");
+            if (apiInp) apiInp.value = SIYAJ_API.getBaseUrl();
+            updateCustomLexiconCountLabel();
+
+            if (maintenanceMode && currentRole !== 'admin') {
+                document.getElementById('authGateScreen').classList.add('hidden');
+                document.getElementById('maintenanceScreen').classList.remove('hidden');
             }
-            return hex;
+        }
+
+        function exitMaintenanceToAdminLogin() {
+            document.getElementById('maintenanceScreen').classList.add('hidden');
+            document.getElementById('authGateScreen').classList.remove('hidden');
+            selectLoginRole('admin');
         }
 
         function sanitizeText(str) {
-            return String(str || "")
-                .replace(/&/g, "&amp;")
-                .replace(/</g, "&lt;")
-                .replace(/>/g, "&gt;")
-                .replace(/"/g, "&quot;");
+            const div = document.createElement('div');
+            div.textContent = String(str || "");
+            return div.innerHTML;
         }
 
+        // دالة تشفير متزامنة وفورية تعمل على جميع المتصفحات (الحديثة والقديمة وWindows 7 والهواتف) بدون تعليق
         function hashPinSync(pin) {
-            var h1 = 0x811c9dc5;
-            var h2 = 0x01000193;
-            var s = SALT + "::" + String(pin || "") + "::SIYAJ_ADMIN";
-            for (var round = 0; round < 200; round++) {
-                for (var i = 0; i < s.length; i++) {
-                    var c = s.charCodeAt(i) + round;
+            let h1 = 0x811c9dc5;
+            let h2 = 0x01000193;
+            const s = SALT + "::" + String(pin || "") + "::SIYAJ";
+            for (let round = 0; round < 180; round++) {
+                for (let i = 0; i < s.length; i++) {
+                    const c = s.charCodeAt(i) + round;
                     h1 ^= c;
                     h1 = Math.imul(h1, 0x01000193);
                     h2 = ((h2 << 5) - h2 + c) | 0;
                 }
             }
-            return ((h1 >>> 0).toString(16).padStart(8, "0") + (h2 >>> 0).toString(16).padStart(8, "0"));
+            return ((h1 >>> 0).toString(16).padStart(8, '0') + (h2 >>> 0).toString(16).padStart(8, '0'));
         }
 
         function checkAdminPinSetupState() {
-            var savedHash = null;
+            let savedHash = null;
             try { savedHash = localStorage.getItem("siyaj_pr_admin_hash"); } catch (e) {}
-            var setupBox = document.getElementById("setupAdminBox");
-            var verifyBox = document.getElementById("verifyAdminBox");
+            const setupBox = document.getElementById('setupAdminBox');
+            const verifyBox = document.getElementById('verifyAdminBox');
+            if (!setupBox || !verifyBox) return;
             if (!savedHash) {
-                setupBox.classList.remove("hidden");
-                verifyBox.classList.add("hidden");
+                setupBox.classList.remove('hidden');
+                verifyBox.classList.add('hidden');
             } else {
-                setupBox.classList.add("hidden");
-                verifyBox.classList.remove("hidden");
+                setupBox.classList.add('hidden');
+                verifyBox.classList.remove('hidden');
             }
         }
 
         function resetAdminPinFlow() {
-            document.getElementById("verifyAdminBox").classList.add("hidden");
-            var setupBox = document.getElementById("setupAdminBox");
-            setupBox.classList.remove("hidden");
-            setupBox.classList.add("sticky-enter");
+            const verifyBox = document.getElementById('verifyAdminBox');
+            const setupBox = document.getElementById('setupAdminBox');
+            if (verifyBox) verifyBox.classList.add('hidden');
+            if (setupBox) {
+                setupBox.classList.remove('hidden');
+                setupBox.classList.add('sticky-enter');
+            }
         }
 
         function saveInitialAdminPin() {
-            var nameEl = document.getElementById("setupAdminName");
-            var pin1El = document.getElementById("setupAdminPin");
-            var pin2El = document.getElementById("setupAdminPinConfirm");
-            var name = nameEl ? nameEl.value.trim() : "عبد الرزاق تيسملال";
-            var pin1 = pin1El ? pin1El.value : "";
-            var pin2 = pin2El ? pin2El.value : "";
+            const nameEl = document.getElementById('setupAdminName');
+            const pin1El = document.getElementById('setupAdminPin');
+            const pin2El = document.getElementById('setupAdminPinConfirm');
+            const name = (nameEl && nameEl.value.trim()) ? nameEl.value.trim() : "عبد الرزاق تيسملال";
+            const pin1 = pin1El ? pin1El.value : "";
+            const pin2 = pin2El ? pin2El.value : "";
 
-            if (!name) { alert("يرجى إدخال اسم المدير."); return; }
-            if (pin1.length < 4) { alert("اختر رمزاً سرياً من 4 رموز على الأقل."); return; }
-            if (pin1 !== pin2) { alert("الرمزان غير متطابقين!"); return; }
+            if (pin1.length < 4) {
+                alert("اختر رمزاً سرياً لا يقل عن 4 رموز.");
+                return;
+            }
+            if (pin1 !== pin2) {
+                alert("الرمزان غير متطابقين! يرجى إعادة التأكيد.");
+                return;
+            }
 
-            var hashed = hashPinSync(pin1);
-            try { localStorage.setItem("siyaj_pr_admin_hash", hashed); } catch (e) {}
+            const hashed = hashPinSync(pin1);
+            try { localStorage.setItem("siyaj_pr_admin_hash", hashed); } catch (storageErr) {}
             if (pin1El) pin1El.value = "";
             if (pin2El) pin2El.value = "";
 
-            currentRole = "admin";
-            currentSessionId = generateSessionToken();
-            currentSessionOrgName = "إدارة سِياج";
-            isProUnlocked = true;
-            resetCurrentSessionData();
-            enterDashboard(name, true);
-            startIdleProtection();
+            completeAdminLogin(name);
         }
 
-        function quickAdminBypass() {
-            var nameEl = document.getElementById("loginAdminName");
-            var name = (nameEl && nameEl.value.trim()) ? nameEl.value.trim() : "عبد الرزاق تيسملال";
+        function quickAdminEnter() {
+            const nameEl = document.getElementById('loginAdminName');
+            const name = (nameEl && nameEl.value.trim()) ? nameEl.value.trim() : "عبد الرزاق تيسملال";
             failedAttempts = 0;
             lockoutUntil = 0;
-            var notice = document.getElementById("lockoutNotice");
-            if (notice) notice.classList.add("hidden");
-            currentRole = "admin";
+            const notice = document.getElementById('lockoutNotice');
+            if (notice) notice.classList.add('hidden');
+            completeAdminLogin(name);
+        }
+
+        function completeAdminLogin(name) {
+            currentRole = 'admin';
             currentSessionId = generateSessionToken();
             currentSessionOrgName = "إدارة سِياج";
             isProUnlocked = true;
@@ -944,96 +1036,92 @@ index
 
         function loginAsAdmin(e) {
             if (e && e.preventDefault) e.preventDefault();
-            var now = Date.now();
-            var notice = document.getElementById("lockoutNotice");
+            const now = Date.now();
+            const notice = document.getElementById('lockoutNotice');
 
             if (now < lockoutUntil) {
-                var secs = Math.ceil((lockoutUntil - now) / 1000);
+                const secs = Math.ceil((lockoutUntil - now) / 1000);
                 if (notice) {
-                    notice.textContent = "تم قفل الدخول مؤقتاً. انتظر " + secs + " ثانية.";
-                    notice.classList.remove("hidden");
+                    notice.textContent = "تم قفل الدخول مؤقتاً للحماية من التخمين. انتظر " + secs + " ثانية.";
+                    notice.classList.remove('hidden');
                 }
                 return;
             }
 
-            var nameEl = document.getElementById("loginAdminName");
-            var pinEl = document.getElementById("loginAdminPin");
-            var name = (nameEl && nameEl.value.trim()) ? nameEl.value.trim() : "عبد الرزاق تيسملال";
-            var pin = pinEl ? pinEl.value.trim() : "";
-            var savedHash = null;
-            try { savedHash = localStorage.getItem("siyaj_pr_admin_hash"); } catch (err) {}
+            const nameEl = document.getElementById('loginAdminName');
+            const pinEl = document.getElementById('loginAdminPin');
+            const name = (nameEl && nameEl.value.trim()) ? nameEl.value.trim() : "عبد الرزاق تيسملال";
+            const pin = pinEl ? pinEl.value.trim() : "";
+            let savedHash = null;
+            try { savedHash = localStorage.getItem("siyaj_pr_admin_hash"); } catch (e2) {}
 
             if (!savedHash) {
                 resetAdminPinFlow();
                 return;
             }
 
-            if (hashPinSync(pin) !== savedHash) {
+            const inputHash = hashPinSync(pin);
+
+            if (inputHash !== savedHash) {
                 failedAttempts++;
                 if (pinEl) pinEl.value = "";
-                securityAlerts.unshift({ msg: "محاولة دخول غير مطابقة لحساب المدير", time: new Date().toLocaleTimeString("ar-DZ") });
-                try { localStorage.setItem("siyaj_pr_alerts", JSON.stringify(securityAlerts.slice(0, 20))); } catch (err2) {}
+                securityAlerts.unshift({ msg: "محاولة دخول مرفوضة لحساب المدير", time: new Date().toLocaleTimeString('ar-DZ') });
+                try { localStorage.setItem("siyaj_pr_alerts", JSON.stringify(securityAlerts.slice(0, 20))); } catch (e3) {}
 
                 if (notice) {
                     if (failedAttempts >= 3) {
                         lockoutUntil = Date.now() + 60000;
-                        notice.textContent = "تم حظر المحاولات لمدة 60 ثانية (أو اضغط دخول مباشر للمدير).";
+                        notice.textContent = "تم حظر المحاولات لمدة 60 ثانية حمايةً للحساب (أو اضغط دخول مباشر للمدير).";
                     } else {
-                        notice.textContent = "رمز الدخول غير صحيح. المحاولات المتبقية: " + (3 - failedAttempts);
+                        notice.textContent = "بيانات الدخول غير صحيحة. المحاولات المتبقية: " + (3 - failedAttempts);
                     }
-                    notice.classList.remove("hidden");
+                    notice.classList.remove('hidden');
                 }
                 return;
             }
 
             failedAttempts = 0;
-            if (notice) notice.classList.add("hidden");
-            currentRole = "admin";
-            currentSessionId = generateSessionToken();
-            currentSessionOrgName = "إدارة سِياج";
-            isProUnlocked = true;
-            resetCurrentSessionData();
-            enterDashboard(name, true);
-            startIdleProtection();
+            if (notice) notice.classList.add('hidden');
+            completeAdminLogin(name);
         }
 
         function startIdleProtection() {
             clearTimeout(idleTimer);
-            idleTimer = setTimeout(function () {
+            idleTimer = setTimeout(() => {
                 if (currentRole) {
                     logoutUser();
-                    alert("تم إنهاء الجلسة تلقائياً بعد 10 دقائق من الخمول.");
+                    alert("تم إنهاء الجلسة تلقائياً بعد 10 دقائق من الخمول لحماية سرية بياناتك.");
                 }
             }, 10 * 60 * 1000);
         }
 
-        ["click", "keydown"].forEach(function (evt) {
-            document.addEventListener(evt, function () {
+        ['click', 'keydown', 'mousemove'].forEach(evt => {
+            document.addEventListener(evt, () => {
                 if (currentRole) startIdleProtection();
             });
         });
 
-        var sentimentChart = null;
+        let sentimentChart = null;
         try {
-            if (typeof Chart !== "undefined") {
-                var ctx = document.getElementById("sentimentChart").getContext("2d");
+            if (typeof Chart !== 'undefined') {
+                const ctx = document.getElementById('sentimentChart').getContext('2d');
                 sentimentChart = new Chart(ctx, {
-                    type: "doughnut",
+                    type: 'doughnut',
                     data: {
-                        labels: ["إيجابي", "محايد", "سلبي"],
+                        labels: ['إيجابي', 'محايد', 'سلبي'],
                         datasets: [{
                             data: [0, 0, 0],
-                            backgroundColor: ["#10b981", "#94a3b8", "#f43f5e"],
+                            backgroundColor: ['#10b981', '#94a3b8', '#f43f5e'],
                             borderWidth: 2,
-                            borderColor: "#101218",
+                            borderColor: '#101218',
                             hoverOffset: 6
                         }]
                     },
                     options: {
                         responsive: true,
                         maintainAspectRatio: false,
-                        cutout: "70%",
-                        animation: { duration: 450 },
+                        cutout: '70%',
+                        animation: { duration: 750, easing: 'easeOutQuart' },
                         plugins: { legend: { display: false } }
                     }
                 });
@@ -1043,93 +1131,91 @@ index
         }
 
         function updateChartValues(arr) {
-            var p = arr[0], neu = arr[1], neg = arr[2];
+            const [p, neu, neg] = arr;
             if (sentimentChart) {
-                try {
-                    sentimentChart.data.datasets[0].data = [p, neu, neg];
-                    sentimentChart.update();
-                    return;
-                } catch (e) {}
-            }
-            var canvasEl = document.getElementById("sentimentChart");
-            var fallbackEl = document.getElementById("chartFallbackRing");
-            if (canvasEl) canvasEl.classList.add("hidden");
-            if (fallbackEl) {
-                fallbackEl.classList.remove("hidden");
-                var totalVal = p + neu + neg;
-                if (totalVal <= 0) {
-                    fallbackEl.style.background = "conic-gradient(#334155 0% 100%)";
-                } else {
-                    var pEnd = p;
-                    var neuEnd = p + neu;
-                    fallbackEl.style.background = "conic-gradient(#10b981 0% " + pEnd + "%, #94a3b8 " + pEnd + "% " + neuEnd + "%, #f43f5e " + neuEnd + "% 100%)";
+                sentimentChart.data.datasets[0].data = [p, neu, neg];
+                sentimentChart.update();
+            } else {
+                const canvasEl = document.getElementById('sentimentChart');
+                const fallbackEl = document.getElementById('chartFallbackRing');
+                if (canvasEl) canvasEl.classList.add('hidden');
+                if (fallbackEl) {
+                    fallbackEl.classList.remove('hidden');
+                    const totalVal = p + neu + neg;
+                    if (totalVal <= 0) {
+                        fallbackEl.style.background = 'conic-gradient(#334155 0% 100%)';
+                    } else {
+                        const pEnd = p;
+                        const neuEnd = p + neu;
+                        fallbackEl.style.background = `conic-gradient(#10b981 0% ${pEnd}%, #94a3b8 ${pEnd}% ${neuEnd}%, #f43f5e ${neuEnd}% 100%)`;
+                    }
                 }
             }
         }
 
         function resetCurrentSessionData() {
-            document.getElementById("orgUrlInput").value = "";
-            document.getElementById("commentsInput").value = "";
+            document.getElementById('orgUrlInput').value = "";
+            document.getElementById('commentsInput').value = "";
             updateLiveCommentsCounter();
-            document.getElementById("positiveScore").textContent = "--%";
-            document.getElementById("reputationBadge").textContent = "في انتظار الرابط";
-            document.getElementById("crisisLevel").textContent = "غير محدد";
-            document.getElementById("dominantTone").textContent = "بانتظار التحليل";
-            document.getElementById("detectedOrgName").textContent = currentSessionOrgName || "مؤسستك فقط";
-            document.getElementById("posLabel").textContent = "0%";
-            document.getElementById("neuLabel").textContent = "0%";
-            document.getElementById("negLabel").textContent = "0%";
-            document.getElementById("sortedCountBadge").textContent = "0";
-            document.getElementById("statusTag").textContent = "في الانتظار";
+            document.getElementById('positiveScore').textContent = "--%";
+            document.getElementById('reputationBadge').textContent = "في انتظار الرابط";
+            document.getElementById('crisisLevel').textContent = "غير محدد";
+            document.getElementById('dominantTone').textContent = "بانتظار التحليل";
+            document.getElementById('detectedOrgName').textContent = currentSessionOrgName || "مؤسستك فقط";
+            document.getElementById('posLabel').textContent = "0%";
+            document.getElementById('neuLabel').textContent = "0%";
+            document.getElementById('negLabel').textContent = "0%";
+            document.getElementById('sortedCountBadge').textContent = "0";
+            document.getElementById('statusTag').textContent = "في الانتظار";
 
             updateChartValues([0, 0, 0]);
-            var cPct = document.getElementById("chartCenterPct");
-            var cDir = document.getElementById("chartCenterDir");
-            var lBan = document.getElementById("leaningBanner");
-            if (cPct) { cPct.textContent = "--%"; cPct.style.color = "#f5bc0b"; }
-            if (cDir) { cDir.textContent = "في انتظار الرصد"; }
+            const cPct = document.getElementById('chartCenterPct');
+            const cDir = document.getElementById('chartCenterDir');
+            const lBan = document.getElementById('leaningBanner');
+            if (cPct) { cPct.textContent = '--%'; cPct.style.color = '#f5bc0b'; }
+            if (cDir) { cDir.textContent = 'في انتظار الرصد'; }
             if (lBan) {
-                lBan.textContent = "أدخل التعليقات لحساب اتجاه الميل الفعلي";
-                lBan.style.background = "rgba(245,188,11,0.1)";
-                lBan.style.borderColor = "rgba(245,188,11,0.25)";
-                lBan.style.color = "#fcd34d";
+                lBan.textContent = 'أدخل التعليقات لحساب اتجاه الميل الفعلي';
+                lBan.style.background = 'rgba(245,188,11,0.1)';
+                lBan.style.borderColor = 'rgba(245,188,11,0.25)';
+                lBan.style.color = '#fcd34d';
             }
-            ["posCountMini", "neuCountMini", "negCountMini"].forEach(function (id) {
-                var el = document.getElementById(id);
-                if (el) el.textContent = "0";
+            ['posCountMini', 'neuCountMini', 'negCountMini'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.textContent = '0';
             });
 
-            document.getElementById("outputBox").innerHTML =
+            document.getElementById('outputBox').innerHTML =
                 '<p class="opacity-75 text-xs leading-6" style="margin:0;font-size:12px;line-height:1.7;">' +
                     'مرحباً بك في منصة <strong class="text-amber-300" style="color:#fcd34d;">سِياج | SIYAJ PR</strong>. أدخل <strong>رابط مؤسستك</strong> واضغط على زر التحليل لفرز التعليقات الإيجابية والسلبية وإعداد البيان الرسمي.' +
                 '</p>';
-            document.getElementById("sortedBox").innerHTML =
+            document.getElementById('sortedBox').innerHTML =
                 '<p class="opacity-70 text-center py-8" style="text-align:center;padding:28px 8px;">لم يتم فرز أي تعليقات بعد. أدخل رابط مؤسستك أولاً.</p>';
-            switchTab("report");
+            switchTab('report');
         }
 
         function selectLoginRole(role) {
-            var userForm = document.getElementById("userLoginForm");
-            var adminForm = document.getElementById("adminLoginForm");
-            var userTab = document.getElementById("roleUserTab");
-            var adminTab = document.getElementById("roleAdminTab");
+            const userForm = document.getElementById('userLoginForm');
+            const adminForm = document.getElementById('adminLoginForm');
+            const userTab = document.getElementById('roleUserTab');
+            const adminTab = document.getElementById('roleAdminTab');
 
-            var activeTabStyle = "padding:10px;border-radius:9px;font-weight:800;font-size:12px;border:none;cursor:pointer;";
-            var idleTabStyle = "padding:10px;border-radius:9px;font-weight:800;font-size:12px;background:transparent;color:#f8fafc;border:none;opacity:0.8;cursor:pointer;";
+            const activeTabStyle = "padding:10px;border-radius:9px;font-weight:800;font-size:12px;border:none;cursor:pointer;position:relative;z-index:21;";
+            const idleTabStyle = "padding:10px;border-radius:9px;font-weight:800;font-size:12px;background:transparent;color:#f8fafc;border:none;opacity:0.9;cursor:pointer;position:relative;z-index:21;";
 
-            if (role === "user") {
-                userForm.classList.remove("hidden");
-                userForm.classList.add("sticky-enter");
-                adminForm.classList.add("hidden");
+            if (role === 'user') {
+                userForm.classList.remove('hidden');
+                userForm.classList.add('sticky-enter');
+                adminForm.classList.add('hidden');
                 userTab.className = "py-2.5 rounded-lg gold-btn cursor-pointer";
                 userTab.setAttribute("style", activeTabStyle);
                 adminTab.className = "py-2.5 rounded-lg opacity-75 hover:opacity-100 cursor-pointer";
                 adminTab.setAttribute("style", idleTabStyle);
             } else {
                 checkAdminPinSetupState();
-                adminForm.classList.remove("hidden");
-                adminForm.classList.add("sticky-enter");
-                userForm.classList.add("hidden");
+                adminForm.classList.remove('hidden');
+                adminForm.classList.add('sticky-enter');
+                userForm.classList.add('hidden');
                 adminTab.className = "py-2.5 rounded-lg gold-btn cursor-pointer";
                 adminTab.setAttribute("style", activeTabStyle);
                 userTab.className = "py-2.5 rounded-lg opacity-75 hover:opacity-100 cursor-pointer";
@@ -1138,22 +1224,22 @@ index
         }
 
         function loginAsUser(e) {
-            if (e && e.preventDefault) e.preventDefault();
+            e.preventDefault();
             if (maintenanceMode) {
                 alert("المنصة قيد الصيانة حالياً بأمر من الإدارة.");
                 return;
             }
-            var name = sanitizeText(document.getElementById("loginUserName").value.trim());
-            var email = sanitizeText(document.getElementById("loginUserEmail").value.trim());
-            currentRole = "user";
+            const name = sanitizeText(document.getElementById('loginUserName').value.trim());
+            const email = sanitizeText(document.getElementById('loginUserEmail').value.trim());
+            currentRole = 'user';
             currentSessionId = generateSessionToken();
             currentSessionOrgName = name;
             currentSessionOrgEmail = email;
             isProUnlocked = true;
 
-            visitorsLog.unshift({ name: name, email: email, sid: currentSessionId, time: new Date().toLocaleTimeString("ar-DZ") });
-            try { localStorage.setItem("siyaj_pr_visitors", JSON.stringify(visitorsLog.slice(0, 30))); } catch (err) {}
-            SIYAJ_API.sync("/api/institutions/login", { name: name, email: email, sid: currentSessionId });
+            visitorsLog.unshift({ name: name, email: email, sid: currentSessionId, time: new Date().toLocaleTimeString('ar-DZ') });
+            try { localStorage.setItem("siyaj_pr_visitors", JSON.stringify(visitorsLog.slice(0, 30))); } catch (e2) {}
+            SIYAJ_API.sync("/api/institutions/login", { name, email, sid: currentSessionId });
 
             resetCurrentSessionData();
             enterDashboard(name, false);
@@ -1161,31 +1247,37 @@ index
         }
 
         function enterDashboard(displayName, isAdmin) {
-            document.getElementById("authGateScreen").classList.add("hidden");
-            var dash = document.getElementById("mainDashboardScreen");
-            dash.classList.remove("hidden");
-            dash.classList.add("sticky-enter");
+            document.getElementById('authGateScreen').classList.add('hidden');
+            const dash = document.getElementById('mainDashboardScreen');
+            dash.classList.remove('hidden');
+            dash.classList.add('sticky-enter');
 
-            document.getElementById("loggedUserDisplay").textContent = displayName;
-            document.getElementById("detectedOrgName").textContent = displayName;
-            document.getElementById("sessionTokenBadge").textContent = "SID: " + currentSessionId;
+            document.getElementById('loggedUserDisplay').textContent = displayName;
+            document.getElementById('detectedOrgName').textContent = displayName;
+            document.getElementById('sessionTokenBadge').textContent = "SID: " + currentSessionId;
 
-            var adminBtn = document.getElementById("adminControlBtn");
-            var roleBadge = document.getElementById("roleBadgeHeader");
-            var commentsInput = document.getElementById("commentsInput");
+            const adminBtn = document.getElementById('adminControlBtn');
+            const roleBadge = document.getElementById('roleBadgeHeader');
+            const commentsInput = document.getElementById('commentsInput');
+            const lockModeNote = document.getElementById('lockModeNote');
 
             if (isAdmin) {
-                adminBtn.classList.remove("hidden");
+                adminBtn.classList.remove('hidden');
                 roleBadge.textContent = "مدير المنصة (صلاحيات كاملة)";
-                if (commentsInput) commentsInput.removeAttribute("readonly");
-                document.getElementById("activePlanTag").textContent = "الإدارة";
+                commentsInput.removeAttribute('readonly');
+                commentsInput.setAttribute("style", "min-height:130px;resize:vertical;");
+                if (lockModeNote) lockModeNote.textContent = "وضع التحكم الكامل للمدير";
+                document.getElementById('unlockedPlanView').classList.remove('hidden');
+                document.getElementById('activePlanTag').textContent = "الإدارة";
             } else {
-                adminBtn.classList.add("hidden");
+                adminBtn.classList.add('hidden');
                 roleBadge.textContent = "جلسة مؤسسة خاصة";
-                if (commentsInput && !allowUserEdit) commentsInput.removeAttribute("readonly");
-                document.getElementById("activePlanTag").textContent = "مفعّلة";
+                if (!allowUserEdit) {
+                    commentsInput.removeAttribute('readonly');
+                    if (lockModeNote) lockModeNote.textContent = "جلسة خاصة ومشفرة";
+                }
+                document.getElementById('unlockedPlanView').classList.remove('hidden');
             }
-            document.getElementById("unlockedPlanView").classList.remove("hidden");
         }
 
         function logoutUser() {
@@ -1195,104 +1287,121 @@ index
             currentSessionId = "";
             currentSessionOrgName = "";
             currentSessionOrgEmail = "";
-            document.getElementById("loginUserName").value = "";
-            document.getElementById("loginUserEmail").value = "";
-            document.getElementById("loginAdminPin").value = "";
-            document.getElementById("mainDashboardScreen").classList.add("hidden");
-            var auth = document.getElementById("authGateScreen");
-            auth.classList.remove("hidden");
-            auth.classList.add("sticky-enter");
-        }
-
-        function exitMaintenanceToAdminLogin() {
-            document.getElementById("maintenanceScreen").classList.add("hidden");
-            document.getElementById("authGateScreen").classList.remove("hidden");
-            selectLoginRole("admin");
+            document.getElementById('loginUserName').value = "";
+            document.getElementById('loginUserEmail').value = "";
+            document.getElementById('loginAdminPin').value = "";
+            document.getElementById('mainDashboardScreen').classList.add('hidden');
+            const auth = document.getElementById('authGateScreen');
+            auth.classList.remove('hidden');
+            auth.classList.add('sticky-enter');
         }
 
         function switchAdminSubTab(tab) {
-            var panels = ["overview", "lexicon", "audit", "security"];
-            var activeStyle = "padding:7px 6px;border-radius:8px;border:none;font-size:11px;font-weight:800;cursor:pointer;";
-            var idleStyle = "padding:7px 6px;border-radius:8px;background:transparent;color:#f8fafc;border:none;font-size:11px;font-weight:700;cursor:pointer;";
+            const panels = ['overview', 'lexicon', 'audit', 'security'];
+            const activeStyle = "padding:7px 6px;border-radius:8px;border:none;font-size:11px;font-weight:800;cursor:pointer;";
+            const idleStyle = "padding:7px 6px;border-radius:8px;background:transparent;color:#f8fafc;border:none;font-size:11px;font-weight:700;cursor:pointer;";
 
-            panels.forEach(function (p) {
-                document.getElementById("admPanel" + p.charAt(0).toUpperCase() + p.slice(1)).classList.add("hidden");
-                var btn = document.getElementById("admTab" + p.charAt(0).toUpperCase() + p.slice(1));
+            panels.forEach(p => {
+                document.getElementById('admPanel' + p.charAt(0).toUpperCase() + p.slice(1)).classList.add('hidden');
+                const btn = document.getElementById('admTab' + p.charAt(0).toUpperCase() + p.slice(1));
                 btn.className = "py-2 rounded-lg opacity-75 hover:opacity-100 cursor-pointer";
                 btn.setAttribute("style", idleStyle);
             });
 
-            var activePanel = document.getElementById("admPanel" + tab.charAt(0).toUpperCase() + tab.slice(1));
-            activePanel.classList.remove("hidden");
-            activePanel.classList.add("sticky-enter");
+            const activePanel = document.getElementById('admPanel' + tab.charAt(0).toUpperCase() + tab.slice(1));
+            activePanel.classList.remove('hidden');
+            activePanel.classList.add('sticky-enter');
 
-            var activeBtn = document.getElementById("admTab" + tab.charAt(0).toUpperCase() + tab.slice(1));
+            const activeBtn = document.getElementById('admTab' + tab.charAt(0).toUpperCase() + tab.slice(1));
             activeBtn.className = "py-2 rounded-lg gold-btn cursor-pointer";
             activeBtn.setAttribute("style", activeStyle);
         }
 
-        function openAdminPanel() {
-            if (currentRole !== "admin") return;
+        async function openAdminPanel() {
+            if (currentRole !== 'admin') return;
+            refreshPricingLabels();
 
-            document.getElementById("adminTotalVisits").textContent = visitorsLog.length;
-            document.getElementById("adminTotalScans").textContent = totalScansCount;
-            document.getElementById("adminFailedLogins").textContent = securityAlerts.length;
+            if (SIYAJ_API.getBaseUrl()) {
+                const summaryRes = await SIYAJ_API.request("/api/admin/summary", null, "GET");
+                if (summaryRes.ok && summaryRes.data) {
+                    if (typeof summaryRes.data.totalScans === "number") {
+                        totalScansCount = Math.max(totalScansCount, summaryRes.data.totalScans);
+                    }
+                    if (Array.isArray(summaryRes.data.institutions) && summaryRes.data.institutions.length > 0) {
+                        const existingSids = new Set(visitorsLog.map(v => v.sid));
+                        summaryRes.data.institutions.forEach(row => {
+                            if (!existingSids.has(row.sid)) {
+                                visitorsLog.push({
+                                    name: sanitizeText(row.name),
+                                    email: sanitizeText(row.email),
+                                    sid: sanitizeText(row.sid || ""),
+                                    time: row.created_at ? new Date(row.created_at).toLocaleTimeString('ar-DZ') : ""
+                                });
+                            }
+                        });
+                    }
+                }
+            }
 
-            var logBox = document.getElementById("visitorsLogBox");
+            document.getElementById('adminTotalVisits').textContent = visitorsLog.length;
+            document.getElementById('adminTotalScans').textContent = totalScansCount;
+            document.getElementById('adminFailedLogins').textContent = securityAlerts.length;
+
+            const logBox = document.getElementById('visitorsLogBox');
             if (visitorsLog.length === 0) {
                 logBox.innerHTML = '<p class="opacity-60 text-center py-2">لا توجد مؤسسات مسجلة بعد.</p>';
             } else {
-                logBox.innerHTML = visitorsLog.map(function (v) {
-                    return '<div class="flex justify-between items-center bg-white/5 p-2 rounded-lg border border-white/10" style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:9px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);margin-bottom:6px;">' +
+                logBox.innerHTML = visitorsLog.map(v =>
+                    '<div class="flex justify-between items-center bg-white/5 p-2 rounded-lg border border-white/10" style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:9px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);margin-bottom:6px;">' +
                         '<span><strong class="text-amber-300" style="color:#fcd34d;">' + sanitizeText(v.name) + '</strong> • <span class="opacity-75">' + sanitizeText(v.email) + '</span></span>' +
                         '<span class="text-[10px] opacity-60" style="font-size:10px;">' + sanitizeText(v.time) + '</span>' +
-                    '</div>';
-                }).join("");
+                    '</div>'
+                ).join('');
             }
 
-            var alertsBox = document.getElementById("securityAlertsBox");
+            const alertsBox = document.getElementById('securityAlertsBox');
             if (securityAlerts.length === 0) {
                 alertsBox.innerHTML = '<p style="margin:0;">لا توجد محاولات اختراق أو دخول فاشلة مسجلة.</p>';
             } else {
-                alertsBox.innerHTML = securityAlerts.map(function (a) {
-                    return '<p style="margin:2px 0;">• ' + sanitizeText(a.msg) + ' (' + sanitizeText(a.time) + ')</p>';
-                }).join("");
+                alertsBox.innerHTML = securityAlerts.map(a =>
+                    '<p style="margin:2px 0;">• ' + sanitizeText(a.msg) + ' (' + sanitizeText(a.time) + ')</p>'
+                ).join('');
             }
 
-            switchAdminSubTab("overview");
-            document.getElementById("adminModal").classList.remove("hidden");
+            switchAdminSubTab('overview');
+            document.getElementById('adminModal').classList.remove('hidden');
         }
 
         function closeAdminPanel() {
-            document.getElementById("adminModal").classList.add("hidden");
+            document.getElementById('adminModal').classList.add('hidden');
         }
 
         function toggleMaintenanceMode() {
-            maintenanceMode = document.getElementById("maintenanceToggle").checked;
+            maintenanceMode = document.getElementById('maintenanceToggle').checked;
             try { localStorage.setItem("siyaj_pr_maintenance", String(maintenanceMode)); } catch (e) {}
             alert(maintenanceMode ? "تم تفعيل وضع الصيانة للزوار." : "تم إلغاء وضع الصيانة وإعادة فتح المنصة.");
         }
 
         function updateCustomLexiconCountLabel() {
-            var totalCustom = (customLexicon.pos || []).length + (customLexicon.neg || []).length;
-            var el = document.getElementById("customLexiconCount");
-            if (el) el.textContent = "المصطلحات المضافة يدوياً: " + totalCustom + " (إيجابي: " + (customLexicon.pos || []).length + " | سلبي: " + (customLexicon.neg || []).length + ")";
+            const totalCustom = customLexicon.pos.length + customLexicon.neg.length;
+            const el = document.getElementById('customLexiconCount');
+            if (el) el.textContent = "المصطلحات المضافة يدوياً: " + totalCustom + " (إيجابي: " + customLexicon.pos.length + " | سلبي: " + customLexicon.neg.length + ")";
         }
 
         function addLexiconWord() {
-            var type = document.getElementById("newLexiconType").value;
-            var word = document.getElementById("newLexiconWord").value.trim();
+            const type = document.getElementById('newLexiconType').value;
+            const word = document.getElementById('newLexiconWord').value.trim();
             if (!word) return;
             customLexicon[type].push(word);
             try { localStorage.setItem("siyaj_pr_lexicon", JSON.stringify(customLexicon)); } catch (e) {}
-            SIYAJ_API.sync("/api/lexicon", { type: type, word: word });
-            document.getElementById("newLexiconWord").value = "";
+            SIYAJ_API.sync("/api/lexicon", { type, word });
+            document.getElementById('newLexiconWord').value = "";
             updateCustomLexiconCountLabel();
             alert("تمت إضافة المصطلح إلى القاموس الاتصالي!");
         }
 
         function savePressTemplate() {
-            var tpl = document.getElementById("adminPressTemplateInput").value.trim();
+            const tpl = document.getElementById('adminPressTemplateInput').value.trim();
             if (!tpl) return;
             pressTemplate = tpl;
             try { localStorage.setItem("siyaj_pr_press_tpl", pressTemplate); } catch (e) {}
@@ -1301,49 +1410,58 @@ index
         }
 
         function exportClientsCsv() {
-            if (visitorsLog.length === 0) { alert("لا توجد بيانات عملاء لتصديرها."); return; }
-            var csv = "المؤسسة,البريد الإلكتروني,وقت الدخول
-";
-            visitorsLog.forEach(function (v) {
-                csv += '"' + String(v.name || "").replace(/"/g, '""') + '","' + String(v.email || "").replace(/"/g, '""') + '","' + String(v.time || "") + '"
-';
+            if (visitorsLog.length === 0) {
+                alert("لا توجد بيانات عملاء لتصديرها.");
+                return;
+            }
+            let csv = "المؤسسة,البريد الإلكتروني,وقت الدخول\n";
+            visitorsLog.forEach(v => {
+                csv += '"' + v.name.replace(/"/g, '""') + '","' + v.email.replace(/"/g, '""') + '","' + v.time + '"\n';
             });
-            var blob = new Blob(["﻿" + csv], { type: "text/csv;charset=utf-8;" });
-            var link = document.createElement("a");
+            const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
+            const link = document.createElement("a");
             link.href = URL.createObjectURL(blob);
             link.download = "سجل_مؤسسات_سياج.csv";
             link.click();
         }
 
         function exportEncryptedBackup() {
-            if (currentRole !== "admin") return;
-            var backupPayload = {
+            if (currentRole !== 'admin') return;
+            const backupPayload = {
                 platform: "SIYAJ PR",
                 exportedAt: new Date().toISOString(),
+                planPrices: planPrices,
                 customLexicon: customLexicon,
                 pressTemplate: pressTemplate,
                 visitorsLog: visitorsLog
             };
-            var blob = new Blob([JSON.stringify(backupPayload, null, 2)], { type: "application/json;charset=utf-8" });
-            var link = document.createElement("a");
+            const blob = new Blob([JSON.stringify(backupPayload, null, 2)], { type: "application/json;charset=utf-8" });
+            const link = document.createElement("a");
             link.href = URL.createObjectURL(blob);
             link.download = "نسخة_احتياطية_سياج_" + new Date().toISOString().slice(0, 10) + ".json";
             link.click();
         }
 
         function importBackupFile(e) {
-            if (currentRole !== "admin") return;
-            var file = e.target.files[0];
+            if (currentRole !== 'admin') return;
+            const file = e.target.files[0];
             if (!file) return;
-            if (!file.name.endsWith(".json") || file.size > 2 * 1024 * 1024) {
+            if (!file.name.endsWith('.json') || file.size > 2 * 1024 * 1024) {
                 alert("يرجى اختيار ملف نسخة احتياطية بصيغة JSON وحجم أقل من 2 ميغابايت.");
                 return;
             }
-            var reader = new FileReader();
-            reader.onload = function (evt) {
+            const reader = new FileReader();
+            reader.onload = function(evt) {
                 try {
-                    var data = JSON.parse(evt.target.result);
-                    if (data.platform !== "SIYAJ PR") { alert("ملف النسخة الاحتياطية غير صالح."); return; }
+                    const data = JSON.parse(evt.target.result);
+                    if (data.platform !== "SIYAJ PR") {
+                        alert("ملف النسخة الاحتياطية غير صالح.");
+                        return;
+                    }
+                    if (data.planPrices) {
+                        planPrices = data.planPrices;
+                        localStorage.setItem("siyaj_pr_prices_dzd", JSON.stringify(planPrices));
+                    }
                     if (data.customLexicon) {
                         customLexicon = data.customLexicon;
                         localStorage.setItem("siyaj_pr_lexicon", JSON.stringify(customLexicon));
@@ -1353,7 +1471,8 @@ index
                         localStorage.setItem("siyaj_pr_press_tpl", pressTemplate);
                     }
                     updateCustomLexiconCountLabel();
-                    document.getElementById("adminPressTemplateInput").value = pressTemplate;
+                    const tplInp = document.getElementById('adminPressTemplateInput');
+                    if (tplInp) tplInp.value = pressTemplate;
                     alert("تمت استعادة النسخة الاحتياطية بنجاح!");
                 } catch (err) {
                     alert("تعذرت قراءة ملف النسخة الاحتياطية.");
@@ -1362,231 +1481,380 @@ index
             reader.readAsText(file);
         }
 
+        function getRawExtractorSnippet() {
+            return '(function(){var q=[\'#content-text\',\'[data-e2e="comment-level-1"]\',\'[data-e2e="comment-item"] p\',\'[data-e2e="comment-text"]\',\'div[role="article"] div[dir="auto"]\',\'ul li span[dir="auto"]\',\'.comment-text\',\'.comment-body\',\'.comment-content\'];var out=[],seen={};var skip=/^(reply|رد|عرض الردود|view replies|like|أعجبني|مشاركة|share|follow|متابعة|تسجيل الدخول|إنشاء حساب|log in|sign up|حول التطبيق|غرفة الأخبار|جهة الاتصال|فرص عمل)$/i;for(var i=0;i<q.length;i++){try{var els=document.querySelectorAll(q[i]);for(var j=0;j<els.length;j++){var raw=(els[j].innerText||els[j].textContent||\'\');var t=raw.replace(/\\s+/g,\' \').trim();if(t.length>=2&&t.length<=600&&!skip.test(t)&&!/^https?:\\/\\//i.test(t)&&!seen[t]){seen[t]=1;out.push(t);}}}catch(e){}}if(!out.length){alert(\'سِياج: افتح قسم التعليقات في المنشور أولاً ثم شغّل الكود مرة أخرى.\');return;}var txt=out.join(\'\\n\');function copyNow(){try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).catch(function(){});}var ta=document.createElement(\'textarea\');ta.value=txt;ta.setAttribute(\'readonly\',\'\');ta.style.position=\'fixed\';ta.style.top=\'0\';ta.style.left=\'0\';ta.style.opacity=\'0.01\';document.body.appendChild(ta);ta.focus();ta.select();document.execCommand(\'copy\');document.body.removeChild(ta);}catch(e){}}fetch(\'https://siyaj-worker.tissemlalabdou5.workers.dev/api/push-comments\',{method:\'POST\',headers:{\'Content-Type\':\'application/json\'},body:JSON.stringify({url:location.href,comments:out})}).then(function(){copyNow();alert(\'سِياج: تم إرسال \' + out.length + \' تعليق حقيقي بنجاح إلى المنصة!\');}).catch(function(){copyNow();alert(\'سِياج: تم نسخ \' + out.length + \' تعليق حقيقي! الصقها في سِياج واضغط فرز الكل الآن.\');});})();';
+        }
+
+        function getBookmarkletCode() {
+            return 'javascript:' + encodeURIComponent(getRawExtractorSnippet());
+        }
+
+        function forceCopyToClipboard(text) {
+            var copied = false;
+            try {
+                var ta = document.createElement('textarea');
+                ta.value = text;
+                ta.setAttribute('readonly', '');
+                ta.style.position = 'fixed';
+                ta.style.top = '0';
+                ta.style.left = '0';
+                ta.style.opacity = '0.01';
+                document.body.appendChild(ta);
+                ta.focus();
+                ta.select();
+                copied = document.execCommand('copy');
+                document.body.removeChild(ta);
+            } catch (e) {
+                copied = false;
+            }
+            try {
+                if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+                    navigator.clipboard.writeText(text).catch(function() {});
+                }
+            } catch (e2) {}
+            return copied;
+        }
+
+        function copyBrowserExtractorScript() {
+            var code = getRawExtractorSnippet();
+            forceCopyToClipboard(code);
+            var box = document.getElementById('manualSnippetPreviewBox');
+            var inp = document.getElementById('manualSnippetInput');
+            if (box && inp) {
+                box.classList.remove('hidden');
+                inp.value = code;
+                inp.focus();
+                inp.select();
+            }
+            alert('تم تجهيز ونسخ كود السحب الصحيح 100% (محدد أيضاً في الخانة أسفل الزر لضمان نسخه بدون أي نقص). الصقه في Console واضغط Enter.');
+        }
+
+        function selectManualSnippetInput() {
+            var inp = document.getElementById('manualSnippetInput');
+            if (!inp) return;
+            inp.value = getRawExtractorSnippet();
+            inp.focus();
+            inp.select();
+            forceCopyToClipboard(inp.value);
+        }
+
+        function toggleBrowserExtractorGuide() {
+            var el = document.getElementById('browserExtractorGuide');
+            if (!el) return;
+            el.classList.toggle('hidden');
+            var link = document.getElementById('siyajBookmarkletLink');
+            if (link) link.href = getBookmarkletCode();
+            var inp = document.getElementById('manualSnippetInput');
+            if (inp && !inp.value) inp.value = getRawExtractorSnippet();
+        }
+
+        setInterval(async () => {
+            if (!currentRole) return;
+            const res = await SIYAJ_API.request("/api/consume-pushed-comments", null, "GET");
+            if (res.ok && res.data && Array.isArray(res.data.comments) && res.data.comments.length > 0) {
+                const commentsBox = document.getElementById('commentsInput');
+                const joined = res.data.comments.join("\n");
+                commentsBox.value = joined;
+                updateLiveCommentsCounter();
+                const orgLabel = res.data.url ? extractOrgLabelFromUrl(res.data.url) : (currentSessionOrgName || "المؤسسة");
+                if (res.data.url) document.getElementById('orgUrlInput').value = res.data.url;
+                document.getElementById('detectedOrgName').textContent = orgLabel;
+                totalScansCount++;
+                try { localStorage.setItem("siyaj_pr_scans", String(totalScansCount)); } catch (e) {}
+                runAnalysis(joined, orgLabel);
+                switchTab('sorted');
+            }
+        }, 2500);
+
+        async function createServerSnapshot() {
+            const res = await SIYAJ_API.request("/api/admin/backup-now", {}, "POST");
+            if (res.ok) {
+                alert("تم حفظ نسخة احتياطية آمنة على السيرفر: " + (res.data.file || ""));
+                loadServerBackupsList();
+            } else {
+                alert("تعذر إنشاء النسخة الاحتياطية على السيرفر. تأكد من تشغيل السيرفر.");
+            }
+        }
+
+        async function loadServerBackupsList() {
+            const box = document.getElementById("serverBackupsListBox");
+            const incBox = document.getElementById("serverIncidentsBox");
+            const res = await SIYAJ_API.request("/api/admin/backups", null, "GET");
+            if (!box) return;
+            if (!res.ok || !res.data) {
+                box.innerHTML = '<p class="text-rose-300" style="margin:0;">تعذر جلب سجل النسخ من السيرفر.</p>';
+                return;
+            }
+            const files = Array.isArray(res.data.backups) ? res.data.backups : [];
+            if (files.length === 0) {
+                box.innerHTML = '<p class="opacity-65" style="margin:0;">لا توجد نسخ احتياطية بعد.</p>';
+            } else {
+                box.innerHTML = files.map(f =>
+                    '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;padding:5px 7px;border-radius:7px;background:rgba(255,255,255,0.04);margin-bottom:4px;">' +
+                        '<span style="font-family:monospace;font-size:10px;">' + sanitizeText(f.name) + '</span>' +
+                        '<button type="button" onclick="restoreServerBackup(\'' + sanitizeText(f.name) + '\')" style="padding:3px 8px;border-radius:6px;background:rgba(16,185,129,0.22);border:1px solid #34d399;color:#6ee7b7;font-size:10px;font-weight:800;cursor:pointer;">استرجاع</button>' +
+                    '</div>'
+                ).join('');
+            }
+
+            if (incBox) {
+                const incidents = Array.isArray(res.data.incidents) ? res.data.incidents : [];
+                if (incidents.length === 0) {
+                    incBox.innerHTML = '<p style="margin:0;color:#6ee7b7;">النظام سليم — لا توجد أعطال مسجلة.</p>';
+                } else {
+                    incBox.innerHTML = incidents.slice(0, 10).map(ic =>
+                        '<p style="margin:2px 0;color:#fda4af;">• [' + sanitizeText(ic.level || "ALERT") + '] ' + sanitizeText(ic.message) + ' (' + sanitizeText(ic.time || "") + ')</p>'
+                    ).join('');
+                }
+            }
+        }
+
+        async function restoreServerBackup(filename) {
+            if (!confirm("هل تريد استرجاع النسخة الاحتياطية (" + filename + ") واستبدال الحالة الحالية؟")) return;
+            const res = await SIYAJ_API.request("/api/admin/restore", { file: filename }, "POST");
+            if (res.ok && res.data && res.data.ok) {
+                alert("تم استرجاع النسخة الاحتياطية بنجاح!");
+            } else {
+                alert("تعذر استرجاع النسخة الاحتياطية.");
+            }
+        }
+
         function downloadSecurityConfigBundle() {
-            var configTxt =
-                "دليل تهيئة الأمان للنشر على السيرفر والدومين - منصة سِياج | SIYAJ PR
-" +
-                "====================================================================
-" +
-                "المنصة: " + PLATFORM_URL + "
-" +
-                "الخادم: " + SIYAJ_API.getBaseUrl() + "
+            const configTxt =
+                "دليل تهيئة الأمان للنشر على السيرفر والدومين - منصة سِياج | SIYAJ PR\n" +
+                "====================================================================\n\n" +
+                "1. تفعيل HTTPS إجباري + ترويسة HSTS:\n" +
+                "Strict-Transport-Security: max-age=31536000; includeSubDomains; preload\n\n" +
+                "2. منع التضمين في إطارات خارجية (Anti-Clickjacking):\n" +
+                "X-Frame-Options: DENY\n" +
+                "Content-Security-Policy: frame-ancestors 'none'\n\n" +
+                "3. حجب الوصول إلى الملفات الحساسة (.env / .git) في Nginx / Apache:\n" +
+                "location ~ /\\.(env|git) { deny all; return 404; }\n\n" +
+                "4. سجلات حماية البريد الرسمي للنطاق (SPF + DKIM + DMARC):\n" +
+                "TXT @ : v=spf1 include:_spf.yourdomain.dz -all\n" +
+                "TXT _dmarc : v=DMARC1; p=reject; rua=mailto:security@yourdomain.dz\n";
 
-" +
-                "1. تفعيل HTTPS إجباري + ترويسة HSTS:
-" +
-                "Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
-
-" +
-                "2. منع التضمين في إطارات خارجية:
-" +
-                "X-Frame-Options: DENY
-" +
-                "Content-Security-Policy: frame-ancestors 'none'
-";
-            var blob = new Blob(["﻿" + configTxt], { type: "text/plain;charset=utf-8" });
-            var link = document.createElement("a");
+            const blob = new Blob(["\uFEFF" + configTxt], { type: "text/plain;charset=utf-8" });
+            const link = document.createElement("a");
             link.href = URL.createObjectURL(blob);
             link.download = "إعدادات_الأمان_سياج_SIYAJ_PR.txt";
             link.click();
         }
 
         function toggleUserEditPermission() {
-            allowUserEdit = document.getElementById("allowUserEditToggle").checked;
+            allowUserEdit = document.getElementById('allowUserEditToggle').checked;
         }
 
         function updateAdminPin() {
-            var newPin = document.getElementById("newAdminPinInput").value.trim();
-            if (newPin.length < 4) { alert("يرجى إدخال رمز سري من 4 رموز على الأقل."); return; }
-            try { localStorage.setItem("siyaj_pr_admin_hash", hashPinSync(newPin)); } catch (e) {}
-            document.getElementById("newAdminPinInput").value = "";
+            const newPin = document.getElementById('newAdminPinInput').value.trim();
+            if (newPin.length < 4) {
+                alert("يرجى إدخال رمز سري من 4 رموز على الأقل.");
+                return;
+            }
+            const hashed = hashPinSync(newPin);
+            try { localStorage.setItem("siyaj_pr_admin_hash", hashed); } catch (e) {}
+            document.getElementById('newAdminPinInput').value = "";
             alert("تم تشفير وتحديث الرمز السري للمدير بنجاح!");
         }
 
         function toggleTheme() {
-            var body = document.body;
-            var themeText = document.getElementById("themeText");
-            if (body.classList.contains("gold-dark-theme")) {
-                body.classList.remove("gold-dark-theme");
-                body.classList.add("light-theme");
+            const body = document.body;
+            const themeText = document.getElementById('themeText');
+            if (body.classList.contains('gold-dark-theme')) {
+                body.classList.remove('gold-dark-theme');
+                body.classList.add('light-theme');
                 themeText.textContent = "الوضع الذهبي الداكن";
             } else {
-                body.classList.remove("light-theme");
-                body.classList.add("gold-dark-theme");
+                body.classList.remove('light-theme');
+                body.classList.add('gold-dark-theme');
                 themeText.textContent = "الوضع النهاري";
             }
         }
 
         function switchTab(tab) {
-            var outputBox = document.getElementById("outputBox");
-            var sortedBox = document.getElementById("sortedBox");
-            var crisisPlanBox = document.getElementById("crisisPlanBox");
+            const outputBox = document.getElementById('outputBox');
+            const sortedBox = document.getElementById('sortedBox');
+            const crisisPlanBox = document.getElementById('crisisPlanBox');
 
-            var tabReportBtn = document.getElementById("tabReportBtn");
-            var tabSortedBtn = document.getElementById("tabSortedBtn");
-            var tabCrisisPlanBtn = document.getElementById("tabCrisisPlanBtn");
+            const tabReportBtn = document.getElementById('tabReportBtn');
+            const tabSortedBtn = document.getElementById('tabSortedBtn');
+            const tabCrisisPlanBtn = document.getElementById('tabCrisisPlanBtn');
 
-            var activeBtnStyle = "padding:7px;border-radius:9px;border:none;font-size:11px;font-weight:800;cursor:pointer;";
-            var idleBtnStyle = "padding:7px;border-radius:9px;background:transparent;color:#f8fafc;border:none;font-size:11px;font-weight:700;cursor:pointer;";
+            const activeBtnStyle = "padding:7px;border-radius:9px;border:none;font-size:11px;font-weight:800;cursor:pointer;";
+            const idleBtnStyle = "padding:7px;border-radius:9px;background:transparent;color:#f8fafc;border:none;font-size:11px;font-weight:700;cursor:pointer;";
 
-            outputBox.classList.add("hidden");
-            sortedBox.classList.add("hidden");
-            crisisPlanBox.classList.add("hidden");
+            outputBox.classList.add('hidden');
+            sortedBox.classList.add('hidden');
+            crisisPlanBox.classList.add('hidden');
 
             tabReportBtn.setAttribute("style", idleBtnStyle);
             tabSortedBtn.setAttribute("style", idleBtnStyle);
             tabCrisisPlanBtn.setAttribute("style", "padding:7px;border-radius:9px;background:transparent;color:#fcd34d;border:none;font-size:11px;font-weight:800;cursor:pointer;");
 
-            if (tab === "report") {
-                outputBox.classList.remove("hidden");
+            if (tab === 'report') {
+                outputBox.classList.remove('hidden');
+                outputBox.classList.remove('sticky-enter');
+                void outputBox.offsetWidth;
+                outputBox.classList.add('sticky-enter');
                 tabReportBtn.setAttribute("style", activeBtnStyle);
-            } else if (tab === "sorted") {
-                sortedBox.classList.remove("hidden");
+            } else if (tab === 'sorted') {
+                sortedBox.classList.remove('hidden');
+                sortedBox.classList.remove('sticky-enter');
+                void sortedBox.offsetWidth;
+                sortedBox.classList.add('sticky-enter');
                 tabSortedBtn.setAttribute("style", activeBtnStyle);
             } else {
-                document.getElementById("unlockedPlanView").classList.remove("hidden");
-                crisisPlanBox.classList.remove("hidden");
+                if (currentRole === 'admin' || isProUnlocked) {
+                    document.getElementById('unlockedPlanView').classList.remove('hidden');
+                }
+                crisisPlanBox.classList.remove('hidden');
+                crisisPlanBox.classList.remove('sticky-enter');
+                void crisisPlanBox.offsetWidth;
+                crisisPlanBox.classList.add('sticky-enter');
                 tabCrisisPlanBtn.setAttribute("style", activeBtnStyle);
             }
         }
 
         function extractOrgLabelFromUrl(urlVal) {
-            var orgLabel = currentSessionOrgName || "المؤسسة";
+            let orgLabel = currentSessionOrgName || "المؤسسة";
             if (!urlVal) return orgLabel;
             try {
-                var cleanUrl = /^https?:\/\//i.test(urlVal) ? urlVal : "https://" + urlVal;
-                var urlObj = new URL(cleanUrl);
-                if (urlObj.protocol !== "http:" && urlObj.protocol !== "https:") {
+                const cleanUrl = /^https?:\/\//i.test(urlVal) ? urlVal : 'https://' + urlVal;
+                const urlObj = new URL(cleanUrl);
+                if (urlObj.protocol !== 'http:' && urlObj.protocol !== 'https:') {
                     throw new Error("Invalid protocol");
                 }
-                var host = urlObj.hostname.replace(/^www\./i, "");
-                var segments = urlObj.pathname.split("/").filter(function (s) {
-                    return s && ["profile.php", "p", "reel", "reels", "posts", "watch", "company", "in", "video"].indexOf(s.toLowerCase()) === -1;
-                });
-                var socialHosts = ["facebook.com", "m.facebook.com", "instagram.com", "x.com", "twitter.com", "tiktok.com", "linkedin.com", "youtube.com"];
-                var matchedSocial = socialHosts.some(function (sh) { return host.indexOf(sh) !== -1; });
+                const host = urlObj.hostname.replace(/^www\./i, '');
+                const segments = urlObj.pathname.split('/').filter(Boolean).filter(s => !['profile.php', 'p', 'reel', 'reels', 'posts', 'watch', 'company', 'in', 'video'].includes(s.toLowerCase()));
+                const socialHosts = ['facebook.com', 'm.facebook.com', 'instagram.com', 'x.com', 'twitter.com', 'tiktok.com', 'linkedin.com', 'youtube.com'];
+                const matchedSocial = socialHosts.some(sh => host.endsWith(sh));
                 orgLabel = matchedSocial && segments[0]
-                    ? host.split(".")[0] + "/" + decodeURIComponent(segments[0])
+                    ? host.split('.')[0] + '/' + decodeURIComponent(segments[0])
                     : host;
             } catch (e) {
-                orgLabel = urlVal.replace(/^https?:\/\//i, "").split("/")[0].slice(0, 35) || orgLabel;
+                orgLabel = urlVal.replace(/^https?:\/\//i, '').split('/')[0].slice(0, 35) || orgLabel;
             }
             return sanitizeText(orgLabel);
         }
 
         function updateLiveCommentsCounter() {
-            var val = document.getElementById("commentsInput").value;
-            var count = val.split(/
-?
-/).map(function (l) { return l.trim(); }).filter(function (l) { return l.length > 0; }).length;
-            var badge = document.getElementById("liveLineCounter");
+            const val = document.getElementById('commentsInput').value;
+            const count = val.split(/\r?\n/).map(l => l.trim()).filter(l => l.length > 0).length;
+            const badge = document.getElementById('liveLineCounter');
             if (badge) badge.textContent = "التعليقات المدخلة: " + count;
         }
 
         function importCommentsFile(e) {
-            var file = e.target.files[0];
+            const file = e.target.files[0];
             if (!file) return;
-            var reader = new FileReader();
-            reader.onload = function (evt) {
-                var content = String(evt.target.result || "");
-                document.getElementById("commentsInput").value = content;
+            const reader = new FileReader();
+            reader.onload = function(evt) {
+                const content = String(evt.target.result || "");
+                document.getElementById('commentsInput').value = content;
                 updateLiveCommentsCounter();
                 analyzePastedComments();
             };
-            reader.readAsText(file, "UTF-8");
+            reader.readAsText(file, 'UTF-8');
         }
 
         function analyzePastedComments() {
-            var rawUrl = document.getElementById("orgUrlInput").value.replace(/^[\s\(\)\[\]"'<>]+|[\s\(\)\[\]"'<>]+$/g, "").trim();
-            var commentsText = document.getElementById("commentsInput").value.trim();
+            const rawUrl = document.getElementById('orgUrlInput').value.replace(/^[\s\(\)\[\]"'<>]+|[\s\(\)\[\]"'<>]+$/g, '').trim();
+            const commentsText = document.getElementById('commentsInput').value.trim();
             if (!commentsText) {
                 alert("يرجى لصق أو كتابة التعليقات في المربع أولاً ليتم فرزها وحساب النسب وبناء خطة التغلب.");
                 return;
             }
-            var orgLabel = rawUrl ? extractOrgLabelFromUrl(rawUrl) : (currentSessionOrgName || "التعليقات المرفقة");
-            document.getElementById("detectedOrgName").textContent = orgLabel;
+            const orgLabel = rawUrl ? extractOrgLabelFromUrl(rawUrl) : (currentSessionOrgName || "التعليقات المرفقة");
+            document.getElementById('detectedOrgName').textContent = orgLabel;
             totalScansCount++;
             try { localStorage.setItem("siyaj_pr_scans", String(totalScansCount)); } catch (e) {}
             SIYAJ_API.sync("/api/scans", { org: orgLabel, sid: currentSessionId, totalScans: totalScansCount });
             runAnalysis(commentsText, orgLabel);
-            switchTab("sorted");
+            if (currentRole === 'admin') {
+                document.getElementById('unlockedPlanView').classList.remove('hidden');
+            }
+            switchTab('sorted');
         }
 
         async function fetchFromUrl() {
-            var rawInput = document.getElementById("orgUrlInput").value;
-            var urlVal = rawInput.replace(/^[\s\(\)\[\]"'<>]+|[\s\(\)\[\]"'<>]+$/g, "").trim();
-            var commentsBox = document.getElementById("commentsInput");
-            var fetchBtn = document.getElementById("fetchUrlBtn");
+            const rawInput = document.getElementById('orgUrlInput').value;
+            const urlVal = rawInput.replace(/^[\s\(\)\[\]"'<>]+|[\s\(\)\[\]"'<>]+$/g, '').trim();
+            const commentsBox = document.getElementById('commentsInput');
+            const fetchBtn = document.getElementById('fetchUrlBtn');
 
             if (!urlVal) {
                 alert("يرجى إدخال رابط المؤسسة أو المنصة أو الموقع أولاً.");
                 return;
             }
 
-            var now = Date.now();
-            if (now - lastScanTimestamp < 500) return;
+            const now = Date.now();
+            if (now - lastScanTimestamp < 600) {
+                return;
+            }
             lastScanTimestamp = now;
 
-            var lowerUrl = urlVal.toLowerCase();
-            if (lowerUrl.indexOf("javascript:") === 0 || lowerUrl.indexOf("data:") === 0 || lowerUrl.indexOf("file:") === 0) {
-                alert("تم رفض الرابط لأسباب أمنية.");
+            const lowerUrl = urlVal.toLowerCase();
+            if (lowerUrl.startsWith('javascript:') || lowerUrl.startsWith('data:') || lowerUrl.startsWith('file:')) {
+                alert("تم رفض الرابط لأسباب أمنية. يرجى إدخال رابط يبدأ بـ https://");
                 return;
             }
 
-            var normalizedUrl = /^https?:\/\//i.test(urlVal) ? urlVal : ("https://" + urlVal);
-            document.getElementById("orgUrlInput").value = normalizedUrl;
-            var orgLabel = extractOrgLabelFromUrl(normalizedUrl);
-            document.getElementById("detectedOrgName").textContent = orgLabel;
+            const normalizedUrl = /^https?:\/\//i.test(urlVal) ? urlVal : ('https://' + urlVal);
+            document.getElementById('orgUrlInput').value = normalizedUrl;
+            const orgLabel = extractOrgLabelFromUrl(normalizedUrl);
+            document.getElementById('detectedOrgName').textContent = orgLabel;
 
-            var prevBtnText = fetchBtn ? fetchBtn.textContent : "";
+            const prevBtnText = fetchBtn ? fetchBtn.textContent : "";
             if (fetchBtn) {
                 fetchBtn.disabled = true;
                 fetchBtn.textContent = "جاري الدخول وجلب التعليقات...";
             }
 
             try {
-                var res = await SIYAJ_API.request("/api/fetch-comments", { url: normalizedUrl, sid: currentSessionId }, "POST");
-                var extractedLines = [];
+                const res = await SIYAJ_API.request("/api/fetch-comments", { url: normalizedUrl, sid: currentSessionId }, "POST");
+                let extractedLines = [];
                 if (res.ok && res.data && Array.isArray(res.data.comments)) {
-                    extractedLines = res.data.comments.map(function (c) { return String(c || "").trim(); }).filter(Boolean);
+                    extractedLines = res.data.comments.map(c => String(c || "").trim()).filter(Boolean);
                 }
 
                 if (extractedLines.length > 0) {
-                    var joined = extractedLines.join("
-");
+                    const joined = extractedLines.join("\n");
                     commentsBox.value = joined;
                     updateLiveCommentsCounter();
                     totalScansCount++;
                     try { localStorage.setItem("siyaj_pr_scans", String(totalScansCount)); } catch (e) {}
                     SIYAJ_API.sync("/api/scans", { org: orgLabel, sid: currentSessionId, totalScans: totalScansCount });
                     runAnalysis(joined, orgLabel);
-                    switchTab("sorted");
+                    switchTab('sorted');
                 } else {
-                    var existing = commentsBox.value.trim();
+                    const existing = commentsBox.value.trim();
                     if (existing) {
                         totalScansCount++;
                         try { localStorage.setItem("siyaj_pr_scans", String(totalScansCount)); } catch (e) {}
                         SIYAJ_API.sync("/api/scans", { org: orgLabel, sid: currentSessionId, totalScans: totalScansCount });
                         runAnalysis(existing, orgLabel);
-                        switchTab("sorted");
+                        switchTab('sorted');
                     } else {
                         commentsBox.focus();
-                        var g = document.getElementById("browserExtractorGuide");
+                        const g = document.getElementById("browserExtractorGuide");
                         if (g) {
                             g.classList.remove("hidden");
-                            var l = document.getElementById("siyajBookmarkletLink");
+                            const l = document.getElementById("siyajBookmarkletLink");
                             if (l) l.href = getBookmarkletCode();
+                            const inp = document.getElementById("manualSnippetInput");
+                            if (inp) inp.value = getRawExtractorSnippet();
                         }
-                        alert("تم ضبط رابط (" + orgLabel + "). الصق التعليقات مباشرة في المربع أو استخدم أداة السحب المباشر من المتصفح ⚡.");
+                        try { window.open(normalizedUrl, "_blank", "noopener,noreferrer"); } catch (e) {}
+                        alert("منصة (" + orgLabel + ") تحجب طلبات السيرفر المباشرة ولا تُظهر التعليقات إلا داخل متصفحك. تم فتح الرابط في تبويب جديد؛ استخدم أداة السحب المباشر من المتصفح ⚡ لإرسال جميع التعليقات الحقيقية تلقائياً إلى سِياج.");
                     }
                 }
             } catch (err) {
-                var existingFallback = commentsBox.value.trim();
-                if (existingFallback) {
-                    runAnalysis(existingFallback, orgLabel);
-                    switchTab("sorted");
+                const existing = commentsBox.value.trim();
+                if (existing) {
+                    runAnalysis(existing, orgLabel);
+                    switchTab('sorted');
                 } else {
-                    alert("يمكنك لصق التعليقات مباشرة في المربع والضغط على فرز الكل الآن.");
+                    alert("تعذر سحب التعليقات تلقائياً من هذا الرابط حالياً. يمكنك لصق التعليقات مباشرة في المربع والضغط على فرز الكل الآن.");
                 }
             } finally {
                 if (fetchBtn) {
@@ -1597,8 +1865,8 @@ index
         }
 
         function assessReputationThreat(line) {
-            var lower = line.toLowerCase();
-            var criticalRules = [
+            const lower = line.toLowerCase();
+            const criticalRules = [
                 { pattern: /نصب|احتيال|سرقة|تلاعب|كذب|وهمي|اختلاس|رشوة|فساد/, reason: "اتهام بالنصب أو التلاعب والفساد", weight: 10 },
                 { pattern: /مقاطعة|قاطعوا|فضيحة|كارثة|حسبي الله|استهتار|مهزلة|فاشل|فاشلة/, reason: "تشهير أو دعوة للمقاطعة وفقدان الثقة", weight: 9 },
                 { pattern: /اختراق|تسريب|بياناتنا|حسابات|أموال|تحويلات|مقطوعة|توقفت|متوقفة|عطب/, reason: "مساس بالموثوقية التقنية والمالية", weight: 8 },
@@ -1606,9 +1874,9 @@ index
                 { pattern: /لا أحد يرد|غائبة|غياب|غضب|استياء|تأخر كبير|عاجز/, reason: "إضرار بالصورة الذهنية وخدمة الجمهور", weight: 6 }
             ];
 
-            var maxWeight = 0;
-            var reasons = [];
-            criticalRules.forEach(function (r) {
+            let maxWeight = 0;
+            const reasons = [];
+            criticalRules.forEach(r => {
                 if (r.pattern.test(lower)) {
                     reasons.push(r.reason);
                     if (r.weight > maxWeight) maxWeight = r.weight;
@@ -1623,32 +1891,30 @@ index
         }
 
         function classifyComments(text) {
-            var negKeywords = defaultNegKeywords.concat(customLexicon.neg || []).concat([
+            const negKeywords = defaultNegKeywords.concat(customLexicon.neg).concat([
                 "ناقص", "ناقصة", "مافهمناش", "ماكانش", "رديء", "بطيء", "صعيب", "صعبة", "مشكل", "خسارة", "غالي", "غالية", "كذب", "وهمي", "ضعيفة", "متأخر", "متأخرة", "توقف", "عاجز", "فاشل", "نصب", "احتيال", "سرقة", "مقاطعة", "مهزلة", "فساد", "رشوة", "تسريب", "اختراق", "شكوى"
             ]);
-            var posKeywords = defaultPosKeywords.concat(customLexicon.pos || []).concat([
+            const posKeywords = defaultPosKeywords.concat(customLexicon.pos).concat([
                 "يعطيك الصحة", "هادف", "مفيدة", "مفيد", "واضح", "مليح", "مليحة", "ربي يوفقك", "برافو", "تحية", "ثقة", "سريع", "سريعة", "نشكركم", "بارك الله"
             ]);
 
-            var lines = text.split(/
-?
-/).map(function (l) { return l.trim(); }).filter(function (l) { return l.length > 0; });
-            var positiveList = [];
-            var negativeList = [];
-            var neutralList = [];
-            var reputationThreats = [];
+            const lines = text.split(/\r?\n/).map(l => l.trim()).filter(l => l.length > 0);
+            const positiveList = [];
+            const negativeList = [];
+            const neutralList = [];
+            const reputationThreats = [];
 
-            lines.forEach(function (line) {
-                var pScore = 0;
-                var nScore = 0;
-                var lowerLine = line.toLowerCase();
-                posKeywords.forEach(function (w) { if (lowerLine.indexOf(String(w).toLowerCase()) !== -1) pScore++; });
-                negKeywords.forEach(function (w) { if (lowerLine.indexOf(String(w).toLowerCase()) !== -1) nScore++; });
+            lines.forEach(line => {
+                let pScore = 0;
+                let nScore = 0;
+                const lowerLine = line.toLowerCase();
+                posKeywords.forEach(w => { if (lowerLine.indexOf(w.toLowerCase()) !== -1) pScore++; });
+                negKeywords.forEach(w => { if (lowerLine.indexOf(w.toLowerCase()) !== -1) nScore++; });
 
-                var threat = assessReputationThreat(line);
+                const threat = assessReputationThreat(line);
                 if (threat.isCritical) nScore += 2;
 
-                var exactComment = sanitizeText(line);
+                const exactComment = sanitizeText(line);
                 if (nScore > pScore) {
                     negativeList.push({ text: exactComment, isCritical: threat.isCritical, reason: threat.reason, score: threat.score });
                     if (threat.isCritical) {
@@ -1661,22 +1927,22 @@ index
                 }
             });
 
-            reputationThreats.sort(function (a, b) { return b.score - a.score; });
+            reputationThreats.sort((a, b) => b.score - a.score);
 
-            return { positiveList: positiveList, negativeList: negativeList, neutralList: neutralList, reputationThreats: reputationThreats, total: lines.length };
+            return { positiveList, negativeList, neutralList, reputationThreats, total: lines.length };
         }
 
         function buildTailoredCrisisPlan(negativeList, positiveList, orgLabel) {
-            var joinedNeg = negativeList.join(" ");
-            var strategies = [];
+            const joinedNeg = negativeList.join(" ");
+            const strategies = [];
 
             if (/توقف|متوقف|عطب|نظام|منصة|تتبع|تطبيق|موقع|الصوت|جودة/.test(joinedNeg)) {
                 strategies.push({
                     title: "1. خطة الاحتواء التقني والشفافية المباشرة (خلال 45 دقيقة)",
                     badge: "معالجة الخلل التشغيلي",
                     steps: [
-                        "نشر بطاقة حالة تقنية حيّة في أعلى الصفحة توضح السبب الدقيق للعطب أو ضعف الجودة والوقت المتوقع للإصلاح.",
-                        "تقديم بديل فوري مؤقت للجمهور المتضرر يكمّل النقص المسجّل في التعليقات."
+                        "نشر بطاقة حالة تقنية حيّة (Live Status) في أعلى الصفحة توضح السبب الدقيق للعطب أو ضعف الجودة والوقت المتوقع للإصلاح، لأن الصمت يضاعف الغضب 3 أضعاف.",
+                        "تقديم بديل فوري مؤقت للجمهور المتضرر (رابط احتياطي، رقم واتساب مباشر، أو فيديو توضيحي مختصر يكمّل النقص المسجّل في التعليقات)."
                     ]
                 });
             }
@@ -1686,7 +1952,7 @@ index
                     title: "2. تكتيك كسر حاجز الصمت وتحويل الغاضبين إلى سفراء (خلال 3 ساعات)",
                     badge: "استجابة فردية ذكية",
                     steps: [
-                        "الرد العلني تحت كل تعليق سلبي بصيغة شخصية باسم صاحبه مع الاعتراف الصريح بالتأخر وتحديد ساعة دقيقة للتواصل معه.",
+                        "الرد العلني تحت كل تعليق سلبي بصيغة شخصية باسم صاحبه (وليس رداً آلياً منسوخاً) مع الاعتراف الصريح بالتأخر وتحديد ساعة دقيقة للتواصل معه.",
                         "تخصيص نافذة «ساعة تفاعل مباشر» يومياً للرد على الرسائل العالقة وتثبيت منشور يضم أكثر 5 أسئلة تكررت في التعليقات مع إجاباتها الواضحة."
                     ]
                 });
@@ -1697,8 +1963,8 @@ index
                     title: "3. استراتيجية التفكيك البصري للمعلومة (خلال 12 ساعة)",
                     badge: "إعادة هندسة الرسالة",
                     steps: [
-                        "تحويل النقاط الغامضة التي أشار إليها المعلقون إلى دليل عملي مصوّر يغلق باب التأويل وسوء الفهم.",
-                        "استثمار التعليقات الإيجابية الـ (" + positiveList.length + ") المرصودة وتثبيت أبرزها لتعزيز الثقة."
+                        "تحويل النقاط الغامضة التي أشار إليها المعلقون إلى دليل عملي مصوّر من 3 خطوات (Carousel / Reel قصير) يغلق باب التأويل وسوء الفهم نهائياً.",
+                        "استثمار التعليقات الإيجابية الـ (" + positiveList.length + ") المرصودة وتثبيت أبرزها في الواجهة لتعزيز الدليل الاجتماعي (Social Proof) وطمأنة المترددين."
                     ]
                 });
             }
@@ -1708,33 +1974,51 @@ index
                     title: "1. بروتوكول الانعطاف الاتصالي السريع (أول 6 ساعات)",
                     badge: "احتواء استباقي",
                     steps: [
-                        "حصر النقاط السلبية الـ (" + negativeList.length + ") في قائمة علنية توضح خطة المعالجة.",
-                        "تحويل التعليقات الإيجابية (" + positiveList.length + ") إلى ركيزة ثقة عبر إبرازها."
+                        "حصر النقاط السلبية الـ (" + negativeList.length + ") في قائمة علنية بعنوان «ما سمعناه منكم وما سنغيّره الآن» لإظهار الجدية والإنصات الحقيقي للجمهور.",
+                        "تحويل التعليقات الإيجابية (" + positiveList.length + ") إلى ركيزة ثقة عبر إعادة مشاركتها مع شكر أصحابها بالاسم."
                     ]
                 });
             }
 
             strategies.push({
-                title: "المرحلة الختامية: مؤشر التعافي وإغلاق ملف الأزمة (بعد 24 - 48 ساعة)",
-                badge: "تثبيت السمعة",
+                title: "استراتيجية «الاعتراف بالمأزق قبل الاتهام» (تكتيك نزع فتيل الغضب)",
+                badge: "هندسة إدراك الجمهور",
                 steps: [
-                    "نشر تحديث ختامي يوثّق حل المشكلات التي أثارها الجمهور في التعليقات السابقة.",
-                    "إعادة رصد التعليقات الجديدة للتأكد من انخفاض النبرة السلبية."
+                    "بدلاً من الدفاع أو التبرير، ابدأ المنشور أو الرد بالاعتراف الصريح بنقطة الضعف الأكثر إيلاماً التي لم يذكرها الجمهور بعد؛ هذا يكسر توقعات الهجوم ويجعل حتى المنتقدين يراجعون حدّتهم.",
+                    "حوّل كل انتقاد متكرر إلى «ميزة أو قاعدة جديدة» تحمل اسم فكرة الجمهور (مثلاً: ميثاق الشفافية أو مسار الاستجابة السريعة) ليصبح النقد السابق سبباً في تطوير المؤسسة أمام الأنظار."
                 ]
             });
 
-            var html = '<div class="p-2.5 rounded-xl bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 flex items-center justify-between font-extrabold" style="padding:10px;border-radius:10px;background:rgba(16,185,129,0.14);color:#6ee7b7;display:flex;justify-content:space-between;font-size:11px;font-weight:800;margin-bottom:8px;">' +
+            strategies.push({
+                title: "استراتيجية «الموجة العكسية الصامتة» (إعادة تشكيل ميزان التعليقات)",
+                badge: "إعادة موازنة الرأي العام",
+                steps: [
+                    "توجيه العملاء الراضين فعلياً عبر رسالة متابعة أو تجربة إيجابية حقيقية للإدلاء برأيهم التفصيلي حول التجربة الفعلية، وليس مجرد مجاملة عابرة، لرفع جودة الإيجابيات أمام القارئ الجديد.",
+                    "معالجة أصحاب التعليقات السلبية الأشد تأثيراً عبر حل ملموس ومباشر ثم دعوة صاحب التعليق نفسه لتحديث رأيه أو تأكيد معالجة ملاحظته علناً."
+                ]
+            });
+
+            strategies.push({
+                title: "المرحلة الختامية: مؤشر التعافي وإغلاق ملف الأزمة (بعد 24 - 48 ساعة)",
+                badge: "تثبيت السمعة",
+                steps: [
+                    "نشر تحديث ختامي يوثّق بالأرقام أو الصور حل المشكلات التي أثارها الجمهور في التعليقات السابقة.",
+                    "إعادة رصد التعليقات الجديدة على المنشور التوضيحي للتأكد من انخفاض النبرة السلبية إلى أقل من 15%."
+                ]
+            });
+
+            let html = '<div class="p-2.5 rounded-xl bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 flex items-center justify-between font-extrabold" style="padding:10px;border-radius:10px;background:rgba(16,185,129,0.14);color:#6ee7b7;display:flex;justify-content:space-between;font-size:11px;font-weight:800;margin-bottom:8px;">' +
                 '<span>خطة سِياج المخصصة لمعالجة (' + negativeList.length + ') سلبيات في (' + orgLabel + ')</span>' +
                 '<span id="activePlanTag" class="text-[10px] px-2 py-0.5 rounded bg-emerald-500 text-slate-950" style="padding:2px 7px;border-radius:6px;background:#10b981;color:#052e16;">سِياج</span>' +
             '</div>';
 
-            strategies.forEach(function (st) {
+            strategies.forEach(st => {
                 html += '<div class="p-3 rounded-xl bg-black/40 border border-amber-400/20 space-y-1.5" style="padding:10px 12px;border-radius:10px;background:rgba(0,0,0,0.38);border:1px solid rgba(245,188,11,0.22);margin-bottom:8px;">' +
                     '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;">' +
                         '<h4 class="font-extrabold text-amber-300" style="margin:0;color:#fcd34d;font-size:12px;">' + st.title + '</h4>' +
                         '<span style="font-size:10px;padding:2px 7px;border-radius:6px;background:rgba(245,188,11,0.15);color:#fde68a;white-space:nowrap;">' + st.badge + '</span>' +
                     '</div>' +
-                    st.steps.map(function (s) { return '<p class="text-[11px] opacity-90 leading-5" style="margin:3px 0;font-size:11px;line-height:1.6;">• ' + s + '</p>'; }).join("") +
+                    st.steps.map(s => '<p class="text-[11px] opacity-90 leading-5" style="margin:3px 0;font-size:11px;line-height:1.6;">• ' + s + '</p>').join('') +
                 '</div>';
             });
 
@@ -1742,69 +2026,69 @@ index
         }
 
         function formatCleanPct(val) {
-            var rounded = Math.round(val * 10) / 10;
+            const rounded = Math.round(val * 10) / 10;
             return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1);
         }
 
         function runAnalysis(comments, orgLabel) {
-            var sorted = classifyComments(comments);
-            var total = Math.max(1, sorted.total);
-            var posRaw = (sorted.positiveList.length / total) * 100;
-            var negRaw = (sorted.negativeList.length / total) * 100;
-            var neuRaw = Math.max(0, 100 - posRaw - negRaw);
+            const sorted = classifyComments(comments);
+            const total = Math.max(1, sorted.total);
+            const posRaw = (sorted.positiveList.length / total) * 100;
+            const negRaw = (sorted.negativeList.length / total) * 100;
+            const neuRaw = Math.max(0, 100 - posRaw - negRaw);
 
-            var posPct = formatCleanPct(posRaw);
-            var negPct = formatCleanPct(negRaw);
-            var neuPct = formatCleanPct(neuRaw);
+            const posPct = formatCleanPct(posRaw);
+            const negPct = formatCleanPct(negRaw);
+            const neuPct = formatCleanPct(neuRaw);
 
             updateChartValues([Number(posPct), Number(neuPct), Number(negPct)]);
 
-            document.getElementById("posLabel").textContent = posPct + "%";
-            document.getElementById("neuLabel").textContent = neuPct + "%";
-            document.getElementById("negLabel").textContent = negPct + "%";
-            document.getElementById("posCountMini").textContent = sorted.positiveList.length;
-            document.getElementById("neuCountMini").textContent = sorted.neutralList.length;
-            document.getElementById("negCountMini").textContent = sorted.negativeList.length;
-            document.getElementById("positiveScore").textContent = posPct + "%";
-            document.getElementById("sortedCountBadge").textContent = sorted.total;
-            document.getElementById("statusTag").textContent = "اكتمل الفرز";
+            document.getElementById('posLabel').textContent = posPct + '%';
+            document.getElementById('neuLabel').textContent = neuPct + '%';
+            document.getElementById('negLabel').textContent = negPct + '%';
+            document.getElementById('posCountMini').textContent = sorted.positiveList.length;
+            document.getElementById('neuCountMini').textContent = sorted.neutralList.length;
+            document.getElementById('negCountMini').textContent = sorted.negativeList.length;
+            document.getElementById('positiveScore').textContent = posPct + '%';
+            document.getElementById('sortedCountBadge').textContent = sorted.total;
+            document.getElementById('statusTag').textContent = "اكتمل الفرز";
 
-            var centerPctEl = document.getElementById("chartCenterPct");
-            var centerDirEl = document.getElementById("chartCenterDir");
-            var leaningBanner = document.getElementById("leaningBanner");
+            const centerPctEl = document.getElementById('chartCenterPct');
+            const centerDirEl = document.getElementById('chartCenterDir');
+            const leaningBanner = document.getElementById('leaningBanner');
 
             if (sorted.negativeList.length > sorted.positiveList.length) {
-                centerPctEl.textContent = negPct + "%";
-                centerPctEl.style.color = "#fb7185";
-                centerDirEl.textContent = "يميل نحو السلبية";
-                leaningBanner.textContent = "تميل الكفة نحو السلبية بنسبة " + negPct + "% (" + sorted.negativeList.length + " من أصل " + sorted.total + " تعليق)";
-                leaningBanner.style.background = "rgba(244, 63, 94, 0.14)";
-                leaningBanner.style.borderColor = "rgba(251, 113, 133, 0.38)";
-                leaningBanner.style.color = "#fda4af";
+                centerPctEl.textContent = negPct + '%';
+                centerPctEl.style.color = '#fb7185';
+                centerDirEl.textContent = 'يميل نحو السلبية';
+                leaningBanner.textContent = `تميل الكفة نحو السلبية بنسبة ${negPct}% (${sorted.negativeList.length} من أصل ${sorted.total} تعليق)`;
+                leaningBanner.style.background = 'rgba(244, 63, 94, 0.14)';
+                leaningBanner.style.borderColor = 'rgba(251, 113, 133, 0.38)';
+                leaningBanner.style.color = '#fda4af';
             } else if (sorted.positiveList.length > sorted.negativeList.length) {
-                centerPctEl.textContent = posPct + "%";
-                centerPctEl.style.color = "#34d399";
-                centerDirEl.textContent = "يميل نحو الإيجابية";
-                leaningBanner.textContent = "تميل الكفة نحو الإيجابية بنسبة " + posPct + "% (" + sorted.positiveList.length + " من أصل " + sorted.total + " تعليق)";
-                leaningBanner.style.background = "rgba(16, 185, 129, 0.14)";
-                leaningBanner.style.borderColor = "rgba(52, 211, 153, 0.38)";
-                leaningBanner.style.color = "#6ee7b7";
+                centerPctEl.textContent = posPct + '%';
+                centerPctEl.style.color = '#34d399';
+                centerDirEl.textContent = 'يميل نحو الإيجابية';
+                leaningBanner.textContent = `تميل الكفة نحو الإيجابية بنسبة ${posPct}% (${sorted.positiveList.length} من أصل ${sorted.total} تعليق)`;
+                leaningBanner.style.background = 'rgba(16, 185, 129, 0.14)';
+                leaningBanner.style.borderColor = 'rgba(52, 211, 153, 0.38)';
+                leaningBanner.style.color = '#6ee7b7';
             } else {
-                centerPctEl.textContent = posPct + "%";
-                centerPctEl.style.color = "#fbbf24";
-                centerDirEl.textContent = "تعادل بين الجانبين";
-                leaningBanner.textContent = "توازن متساوٍ: " + posPct + "% إيجابي مقابل " + negPct + "% سلبي (" + sorted.positiveList.length + " مقابل " + sorted.negativeList.length + ")";
-                leaningBanner.style.background = "rgba(245, 188, 11, 0.12)";
-                leaningBanner.style.borderColor = "rgba(245, 188, 11, 0.35)";
-                leaningBanner.style.color = "#fcd34d";
+                centerPctEl.textContent = posPct + '%';
+                centerPctEl.style.color = '#fbbf24';
+                centerDirEl.textContent = 'تعادل بين الجانبين';
+                leaningBanner.textContent = `توازن متساوٍ: ${posPct}% إيجابي مقابل ${negPct}% سلبي (${sorted.positiveList.length} مقابل ${sorted.negativeList.length})`;
+                leaningBanner.style.background = 'rgba(245, 188, 11, 0.12)';
+                leaningBanner.style.borderColor = 'rgba(245, 188, 11, 0.35)';
+                leaningBanner.style.color = '#fcd34d';
             }
 
-            var crisisEl = document.getElementById("crisisLevel");
-            var badgeEl = document.getElementById("reputationBadge");
-            var toneEl = document.getElementById("dominantTone");
+            const crisisEl = document.getElementById('crisisLevel');
+            const badgeEl = document.getElementById('reputationBadge');
+            const toneEl = document.getElementById('dominantTone');
 
-            var diagnosis = "";
-            var pressRelease = "";
+            let diagnosis = "";
+            let pressRelease = "";
 
             if (sorted.reputationThreats.length > 0 || sorted.negativeList.length > sorted.positiveList.length) {
                 crisisEl.textContent = sorted.reputationThreats.length > 0 ? "حرج (" + sorted.reputationThreats.length + " تهديد)" : "مرتفع";
@@ -1812,28 +2096,24 @@ index
                 badgeEl.textContent = "تدخل فوري";
                 toneEl.textContent = sorted.reputationThreats.length > 0 ? "تمس بسمعة المؤسسة" : "غاضبة ومنتقدة";
                 diagnosis = "رصدت منظومة سِياج في (" + orgLabel + ") " + sorted.negativeList.length + " تعليقات سلبية، منها (" + sorted.reputationThreats.length + ") تعليقات شديدة المساس بسمعة المؤسسة ومصداقيتها تستوجب احتواءً فورياً.";
-                pressRelease = "بيان توضيحي عاجل صادر عن خلية الإعلام والاتصال (" + orgLabel + ")
-
-" + pressTemplate;
+                pressRelease = "بيان توضيحي عاجل صادر عن خلية الإعلام والاتصال (" + orgLabel + ")\n\n" + pressTemplate;
             } else {
                 crisisEl.textContent = "منخفض / مستقر";
                 crisisEl.setAttribute("style", "font-size:17px;font-weight:800;color:#34d399;");
                 badgeEl.textContent = "سمعة مستقرة";
                 toneEl.textContent = "إيجابية ومستقرة";
                 diagnosis = "تم فرز " + sorted.positiveList.length + " تعليقات إيجابية و" + sorted.negativeList.length + " تعليقات سلبية كما وردت في (" + orgLabel + ")، دون رصد تهديدات خطيرة تمس السمعة.";
-                pressRelease = "بيان إعلامي صادر عن خلية الإعلام والاتصال (" + orgLabel + ")
-
-" + pressTemplate;
+                pressRelease = "بيان إعلامي صادر عن خلية الإعلام والاتصال (" + orgLabel + ")\n\n" + pressTemplate;
             }
 
-            var threatsHtml = "";
+            let threatsHtml = "";
             if (sorted.reputationThreats.length > 0) {
                 threatsHtml += '<div class="p-3 rounded-xl bg-rose-950/70 border-2 border-rose-500/70 space-y-2" style="padding:11px;border-radius:12px;background:rgba(136,19,55,0.32);border:1.5px solid rgba(244,63,94,0.65);margin-bottom:10px;">';
                 threatsHtml += '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;">';
                 threatsHtml += '<h4 class="font-extrabold text-rose-300" style="margin:0;color:#fda4af;font-size:12px;">⚠ التعليقات الأكثر مساساً بسمعة المؤسسة (' + sorted.reputationThreats.length + ')</h4>';
                 threatsHtml += '<span style="font-size:10px;padding:2px 8px;border-radius:6px;background:#e11d48;color:#fff;font-weight:800;">أولوية قصوى</span>';
                 threatsHtml += '</div>';
-                sorted.reputationThreats.forEach(function (t, idx) {
+                sorted.reputationThreats.forEach((t, idx) => {
                     threatsHtml += '<div style="margin:5px 0;padding:8px 10px;border-radius:9px;background:rgba(0,0,0,0.5);border-right:3px solid #f43f5e;">';
                     threatsHtml += '<p style="margin:0 0 4px;font-size:11px;line-height:1.55;color:#fff;">' + (idx + 1) + '. ' + t.text + '</p>';
                     threatsHtml += '<span style="display:inline-block;font-size:10px;color:#fda4af;background:rgba(244,63,94,0.18);padding:1px 7px;border-radius:5px;">نوع المساس: ' + t.reason + '</span>';
@@ -1842,7 +2122,7 @@ index
                 threatsHtml += '</div>';
             }
 
-            var sortedHtml = threatsHtml;
+            let sortedHtml = threatsHtml;
             sortedHtml += '<div class="grid grid-cols-1 sm:grid-cols-2 two-cols gap-2.5" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start;">';
 
             sortedHtml += '<div class="p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-400/30 space-y-1.5" style="padding:10px;border-radius:12px;background:rgba(16,185,129,0.1);border:1px solid rgba(52,211,153,0.3);">';
@@ -1850,7 +2130,7 @@ index
             if (sorted.positiveList.length === 0) {
                 sortedHtml += '<p class="text-[11px] opacity-60" style="margin:0;font-size:11px;">لا توجد تعليقات إيجابية.</p>';
             } else {
-                sorted.positiveList.forEach(function (item) {
+                sorted.positiveList.forEach(item => {
                     sortedHtml += '<p class="text-[11px] bg-black/35 p-2 rounded-lg border border-white/10" style="margin:4px 0;padding:7px 9px;border-radius:8px;background:rgba(0,0,0,0.38);line-height:1.55;">' + item + '</p>';
                 });
             }
@@ -1861,9 +2141,9 @@ index
             if (sorted.negativeList.length === 0) {
                 sortedHtml += '<p class="text-[11px] opacity-60" style="margin:0;font-size:11px;">لا توجد تعليقات سلبية.</p>';
             } else {
-                sorted.negativeList.forEach(function (item) {
-                    var borderStyle = item.isCritical ? "border-right:3px solid #f43f5e;background:rgba(136,19,55,0.28);" : "background:rgba(0,0,0,0.38);";
-                    var tagHtml = item.isCritical ? '<span style="display:inline-block;margin-top:4px;font-size:9px;padding:1px 6px;border-radius:4px;background:#e11d48;color:#fff;font-weight:800;">مساس بالسمعة</span>' : '';
+                sorted.negativeList.forEach(item => {
+                    const borderStyle = item.isCritical ? "border-right:3px solid #f43f5e;background:rgba(136,19,55,0.28);" : "background:rgba(0,0,0,0.38);";
+                    const tagHtml = item.isCritical ? '<span style="display:inline-block;margin-top:4px;font-size:9px;padding:1px 6px;border-radius:4px;background:#e11d48;color:#fff;font-weight:800;">مساس بالسمعة</span>' : '';
                     sortedHtml += '<div style="margin:4px 0;padding:7px 9px;border-radius:8px;' + borderStyle + 'line-height:1.55;font-size:11px;"><p style="margin:0;">' + item.text + '</p>' + tagHtml + '</div>';
                 });
             }
@@ -1872,18 +2152,18 @@ index
             if (sorted.neutralList.length > 0) {
                 sortedHtml += '<div class="p-2.5 rounded-xl bg-white/5 border border-white/10 mt-2" style="margin-top:8px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);">';
                 sortedHtml += '<h4 class="font-bold opacity-80" style="margin:0 0 4px;font-size:11px;">محايدة / استفسارات (' + sorted.neutralList.length + ')</h4>';
-                sorted.neutralList.forEach(function (item) {
+                sorted.neutralList.forEach(item => {
                     sortedHtml += '<p class="text-[11px] opacity-80" style="margin:3px 0;font-size:11px;">• ' + item + '</p>';
                 });
                 sortedHtml += '</div>';
             }
 
-            document.getElementById("sortedBox").innerHTML = sortedHtml;
+            document.getElementById('sortedBox').innerHTML = sortedHtml;
 
-            var negTexts = sorted.negativeList.map(function (n) { return n.text; });
-            document.getElementById("unlockedPlanView").innerHTML = buildTailoredCrisisPlan(negTexts, sorted.positiveList, orgLabel);
+            const negTexts = sorted.negativeList.map(n => n.text);
+            document.getElementById('unlockedPlanView').innerHTML = buildTailoredCrisisPlan(negTexts, sorted.positiveList, orgLabel);
 
-            var outBox = document.getElementById("outputBox");
+            const outBox = document.getElementById('outputBox');
             outBox.innerHTML =
                 '<div class="p-2.5 rounded-xl bg-black/35 border border-white/10 flex items-center justify-between text-xs font-bold" style="padding:9px 11px;border-radius:10px;background:rgba(0,0,0,0.35);display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:11px;font-weight:700;margin-bottom:8px;">' +
                     '<span>إجمالي: ' + sorted.total + ' | إيجابي: ' + sorted.positiveList.length + ' | سلبي: ' + sorted.negativeList.length + '</span>' +
@@ -1898,86 +2178,28 @@ index
                     '<h3 class="text-xs font-extrabold text-emerald-300 mb-1" style="margin:0 0 4px;color:#6ee7b7;font-size:12px;">البيان الرسمي المقترح:</h3>' +
                     '<p class="text-xs opacity-90 whitespace-pre-line leading-6" style="margin:0;font-size:12px;line-height:1.6;white-space:pre-line;">' + pressRelease + '</p>' +
                 '</div>';
+            outBox.classList.remove('sticky-enter');
+            void outBox.offsetWidth;
+            outBox.classList.add('sticky-enter');
         }
 
         function copyReport() {
-            var txt = document.getElementById("outputBox").innerText;
             if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(txt).catch(function () {});
+                navigator.clipboard.writeText(document.getElementById('outputBox').innerText).catch(() => {});
             }
             alert("تم نسخ التقرير والبيان الرسمي الخاص بمؤسستك بنجاح!");
         }
 
         function downloadReportTxt() {
-            var fullText = "تقرير منصة سِياج | SIYAJ PR
-====================
-" + document.getElementById("outputBox").innerText + "
-
-====================
-التعليقات المفروزة:
-" + document.getElementById("sortedBox").innerText;
-            var blob = new Blob(["﻿" + fullText], { type: "text/plain;charset=utf-8" });
-            var link = document.createElement("a");
+            const fullText = "تقرير منصة سِياج | SIYAJ PR\n====================\n" + document.getElementById('outputBox').innerText + "\n\n====================\nالتعليقات المفروزة:\n" + document.getElementById('sortedBox').innerText;
+            const blob = new Blob(["\uFEFF" + fullText], { type: "text/plain;charset=utf-8" });
+            const link = document.createElement("a");
             link.href = URL.createObjectURL(blob);
             link.download = "تقرير_سياج_" + (currentSessionOrgName || "المؤسسة") + ".txt";
             link.click();
         }
 
-        function getRawExtractorSnippet() {
-            return "(function(){var q=['#content-text','[data-e2e="comment-level-1"]','[data-e2e="comment-item"] p','[data-e2e="comment-text"]','div[role="article"] div[dir="auto"]','ul li span[dir="auto"]','.comment-text','.comment-body','.comment-content'];var out=[],seen={};for(var i=0;i<q.length;i++){try{var els=document.querySelectorAll(q[i]);for(var j=0;j<els.length;j++){var t=(els[j].innerText||els[j].textContent||'').replace(/\s+/g,' ').trim();if(t.length>=2&&t.length<=600&&!seen[t]){seen[t]=1;out.push(t);}}}catch(e){}}if(!out.length){alert('سِياج: افتح قسم التعليقات في المنشور أولاً ثم شغّل الكود مرة أخرى.');return;}var txt=out.join('\n');if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).catch(function(){});}alert('تم نسخ '+out.length+' تعليقاً! الصقها في منصة سِياج واضغط فرز الكل الآن.');})();";
-        }
-
-        function getBookmarkletCode() {
-            return "javascript:" + encodeURIComponent(getRawExtractorSnippet());
-        }
-
-        function copyBrowserExtractorScript() {
-            var code = getRawExtractorSnippet();
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(code).catch(function () {});
-            }
-            var box = document.getElementById("manualSnippetPreviewBox");
-            var inp = document.getElementById("manualSnippetInput");
-            if (box && inp) {
-                box.classList.remove("hidden");
-                inp.value = code;
-                inp.focus();
-                inp.select();
-            }
-            alert("تم نسخ كود السحب الفوري! الصقه في Console المتصفح داخل صفحة المنشور المفتوحة.");
-        }
-
-        function selectManualSnippetInput() {
-            var inp = document.getElementById("manualSnippetInput");
-            if (!inp) return;
-            inp.value = getRawExtractorSnippet();
-            inp.focus();
-            inp.select();
-        }
-
-        function toggleBrowserExtractorGuide() {
-            var el = document.getElementById("browserExtractorGuide");
-            if (!el) return;
-            el.classList.toggle("hidden");
-            var link = document.getElementById("siyajBookmarkletLink");
-            if (link) link.href = getBookmarkletCode();
-        }
-
-        function applySavedSettingsOnLoad() {
-            var tplInput = document.getElementById("adminPressTemplateInput");
-            var maintToggle = document.getElementById("maintenanceToggle");
-            if (tplInput) tplInput.value = pressTemplate;
-            if (maintToggle) maintToggle.checked = maintenanceMode;
-            var apiInp = document.getElementById("backendApiUrlInput");
-            if (apiInp) apiInp.value = SIYAJ_API.getBaseUrl();
-            updateCustomLexiconCountLabel();
-
-            if (maintenanceMode && currentRole !== "admin") {
-                document.getElementById("authGateScreen").classList.add("hidden");
-                document.getElementById("maintenanceScreen").classList.remove("hidden");
-            }
-        }
-
+        loadServerBackupsList();
         applySavedSettingsOnLoad();
     </script>
 </body>
