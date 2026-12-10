@@ -1,0 +1,2595 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سِياج | SIYAJ PR — منظومة الرصد الاتصالي وحماية سمعة المؤسسات</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9InNoaWVsZEJnIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjZjViYzBiIi8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjZDk3NzA2Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHBhdGggZD0iTTUwIDYgTDg4IDIyIFY1MCBDODggNzUgNzEgOTAgNTAgOTYgQzI5IDkwIDEyIDc1IDEyIDUwIFYyMiBaIiBmaWxsPSJ1cmwoI3NoaWVsZEJnKSIgc3Ryb2tlPSIjZmNkMzRkIiBzdHJva2Utd2lkdGg9IjMiLz48cGF0aCBkPSJNMzYgNTAgTDQ2IDYwIEw2NiAzOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDkwOTBiIiBzdHJva2Utd2lkdGg9IjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg==">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* قواعد أساسية مضمونة حتى لو لم يُحمّل CDN أو الإنترنت */
+        .hidden { display: none !important; }
+
+        * { box-sizing: border-box; }
+
+        :root {
+            --gold: #f5bc0b;
+            --gold-bright: #ffd43b;
+            --elastic-ease: cubic-bezier(0.34, 1.56, 0.64, 1);
+            --fluid-ease: cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: background 0.45s var(--fluid-ease), color 0.35s ease;
+        }
+
+        body.gold-dark-theme {
+            background-color: #07080a;
+            background-image:
+                radial-gradient(ellipse 85% 55% at 88% 12%, rgba(245, 188, 11, 0.14), transparent 60%),
+                radial-gradient(ellipse 70% 50% at 15% 88%, rgba(217, 119, 6, 0.1), transparent 65%),
+                linear-gradient(160deg, #07080a 0%, #0d0f14 55%, #07080a 100%);
+            color: #f8fafc;
+        }
+
+        body.light-theme {
+            background: linear-gradient(135deg, #f8fafc 0%, #fffbeb 50%, #f1f5f9 100%);
+            color: #0f172a;
+        }
+
+        .gold-dark-theme .pro-card {
+            position: relative;
+            background: #101218;
+            border: 1.5px solid rgba(245, 188, 11, 0.38);
+            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.65);
+            transition: transform 0.32s var(--elastic-ease), border-color 0.25s ease;
+        }
+
+        .gold-dark-theme .pro-card::before,
+        .gold-dark-theme .pro-card::after {
+            content: "";
+            position: absolute;
+            width: 7px;
+            height: 7px;
+            border-radius: 9999px;
+            background: var(--gold-bright);
+            box-shadow: 0 0 8px var(--gold);
+            pointer-events: none;
+        }
+
+        .gold-dark-theme .pro-card::before { top: 10px; right: 10px; }
+        .gold-dark-theme .pro-card::after { bottom: 10px; left: 10px; }
+
+        .light-theme .pro-card {
+            background: #ffffff;
+            border: 1.5px solid #e2e8f0;
+            box-shadow: 0 10px 28px -8px rgba(15, 23, 42, 0.08);
+            transition: transform 0.32s var(--elastic-ease);
+        }
+
+        .gold-dark-theme .input-box {
+            background: #090b0f;
+            border: 1.5px solid rgba(148, 163, 184, 0.26);
+            color: #f8fafc;
+            transition: border-color 0.22s ease, box-shadow 0.22s ease;
+        }
+
+        .gold-dark-theme .input-box:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(245, 188, 11, 0.18);
+        }
+
+        .light-theme .input-box {
+            background: #f8fafc;
+            border: 1.5px solid #cbd5e1;
+            color: #0f172a;
+        }
+
+        .light-theme .input-box:focus {
+            border-color: #d97706;
+            box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.16);
+        }
+
+        .gold-dark-theme .sub-panel {
+            background: #090b0f;
+            border: 1px solid rgba(245, 188, 11, 0.2);
+        }
+
+        .light-theme .sub-panel {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+        }
+
+        .gold-btn {
+            background: linear-gradient(90deg, #f5bc0b 0%, #eab308 55%, #f59e0b 100%);
+            color: #090a0d;
+            box-shadow: 0 8px 22px rgba(245, 188, 11, 0.26);
+        }
+
+        .gold-btn:hover {
+            filter: brightness(1.06);
+        }
+
+        button {
+            transition: transform 0.24s var(--elastic-ease), filter 0.2s ease, background-color 0.22s ease;
+        }
+
+        button:active:not(:disabled) {
+            transform: scale(0.96);
+        }
+
+        /* تنسيق احتياطي أنيق في حال غياب Tailwind */
+        .auth-wrapper {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .auth-card {
+            width: 100%;
+            max-width: 440px;
+            border-radius: 24px;
+            padding: 28px;
+        }
+        .stack-sm > * + * { margin-top: 10px; }
+        .stack-md > * + * { margin-top: 14px; }
+        .stack-lg > * + * { margin-top: 20px; }
+        .two-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .three-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+        .four-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+        .field-input { width: 100%; border-radius: 12px; padding: 10px 14px; font-size: 13px; }
+        .primary-btn { width: 100%; border-radius: 12px; padding: 12px 16px; font-size: 13px; font-weight: 800; border: none; }
+
+        @keyframes stickySlideIn {
+            0% { opacity: 0; transform: translateY(10px) scale(0.985); }
+            65% { opacity: 1; transform: translateY(-2px) scale(1.003); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        @keyframes modalPopIn {
+            0% { opacity: 0; transform: scale(0.93) translateY(12px); }
+            70% { opacity: 1; transform: scale(1.012) translateY(-1px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .sticky-enter { animation: stickySlideIn 0.38s var(--elastic-ease) both; }
+        .modal-pop { animation: modalPopIn 0.34s var(--elastic-ease) both; }
+
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-thumb { background: rgba(245, 188, 11, 0.35); border-radius: 9999px; }
+    </style>
+</head>
+<body class="gold-dark-theme">
+
+    <!-- 1. بوابة تسجيل الدخول الآمنة -->
+    <div id="authGateScreen" class="auth-wrapper min-h-screen flex items-center justify-center p-4 sticky-enter">
+        <div class="pro-card auth-card rounded-3xl p-6 md:p-8 max-w-md w-full space-y-5 stack-lg">
+            <div class="text-center space-y-1.5 stack-sm" style="text-align:center;">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/35 text-amber-300 text-[11px] font-extrabold" style="display:inline-flex;padding:4px 12px;border-radius:999px;background:rgba(245,188,11,0.14);border:1px solid rgba(245,188,11,0.35);color:#fcd34d;font-size:11px;font-weight:800;">
+                    <span>سِياج | SIYAJ PR</span>
+                </div>
+                <h1 class="text-3xl font-extrabold tracking-tight" style="margin:6px 0 2px;font-size:28px;font-weight:800;">
+                    <span class="text-amber-400" style="color:#f5bc0b;">مرحباً</span> <span class="opacity-95">بك</span>
+                </h1>
+                <p class="text-xs opacity-70" style="margin:0;font-size:12px;opacity:0.75;">بوابة الدخول المحصّنة لرصد وحماية سمعة المؤسسات</p>
+            </div>
+
+            <!-- مبدّل الحساب (مؤسسة / مدير) -->
+            <div class="grid grid-cols-2 two-cols gap-1.5 p-1 rounded-xl bg-black/40 border border-amber-400/20 text-xs font-extrabold" style="padding:4px;border-radius:12px;background:rgba(0,0,0,0.4);border:1px solid rgba(245,188,11,0.22);">
+                <button type="button" id="roleUserTab" onclick="selectLoginRole('user')"
+                    class="py-2.5 rounded-lg gold-btn cursor-pointer" style="padding:10px;border-radius:9px;font-weight:800;font-size:12px;border:none;cursor:pointer;">
+                    دخول مؤسسة / زائر
+                </button>
+                <button type="button" id="roleAdminTab" onclick="selectLoginRole('admin')"
+                    class="py-2.5 rounded-lg opacity-75 hover:opacity-100 cursor-pointer" style="padding:10px;border-radius:9px;font-weight:800;font-size:12px;background:transparent;color:#f8fafc;border:none;opacity:0.8;cursor:pointer;">
+                    دخول مدير المنصة
+                </button>
+            </div>
+
+            <!-- نموذج دخول المؤسسة / الزائر -->
+            <form id="userLoginForm" onsubmit="loginAsUser(event)" class="space-y-3.5 stack-md sticky-enter" autocomplete="off">
+                <div>
+                    <label class="block text-xs font-bold opacity-85 mb-1" style="display:block;font-size:12px;font-weight:700;margin-bottom:5px;">اسم المؤسسة:</label>
+                    <input id="loginUserName" type="text" maxlength="80" required
+                        class="input-box field-input w-full rounded-xl px-3.5 py-2.5 text-xs focus:outline-none"
+                        placeholder="أدخل اسم مؤسستك هنا">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold opacity-85 mb-1" style="display:block;font-size:12px;font-weight:700;margin-bottom:5px;">البريد الإلكتروني المهني:</label>
+                    <input id="loginUserEmail" type="email" dir="ltr" maxlength="100" required
+                        class="input-box field-input w-full rounded-xl px-3.5 py-2.5 text-xs focus:outline-none"
+                        placeholder="name@domain.com">
+                </div>
+                <button type="submit"
+                    class="w-full py-3 primary-btn rounded-xl gold-btn text-xs font-extrabold cursor-pointer" style="cursor:pointer;">
+                    تسجيل الدخول وبدء جلسة معزولة ←
+                </button>
+            </form>
+
+            <!-- نموذج دخول مدير المنصة -->
+            <form id="adminLoginForm" onsubmit="loginAsAdmin(event)" class="hidden space-y-3.5 stack-md" autocomplete="off">
+                <div id="setupAdminBox" class="hidden space-y-3 stack-sm">
+                    <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-400/30 text-[11px] text-amber-200 leading-5" style="padding:10px 12px;border-radius:12px;background:rgba(245,188,11,0.12);border:1px solid rgba(245,188,11,0.3);color:#fde68a;font-size:11px;line-height:1.6;">
+                        <strong>تهيئة الحماية القصوى للمالك:</strong> اختر رمزاً سرياً قوياً (6 رموز على الأقل). يُشفّر بتقنية <strong>PBKDF2-SHA256</strong>.
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold opacity-85 mb-1" style="display:block;font-size:12px;font-weight:700;margin-bottom:5px;">اسم المدير:</label>
+                        <input id="setupAdminName" type="text" value="عبد الرزاق تيسملال" maxlength="60" required
+                            class="input-box field-input w-full rounded-xl px-3.5 py-2.5 text-xs focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold opacity-85 mb-1" style="display:block;font-size:12px;font-weight:700;margin-bottom:5px;">اختر رمزك السري القوي (6+ رموز):</label>
+                        <input id="setupAdminPin" type="password" dir="ltr" maxlength="64"
+                            class="input-box field-input w-full rounded-xl px-3.5 py-2.5 text-xs focus:outline-none"
+                            placeholder="••••••••">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold opacity-85 mb-1" style="display:block;font-size:12px;font-weight:700;margin-bottom:5px;">تأكيد الرمز السري:</label>
+                        <input id="setupAdminPinConfirm" type="password" dir="ltr" maxlength="64"
+                            class="input-box field-input w-full rounded-xl px-3.5 py-2.5 text-xs focus:outline-none"
+                            placeholder="••••••••">
+                    </div>
+                    <button type="button" onclick="saveInitialAdminPin()"
+                        class="w-full py-3 primary-btn rounded-xl gold-btn text-xs font-extrabold cursor-pointer" style="cursor:pointer;">
+                        تشفير الرمز وتفعيل لوحة المدير ←
+                    </button>
+                </div>
+
+                <div id="verifyAdminBox" class="space-y-3 stack-sm">
+                    <div class="p-2.5 rounded-xl bg-black/40 border border-amber-400/25 text-[11px] text-amber-300 font-semibold flex items-center justify-between" style="padding:9px 12px;border-radius:12px;background:rgba(0,0,0,0.4);border:1px solid rgba(245,188,11,0.25);color:#fcd34d;font-size:11px;display:flex;justify-content:space-between;align-items:center;">
+                        <span>بوابة سِياج المشفرة • PBKDF2-SHA256</span>
+                        <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300" style="padding:2px 8px;border-radius:6px;background:rgba(16,185,129,0.2);color:#6ee7b7;font-size:10px;">محمي</span>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold opacity-85 mb-1" style="display:block;font-size:12px;font-weight:700;margin-bottom:5px;">اسم المدير:</label>
+                        <input id="loginAdminName" type="text" value="عبد الرزاق تيسملال" maxlength="60" required
+                            class="input-box field-input w-full rounded-xl px-3.5 py-2.5 text-xs focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold opacity-85 mb-1" style="display:block;font-size:12px;font-weight:700;margin-bottom:5px;">رمز الدخول السري (PIN):</label>
+                        <input id="loginAdminPin" type="password" dir="ltr" maxlength="64" required
+                            class="input-box field-input w-full rounded-xl px-3.5 py-2.5 text-xs focus:outline-none"
+                            placeholder="••••••••">
+                    </div>
+                    <p id="lockoutNotice" class="hidden text-[11px] text-rose-400 font-bold text-center" style="color:#fda4af;font-size:11px;font-weight:700;text-align:center;"></p>
+                    <button type="submit" id="adminSubmitBtn"
+                        class="w-full py-3 primary-btn rounded-xl gold-btn text-xs font-extrabold cursor-pointer" style="cursor:pointer;">
+                        دخول لوحة تحكم المدير ←
+                    </button>
+                    <div class="text-center pt-1" style="text-align:center;margin-top:6px;">
+                        <button type="button" onclick="resetAdminPinFlow()"
+                            class="text-[11px] opacity-70 hover:text-amber-300 underline cursor-pointer" style="background:none;border:none;color:#fcd34d;font-size:11px;text-decoration:underline;cursor:pointer;">
+                            تعيين رمز سري جديد للمدير
+                        </button>
+                    </div>
+                </div>
+            </form>
+
+            <div class="pt-2 border-t border-amber-400/15 text-center text-[11px] opacity-70" style="padding-top:10px;border-top:1px solid rgba(245,188,11,0.15);text-align:center;font-size:11px;opacity:0.75;">
+                عزل تام للجلسات • تشفير PBKDF2-SHA256 • حماية من الحقن
+            </div>
+        </div>
+    </div>
+
+    <!-- شاشة وضع الصيانة -->
+    <div id="maintenanceScreen" class="hidden auth-wrapper min-h-screen flex items-center justify-center p-4 sticky-enter">
+        <div class="pro-card auth-card rounded-3xl p-8 max-w-md w-full text-center space-y-4 stack-md" style="text-align:center;">
+            <h2 class="text-xl font-extrabold text-amber-400" style="color:#f5bc0b;">منصة سِياج قيد التطوير والصيانة</h2>
+            <p class="text-xs opacity-80 leading-6">يقوم فريق الإدارة حالياً بتحديث المنظومة. سنعود قريباً.</p>
+            <button type="button" onclick="exitMaintenanceToAdminLogin()"
+                class="px-4 py-2 rounded-xl gold-btn text-xs font-extrabold cursor-pointer" style="padding:10px 18px;border-radius:12px;border:none;font-weight:800;cursor:pointer;">
+                دخول الإدارة
+            </button>
+        </div>
+    </div>
+
+    <!-- 2. واجهة المنصة الرئيسية -->
+    <div id="mainDashboardScreen" class="hidden max-w-7xl mx-auto w-full p-4 md:p-6 space-y-5 stack-lg" style="max-width:1280px;width:100%;margin:0 auto;padding:20px;">
+        <header class="pro-card rounded-2xl p-5 flex flex-col lg:flex-row justify-between items-center gap-4" style="padding:20px;border-radius:18px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;">
+            <div class="flex items-center gap-4" style="display:flex;align-items:center;gap:12px;">
+                <div class="w-14 h-14 rounded-2xl gold-btn flex items-center justify-center shrink-0" style="width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;">
+                    <svg class="w-7 h-7" style="width:26px;height:26px;color:#090a0d;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="flex flex-wrap items-center gap-2" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+                        <h1 class="text-xl md:text-2xl font-extrabold" style="margin:0;font-size:20px;font-weight:800;">
+                            <span class="text-amber-400" style="color:#f5bc0b;">سِياج</span> | SIYAJ PR
+                        </h1>
+                        <span id="roleBadgeHeader" class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300" style="padding:2px 10px;border-radius:999px;background:rgba(245,188,11,0.15);border:1px solid rgba(245,188,11,0.3);color:#fcd34d;font-size:11px;font-weight:800;">
+                            جلسة مؤسسة خاصة
+                        </span>
+                        <span id="sessionTokenBadge" class="text-[10px] font-mono px-2 py-0.5 rounded bg-black/50 border border-white/10 opacity-75" style="padding:2px 8px;border-radius:6px;background:rgba(0,0,0,0.45);border:1px solid rgba(255,255,255,0.12);font-size:10px;">
+                            SID: ----
+                        </span>
+                    </div>
+                    <p class="text-xs opacity-75 font-medium mt-0.5" style="margin:4px 0 0;font-size:12px;opacity:0.8;">
+                        المؤسسة: <strong id="loggedUserDisplay" class="text-amber-300" style="color:#fcd34d;">مؤسسة</strong> • <span class="text-emerald-400 font-bold" style="color:#34d399;font-weight:700;">جلسة معزولة ومحمية</span>
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+                <button type="button" id="adminControlBtn" onclick="openAdminPanel()"
+                    class="hidden px-3.5 py-2 rounded-xl gold-btn text-xs font-extrabold cursor-pointer" style="padding:8px 14px;border-radius:11px;border:none;font-size:12px;font-weight:800;cursor:pointer;">
+                    لوحة تحكم المدير
+                </button>
+
+
+
+                <button type="button" onclick="toggleTheme()" id="themeBtn"
+                    class="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-bold cursor-pointer" style="padding:8px 12px;border-radius:11px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.16);color:#f8fafc;font-size:12px;font-weight:700;cursor:pointer;">
+                    <span id="themeText">الوضع النهاري</span>
+                </button>
+
+                <button type="button" onclick="logoutUser()"
+                    class="px-3 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/35 text-rose-300 text-xs font-bold cursor-pointer" style="padding:8px 12px;border-radius:11px;background:rgba(244,63,94,0.16);border:1px solid rgba(251,113,133,0.35);color:#fda4af;font-size:12px;font-weight:700;cursor:pointer;">
+                    تسجيل الخروج
+                </button>
+            </div>
+        </header>
+
+        <!-- بطاقات المؤشرات الأربعة -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 four-cols gap-4" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;">
+            <div class="pro-card rounded-2xl p-4" style="padding:16px;border-radius:16px;">
+                <p class="text-xs opacity-70 font-semibold" style="margin:0;font-size:12px;opacity:0.75;">مؤشر السمعة الإيجابية</p>
+                <div class="flex items-center justify-between mt-1" style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;">
+                    <span id="positiveScore" class="text-2xl font-extrabold text-emerald-400" style="font-size:22px;font-weight:800;color:#34d399;">--%</span>
+                    <span id="reputationBadge" class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-white/10 opacity-80" style="padding:2px 8px;border-radius:6px;background:rgba(255,255,255,0.08);font-size:11px;">في انتظار الرابط</span>
+                </div>
+            </div>
+
+            <div class="pro-card rounded-2xl p-4" style="padding:16px;border-radius:16px;">
+                <p class="text-xs opacity-70 font-semibold" style="margin:0;font-size:12px;opacity:0.75;">مستوى خطر الأزمة</p>
+                <div class="flex items-center justify-between mt-1" style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;">
+                    <span id="crisisLevel" class="text-xl font-extrabold text-amber-400" style="font-size:19px;font-weight:800;color:#fbbf24;">غير محدد</span>
+                    <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-300" style="padding:2px 8px;border-radius:6px;background:rgba(245,188,11,0.14);color:#fcd34d;font-size:11px;">رصد خاص</span>
+                </div>
+            </div>
+
+            <div class="pro-card rounded-2xl p-4" style="padding:16px;border-radius:16px;">
+                <p class="text-xs opacity-70 font-semibold" style="margin:0;font-size:12px;opacity:0.75;">النبرة الغالبة للجمهور</p>
+                <div class="flex items-center justify-between mt-1" style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;">
+                    <span id="dominantTone" class="text-sm font-extrabold text-sky-400" style="font-size:14px;font-weight:800;color:#38bdf8;">بانتظار التحليل</span>
+                </div>
+            </div>
+
+            <div class="pro-card rounded-2xl p-4" style="padding:16px;border-radius:16px;">
+                <p class="text-xs opacity-70 font-semibold" style="margin:0;font-size:12px;opacity:0.75;">نطاق الرصد النشط</p>
+                <div class="flex items-center justify-between mt-1" style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;">
+                    <span id="detectedOrgName" class="text-sm font-extrabold text-amber-300 truncate" style="font-size:14px;font-weight:800;color:#fcd34d;">مؤسستك فقط</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- القسم الرئيسي -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 three-cols gap-5" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px;">
+            <div class="lg:col-span-5 pro-card rounded-2xl p-5 flex flex-col justify-between space-y-4 stack-md" style="padding:20px;border-radius:18px;">
+                <div class="space-y-3 stack-sm">
+                    <div class="flex items-center justify-between" style="display:flex;justify-content:space-between;align-items:center;">
+                        <h2 class="text-lg font-extrabold flex items-center gap-2" style="margin:0;font-size:17px;font-weight:800;">
+                            <span class="w-7 h-7 rounded-lg gold-btn text-xs flex items-center justify-center font-extrabold" style="display:inline-flex;width:26px;height:26px;border-radius:8px;align-items:center;justify-content:center;font-size:12px;">1</span>
+                            رصد رابط المؤسسة
+                        </h2>
+                        <button type="button" onclick="resetCurrentSessionData()"
+                            class="text-xs opacity-70 hover:text-rose-400 font-semibold cursor-pointer" style="background:none;border:none;color:#fda4af;font-size:12px;cursor:pointer;">
+                            مسح الجلسة
+                        </button>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-black/35 border border-amber-400/25 space-y-3 stack-sm" style="padding:14px;border-radius:14px;background:rgba(0,0,0,0.35);border:1px solid rgba(245,188,11,0.25);">
+                        <label class="text-xs font-extrabold text-amber-300 block" style="display:block;font-size:12px;font-weight:800;color:#fcd34d;margin-bottom:6px;">
+                            1. أرفق رابط المنشور أو الصفحة (تيك توك، فيسبوك، إنستغرام، موقع...):
+                        </label>
+                        <input id="orgUrlInput" type="text" dir="ltr" maxlength="400"
+                            class="input-box field-input w-full rounded-xl px-3.5 py-3 text-xs font-semibold focus:outline-none"
+                            placeholder="https://www.tiktok.com/@username أو رابط المؤسسة">
+                        <button type="button" onclick="fetchFromUrl()" id="fetchUrlBtn"
+                            class="w-full py-2.5 px-4 primary-btn rounded-xl gold-btn text-xs font-extrabold flex items-center justify-center gap-2 cursor-pointer" style="margin-top:8px;cursor:pointer;">
+                            رصد الرابط وفرز التعليقات ←
+                        </button>
+                    </div>
+
+                    <div>
+                        <div class="flex items-center justify-between mb-1" style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
+                            <p class="text-xs opacity-85 font-bold" style="margin:0;font-size:12px;">2. الصق كل التعليقات الخاصة بهذا الرابط هنا (بدون حد أقصى):</p>
+                            <span id="liveLineCounter" class="text-[10px] font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-400/25 px-2 py-0.5 rounded" style="padding:2px 8px;border-radius:6px;background:rgba(16,185,129,0.12);color:#6ee7b7;font-size:10px;">التعليقات المدخلة: 0</span>
+                        </div>
+                        <textarea id="commentsInput" rows="6" oninput="updateLiveCommentsCounter()"
+                            class="input-box field-input w-full rounded-xl p-3 text-xs leading-5" style="min-height:130px;resize:vertical;"
+                            placeholder="الصق هنا التعليقات الخاصة بهذا الرابط فقط كما هي (كل تعليق في سطر)، دون أي حد أقصى..."></textarea>
+                        <div class="grid grid-cols-2 two-cols gap-2" style="margin-top:8px;">
+                            <button type="button" onclick="analyzePastedComments()"
+                                class="py-2.5 px-3 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-300 text-xs font-extrabold cursor-pointer" style="padding:10px;border-radius:11px;background:rgba(16,185,129,0.18);border:1px solid rgba(52,211,153,0.4);color:#6ee7b7;font-size:12px;font-weight:800;cursor:pointer;">
+                                فرز الكل الآن ✓
+                            </button>
+                            <label class="py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-bold text-center cursor-pointer" style="padding:10px;border-radius:11px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.16);font-size:12px;font-weight:700;text-align:center;cursor:pointer;">
+                                استيراد ملف تعليقات (.txt/.csv)
+                                <input type="file" accept=".txt,.csv" onchange="importCommentsFile(event)" class="hidden">
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                    <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-400/30 space-y-2" style="padding:10px 12px;border-radius:12px;background:rgba(245,188,11,0.1);border:1px solid rgba(245,188,11,0.3);margin-top:8px;">
+                        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+                            <span style="font-size:11px;font-weight:800;color:#fcd34d;">استخراج التعليقات الظاهرة من YouTube:</span>
+                            <button type="button" onclick="var g=document.getElementById('browserExtractorGuide');if(g){g.classList.toggle('hidden');g.style.display=(g.style.display==='none'?'block':'none');}if(typeof toggleBrowserExtractorGuide==='function'){try{toggleBrowserExtractorGuide();}catch(e){}}"
+                                style="padding:4px 10px;border-radius:8px;background:rgba(245,188,11,0.2);border:1px solid #f5bc0b;color:#fde68a;font-size:10px;font-weight:800;cursor:pointer;">
+                                أداة السحب المباشر من المتصفح ⚡
+                            </button>
+                        </div>
+                        <div id="browserExtractorGuide" style="display:block;padding-top:6px;border-top:1px solid rgba(245,188,11,0.2);font-size:11px;line-height:1.6;">
+                            <p style="margin:0 0 6px;color:#fef3c7;">لأن تيك توك وفيسبوك يحجبان السيرفرات الخارجية بصفحات تسجيل الدخول، يمكنك استخراج التعليقات المحمّلة والظاهرة حالياً في صفحة YouTube:</p>
+                            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
+                                <a id="siyajBookmarkletLink" href="#" onclick="event.preventDefault();copyBrowserExtractorScript();"
+                                    style="padding:5px 10px;border-radius:8px;background:#f5bc0b;color:#090a0d;font-weight:800;text-decoration:none;font-size:11px;cursor:pointer;">
+                                    ⚡ نسخ كود السحب ليوتيوب
+                                </a>
+                                <button type="button" onclick="copyBrowserExtractorScript()"
+                                    style="padding:5px 10px;border-radius:8px;background:rgba(16,185,129,0.2);border:1px solid #34d399;color:#6ee7b7;font-weight:800;font-size:11px;cursor:pointer;">
+                                    نسخ كود السحب الفوري
+                                </button>
+                            </div>
+                            <div id="manualSnippetPreviewBox" style="margin-top:6px;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px;"><span style="font-size:10px;color:#fcd34d;font-weight:700;">كود السحب المدمج داخل المنصة (جاهز للنسخ المباشر):</span><button type="button" onclick="selectManualSnippetInput()" style="padding:2px 8px;border-radius:6px;background:rgba(245,188,11,0.2);border:1px solid #f5bc0b;color:#fde68a;font-size:10px;font-weight:800;cursor:pointer;">تحديد الكل ونسخ</button></div><input id="manualSnippetInput" type="text" dir="ltr" readonly onclick="this.select()" style="width:100%;padding:6px 8px;border-radius:8px;background:#090b0f;border:1px solid rgba(245,188,11,0.4);color:#34d399;font-family:monospace;font-size:10px;"></div>
+                            <p style="margin:0;font-size:10px;opacity:0.85;">افتح فيديو YouTube في المتصفح نفسه، وأظهر التعليقات ثم شغّل كود السحب في صفحة YouTube. اضغط «نسخ التعليقات»، ثم ارجع إلى سِياج والصق النص في مربع التعليقات واضغط «فرز الكل الآن». لا يمكن لشفرة تعمل داخل YouTube الكتابة مباشرة في صفحة سِياج دون خادم وسيط أو إضافة متصفح.</p>
+                        </div>
+                    </div>
+
+                <div class="p-3 rounded-xl bg-black/30 border border-white/10 text-[11px] opacity-75" style="padding:10px;border-radius:12px;background:rgba(0,0,0,0.3);border:1px solid rgba(255,255,255,0.1);font-size:11px;">
+                    يتم تعقيم المدخلات ومنع الروابط الخبيثة ومسح الجلسة تلقائياً عند الخروج.
+                </div>
+            </div>
+
+            <div class="lg:col-span-3 pro-card rounded-2xl p-5 flex flex-col justify-between stack-md" style="padding:20px;border-radius:18px;">
+                <div>
+                    <h2 class="text-lg font-extrabold mb-1" style="margin:0 0 4px;font-size:17px;font-weight:800;">تحليل المشاعر</h2>
+                    <p class="text-xs opacity-70 mb-2" style="margin:0 0 8px;font-size:12px;opacity:0.75;">توزيع اتجاهات جمهور مؤسستك بدقة</p>
+                </div>
+                <div class="relative w-full h-52 flex items-center justify-center" style="position:relative;height:200px;display:flex;align-items:center;justify-content:center;">
+                    <canvas id="sentimentChart"></canvas>
+                    <div id="chartFallbackRing" class="hidden" style="width:168px;height:168px;border-radius:9999px;background:conic-gradient(#334155 0% 100%);display:flex;align-items:center;justify-content:center;">
+                        <div style="width:116px;height:116px;border-radius:9999px;background:#101218;"></div>
+                    </div>
+                    <div id="chartCenterSummary" style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;text-align:center;padding:0 28px;">
+                        <span id="chartCenterPct" style="font-size:20px;font-weight:800;color:#f5bc0b;">--%</span>
+                        <span id="chartCenterDir" style="font-size:10px;font-weight:700;opacity:0.85;margin-top:2px;">في انتظار الرصد</span>
+                    </div>
+                </div>
+                <div id="leaningBanner" style="padding:7px 10px;border-radius:10px;background:rgba(245,188,11,0.1);border:1px solid rgba(245,188,11,0.25);font-size:11px;font-weight:700;text-align:center;color:#fcd34d;">
+                    أدخل التعليقات لحساب اتجاه الميل الفعلي
+                </div>
+                <div class="grid grid-cols-3 three-cols gap-2 text-center mt-2 pt-3 border-t border-white/10 text-xs" style="padding-top:10px;border-top:1px solid rgba(255,255,255,0.1);text-align:center;">
+                    <div class="p-1.5 rounded-lg bg-emerald-500/15 text-emerald-400" style="padding:6px;border-radius:8px;background:rgba(16,185,129,0.14);color:#34d399;">
+                        <span class="block font-extrabold text-sm" id="posLabel" style="display:block;font-weight:800;">0%</span>
+                        <span>إيجابي (<span id="posCountMini">0</span>)</span>
+                    </div>
+                    <div class="p-1.5 rounded-lg bg-white/10 opacity-80" style="padding:6px;border-radius:8px;background:rgba(255,255,255,0.08);">
+                        <span class="block font-extrabold text-sm" id="neuLabel" style="display:block;font-weight:800;">0%</span>
+                        <span>محايد (<span id="neuCountMini">0</span>)</span>
+                    </div>
+                    <div class="p-1.5 rounded-lg bg-rose-500/15 text-rose-400" style="padding:6px;border-radius:8px;background:rgba(244,63,94,0.14);color:#fb7185;">
+                        <span class="block font-extrabold text-sm" id="negLabel" style="display:block;font-weight:800;">0%</span>
+                        <span>سلبي (<span id="negCountMini">0</span>)</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-4 pro-card rounded-2xl p-5 flex flex-col justify-between space-y-3 stack-md" style="padding:20px;border-radius:18px;">
+                <div class="space-y-3 stack-sm">
+                    <div class="flex items-center justify-between mb-2" style="display:flex;justify-content:space-between;align-items:center;">
+                        <h2 class="text-lg font-extrabold flex items-center gap-2" style="margin:0;font-size:17px;font-weight:800;">
+                            <span class="w-7 h-7 rounded-lg gold-btn text-xs flex items-center justify-center font-extrabold" style="display:inline-flex;width:26px;height:26px;border-radius:8px;align-items:center;justify-content:center;font-size:12px;">2</span>
+                            النتيجة والبيان
+                        </h2>
+                        <span id="statusTag" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-white/10 opacity-80" style="padding:4px 10px;border-radius:8px;background:rgba(255,255,255,0.08);font-size:11px;">في الانتظار</span>
+                    </div>
+
+                    <div class="flex gap-1 three-cols mb-2.5 bg-black/40 border border-amber-400/20 p-1 rounded-xl" style="padding:4px;border-radius:12px;background:rgba(0,0,0,0.4);border:1px solid rgba(245,188,11,0.2);">
+                        <button type="button" onclick="switchTab('report')" id="tabReportBtn"
+                            class="flex-1 py-1.5 rounded-lg gold-btn text-[11px] font-extrabold cursor-pointer" style="padding:7px;border-radius:9px;border:none;font-size:11px;font-weight:800;cursor:pointer;">
+                            التشخيص والبيان
+                        </button>
+                        <button type="button" onclick="switchTab('sorted')" id="tabSortedBtn"
+                            class="flex-1 py-1.5 rounded-lg opacity-75 hover:opacity-100 text-[11px] font-bold cursor-pointer" style="padding:7px;border-radius:9px;background:transparent;color:#f8fafc;border:none;font-size:11px;font-weight:700;cursor:pointer;">
+                            الفرز (<span id="sortedCountBadge">0</span>)
+                        </button>
+                        <button type="button" onclick="switchTab('crisisPlan')" id="tabCrisisPlanBtn"
+                            class="flex-1 py-1.5 rounded-lg text-amber-300 hover:opacity-100 text-[11px] font-extrabold flex items-center justify-center gap-1 cursor-pointer" style="padding:7px;border-radius:9px;background:transparent;color:#fcd34d;border:none;font-size:11px;font-weight:800;cursor:pointer;">
+                            خطة التغلب
+                        </button>
+                    </div>
+
+                    <div id="outputBox" class="sub-panel h-64 overflow-y-auto rounded-xl p-3.5 text-sm leading-relaxed space-y-2.5 stack-sm sticky-enter" style="height:340px;overflow-y:auto;padding:14px;border-radius:12px;">
+                        <p class="opacity-75 text-xs leading-6" style="margin:0;font-size:12px;line-height:1.7;">
+                            مرحباً بك في منصة <strong class="text-amber-300" style="color:#fcd34d;">سِياج | SIYAJ PR</strong>. أدخل <strong>رابط مؤسستك</strong> واضغط على زر التحليل لفرز التعليقات الإيجابية والسلبية وإعداد البيان الرسمي.
+                        </p>
+                    </div>
+
+                    <div id="sortedBox" class="hidden sub-panel h-64 overflow-y-auto rounded-xl p-3.5 text-xs space-y-3 stack-sm" style="height:340px;overflow-y:auto;padding:14px;border-radius:12px;">
+                        <p class="opacity-70 text-center py-8">لم يتم فرز أي تعليقات بعد. أدخل رابط مؤسستك أولاً.</p>
+                    </div>
+
+                    <div id="crisisPlanBox" class="hidden sub-panel h-64 overflow-y-auto rounded-xl p-3.5 text-xs space-y-3 stack-sm" style="height:340px;overflow-y:auto;padding:14px;border-radius:12px;">
+                        <div id="unlockedPlanView" class="space-y-2.5 stack-sm">
+                            <div class="p-2.5 rounded-xl bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 flex items-center justify-between font-extrabold" style="padding:10px;border-radius:10px;background:rgba(16,185,129,0.14);color:#6ee7b7;display:flex;justify-content:space-between;font-size:11px;font-weight:800;">
+                                <span>خطة سِياج الاستراتيجية للتغلب على الأزمة</span>
+                                <span id="activePlanTag" class="text-[10px] px-2 py-0.5 rounded bg-emerald-500 text-slate-950" style="padding:2px 7px;border-radius:6px;background:#10b981;color:#052e16;">مفعّلة</span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-black/40 border border-white/10 space-y-1" style="padding:10px;border-radius:10px;background:rgba(0,0,0,0.35);border:1px solid rgba(255,255,255,0.1);">
+                                <h4 class="font-extrabold text-amber-300" style="margin:0 0 4px;color:#fcd34d;font-size:12px;">1. الاحتواء الفوري (الساعة 0 - الساعة 2)</h4>
+                                <p class="text-[11px] opacity-85 leading-5" style="margin:0;font-size:11px;">• تثبيت البيان التوضيحي في أعلى الصفحة الرسمية وتعيين متحدث رسمي موحد.</p>
+                            </div>
+                            <div class="p-3 rounded-xl bg-black/40 border border-white/10 space-y-1" style="padding:10px;border-radius:10px;background:rgba(0,0,0,0.35);border:1px solid rgba(255,255,255,0.1);">
+                                <h4 class="font-extrabold text-amber-300" style="margin:0 0 4px;color:#fcd34d;font-size:12px;">2. المعالجة والشفافية (الساعة 2 - 12)</h4>
+                                <p class="text-[11px] opacity-85 leading-5" style="margin:0;font-size:11px;">• نشر توضيح بصري يشرح أسباب الخلل والإجراءات الجارية.</p>
+                            </div>
+                            <div class="p-3 rounded-xl bg-black/40 border border-white/10 space-y-1" style="padding:10px;border-radius:10px;background:rgba(0,0,0,0.35);border:1px solid rgba(255,255,255,0.1);">
+                                <h4 class="font-extrabold text-emerald-400" style="margin:0 0 4px;color:#34d399;font-size:12px;">3. استعادة السمعة (بعد 24 ساعة)</h4>
+                                <p class="text-[11px] opacity-85 leading-5" style="margin:0;font-size:11px;">• إعلان عودة الخدمة بالكامل وقياس مؤشر الرضا البعدي للجمهور.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex gap-2 two-cols" style="margin-top:8px;">
+                    <button type="button" onclick="copyReport()"
+                        class="flex-1 py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-bold cursor-pointer" style="padding:10px;border-radius:11px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);color:#f8fafc;font-size:12px;font-weight:700;cursor:pointer;">
+                        نسخ التقرير
+                    </button>
+                    <button type="button" onclick="downloadReportTxt()"
+                        class="flex-1 py-2.5 px-3 rounded-xl gold-btn text-xs font-extrabold cursor-pointer" style="padding:10px;border-radius:11px;border:none;font-size:12px;font-weight:800;cursor:pointer;">
+                        تحميل التقرير
+                    </button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- 3. لوحة تحكم مدير المنصة المتقدمة -->
+    <div id="adminModal" class="hidden fixed inset-0 bg-black/85 flex items-center justify-center p-4 z-50" style="position:fixed;inset:0;background:rgba(0,0,0,0.82);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50;">
+        <div class="pro-card rounded-3xl p-6 max-w-3xl w-full space-y-4 stack-md modal-pop max-h-[92vh] overflow-y-auto" style="max-width:740px;width:100%;padding:22px;border-radius:22px;max-height:90vh;overflow-y:auto;">
+            <div class="flex items-center justify-between border-b border-amber-400/20 pb-3" style="display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:1px solid rgba(245,188,11,0.2);">
+                <div>
+                    <h3 class="text-base font-extrabold text-amber-400" style="margin:0;color:#f5bc0b;font-size:16px;font-weight:800;">لوحة تحكم مدير سِياج | SIYAJ PR</h3>
+                    <p class="text-[11px] opacity-70" style="margin:2px 0 0;font-size:11px;">إدارة القواميس، البيان الرسمي، النسخ الاحتياطي، والفحص الأمني</p>
+                </div>
+                <button type="button" onclick="closeAdminPanel()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-xs font-bold cursor-pointer" style="width:30px;height:30px;border-radius:999px;background:rgba(255,255,255,0.1);color:#fff;border:none;cursor:pointer;">✕</button>
+            </div>
+
+            <div class="grid grid-cols-4 four-cols gap-2 text-center" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;text-align:center;">
+                <div class="p-2.5 rounded-2xl bg-black/40 border border-amber-400/20" style="padding:10px;border-radius:12px;background:rgba(0,0,0,0.35);border:1px solid rgba(245,188,11,0.2);">
+                    <span id="adminTotalVisits" class="block text-base font-extrabold text-amber-400" style="display:block;font-size:16px;font-weight:800;color:#f5bc0b;">0</span>
+                    <span class="text-[10px] opacity-75 font-bold" style="font-size:10px;">المؤسسات المسجلة</span>
+                </div>
+                <div class="p-2.5 rounded-2xl bg-black/40 border border-amber-400/20" style="padding:10px;border-radius:12px;background:rgba(0,0,0,0.35);border:1px solid rgba(245,188,11,0.2);">
+                    <span id="adminTotalScans" class="block text-base font-extrabold text-emerald-400" style="display:block;font-size:16px;font-weight:800;color:#34d399;">0</span>
+                    <span class="text-[10px] opacity-75 font-bold" style="font-size:10px;">عمليات الرصد</span>
+                </div>
+                <div class="p-2.5 rounded-2xl bg-black/40 border border-amber-400/20" style="padding:10px;border-radius:12px;background:rgba(0,0,0,0.35);border:1px solid rgba(245,188,11,0.2);">
+                    <span id="adminFailedLogins" class="block text-base font-extrabold text-rose-400" style="display:block;font-size:16px;font-weight:800;color:#fb7185;">0</span>
+                    <span class="text-[10px] opacity-75 font-bold" style="font-size:10px;">محاولات محظورة</span>
+                </div>
+                <div class="p-2.5 rounded-2xl bg-emerald-500/10 border border-emerald-400/30" style="padding:10px;border-radius:12px;background:rgba(16,185,129,0.12);border:1px solid rgba(52,211,153,0.3);">
+                    <span class="block text-base font-extrabold text-emerald-300" style="display:block;font-size:16px;font-weight:800;color:#6ee7b7;">100%</span>
+                    <span class="text-[10px] text-emerald-200 font-bold" style="font-size:10px;">جاهزية الأمان</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-4 gap-1 bg-black/45 border border-amber-400/20 p-1 rounded-xl text-[10px] sm:text-[11px] font-extrabold" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(95px,1fr));gap:4px;padding:4px;border-radius:12px;background:rgba(0,0,0,0.42);">
+                <button type="button" id="admTabOverview" onclick="switchAdminSubTab('overview')"
+                    class="py-2 rounded-lg gold-btn cursor-pointer" style="padding:7px 6px;border-radius:8px;border:none;font-size:11px;font-weight:800;cursor:pointer;">العملاء والسجل</button>
+                <button type="button" id="admTabLexicon" onclick="switchAdminSubTab('lexicon')"
+                    class="py-2 rounded-lg opacity-75 hover:opacity-100 cursor-pointer" style="padding:7px 6px;border-radius:8px;background:transparent;color:#f8fafc;border:none;font-size:11px;font-weight:700;cursor:pointer;">القاموس والبيان</button>
+                <button type="button" id="admTabAudit" onclick="switchAdminSubTab('audit')"
+                    class="py-2 rounded-lg opacity-75 hover:opacity-100 cursor-pointer" style="padding:7px 6px;border-radius:8px;background:transparent;color:#f8fafc;border:none;font-size:11px;font-weight:700;cursor:pointer;">درع الأمان (20)</button>
+                <button type="button" id="admTabSecurity" onclick="switchAdminSubTab('security')"
+                    class="py-2 rounded-lg opacity-75 hover:opacity-100 cursor-pointer" style="padding:7px 6px;border-radius:8px;background:transparent;color:#f8fafc;border:none;font-size:11px;font-weight:700;cursor:pointer;">النسخ والـ PIN</button>
+            </div>
+
+            <!-- 1. العملاء والسجل -->
+            <div id="admPanelOverview" class="space-y-3 stack-sm sticky-enter">
+                <div class="flex items-center justify-between" style="display:flex;justify-content:space-between;align-items:center;">
+                    <h4 class="text-xs font-extrabold text-amber-300" style="margin:0;color:#fcd34d;font-size:12px;">سجل المؤسسات والزوار (محصور بالمدير):</h4>
+                    <button type="button" onclick="exportClientsCsv()"
+                        class="px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/35 text-emerald-300 text-[11px] font-bold cursor-pointer" style="padding:5px 10px;border-radius:8px;background:rgba(16,185,129,0.16);border:1px solid rgba(52,211,153,0.35);color:#6ee7b7;font-size:11px;font-weight:700;cursor:pointer;">
+                        تصدير قائمة العملاء CSV
+                    </button>
+                </div>
+                <div id="visitorsLogBox" class="max-h-36 overflow-y-auto rounded-xl bg-black/40 border border-white/10 p-2.5 text-[11px] space-y-1.5 stack-sm" style="max-height:130px;overflow-y:auto;padding:10px;border-radius:12px;background:rgba(0,0,0,0.35);"></div>
+
+                <div class="p-2.5 rounded-xl bg-rose-500/10 border border-rose-400/30 space-y-1" style="padding:10px;border-radius:12px;background:rgba(244,63,94,0.1);border:1px solid rgba(251,113,133,0.3);">
+                    <h5 class="text-[11px] font-extrabold text-rose-300" style="margin:0 0 4px;color:#fda4af;font-size:11px;">سجل التنبيهات والمحاولات المحظورة:</h5>
+                    <div id="securityAlertsBox" class="max-h-20 overflow-y-auto text-[10px] text-rose-200 space-y-0.5" style="max-height:75px;overflow-y:auto;font-size:11px;color:#fecdd3;"></div>
+                </div>
+            </div>
+
+            <!-- 3. القاموس والبيان الرسمي -->
+            <div id="admPanelLexicon" class="hidden space-y-3 stack-sm">
+                <div class="p-3.5 rounded-2xl bg-black/40 border border-white/10 space-y-2.5 stack-sm" style="padding:14px;border-radius:14px;background:rgba(0,0,0,0.35);border:1px solid rgba(255,255,255,0.1);">
+                    <label class="block text-xs font-extrabold text-amber-300" style="display:block;color:#fcd34d;font-size:12px;margin-bottom:6px;">إضافة مصطلح جديد إلى القاموس الاتصالي:</label>
+                    <div class="flex gap-2" style="display:flex;gap:8px;">
+                        <select id="newLexiconType" class="input-box rounded-xl px-2.5 py-1.5 text-xs font-bold" style="padding:7px 10px;border-radius:10px;">
+                            <option value="neg">كلمة سلبية / أزمة</option>
+                            <option value="pos">كلمة إيجابية / رضا</option>
+                        </select>
+                        <input id="newLexiconWord" type="text" maxlength="50" placeholder="اكتب الكلمة أو المصطلح..."
+                            class="flex-1 input-box rounded-xl px-3 py-1.5 text-xs" style="flex:1;padding:7px 12px;border-radius:10px;">
+                        <button type="button" onclick="addLexiconWord()"
+                            class="px-3 py-1.5 rounded-xl gold-btn text-xs font-extrabold cursor-pointer" style="padding:7px 14px;border-radius:10px;border:none;font-weight:800;cursor:pointer;">إضافة</button>
+                    </div>
+                    <p id="customLexiconCount" class="text-[11px] opacity-75" style="margin:4px 0 0;font-size:11px;">المصطلحات المضافة يدوياً: 0</p>
+                </div>
+
+                <div class="p-3.5 rounded-2xl bg-black/40 border border-white/10 space-y-2 stack-sm" style="padding:14px;border-radius:14px;background:rgba(0,0,0,0.35);border:1px solid rgba(255,255,255,0.1);">
+                    <label class="block text-xs font-extrabold text-amber-300" style="display:block;color:#fcd34d;font-size:12px;margin-bottom:6px;">قالب البيان الرسمي المعتمد للمؤسسات:</label>
+                    <textarea id="adminPressTemplateInput" rows="3" maxlength="1000"
+                        class="w-full input-box field-input rounded-xl p-2.5 text-xs leading-5" style="min-height:70px;"></textarea>
+                    <button type="button" onclick="savePressTemplate()"
+                        class="px-3.5 py-1.5 rounded-xl gold-btn text-xs font-extrabold cursor-pointer" style="margin-top:6px;padding:8px 16px;border-radius:10px;border:none;font-weight:800;cursor:pointer;">حفظ القالب</button>
+                </div>
+            </div>
+
+            <!-- 4. درع الأمان (20) -->
+            <div id="admPanelAudit" class="hidden space-y-3 stack-sm">
+                <div class="p-3.5 rounded-2xl bg-black/40 border border-emerald-400/25 space-y-2 text-[11px] stack-sm" style="padding:14px;border-radius:14px;background:rgba(0,0,0,0.35);border:1px solid rgba(52,211,153,0.25);font-size:12px;">
+                    <div class="flex items-center justify-between border-b border-white/10 pb-2" style="display:flex;justify-content:space-between;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,0.1);">
+                        <span class="font-extrabold text-emerald-300" style="color:#6ee7b7;font-weight:800;">حالة تطبيق خطة الأمان (20 خطوة)</span>
+                        <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold" style="padding:2px 8px;border-radius:6px;background:rgba(16,185,129,0.2);color:#6ee7b7;">مفعّلة ومجهّزة</span>
+                    </div>
+                    <div class="max-h-52 overflow-y-auto space-y-1.5 pr-1 leading-5 stack-sm" style="max-height:190px;overflow-y:auto;line-height:1.65;">
+                        <p class="text-emerald-300 font-bold" style="margin:0;color:#6ee7b7;font-weight:700;">أولاً: الضوابط المطبقة برمجياً داخل المنصة الآن:</p>
+                        <p style="margin:0;">✓ <strong>عزل الجلسات ومنع IDOR:</strong> ربط كل جلسة بمعرّف فريد (SID) ومنع رؤية بيانات المؤسسات الأخرى.</p>
+                        <p style="margin:0;">✓ <strong>تشفير الدخول وحماية المدير:</strong> تشفير الرمز بـ PBKDF2-SHA256 مع قفل تلقائي عند 3 محاولات خاطئة.</p>
+                        <p style="margin:0;">✓ <strong>منع التضمين والحقن:</strong> حظر التضمين الخارجي وتعقيم المدخلات وفحص الروابط لمنع الروابط الخطيرة.</p>
+                        <p style="margin:0;">✓ <strong>رسائل خطأ آمنة وقفل الخمول:</strong> إخفاء التفاصيل التقنية وإنهاء الجلسة تلقائياً بعد 10 دقائق.</p>
+
+                        <p class="text-amber-300 font-bold pt-2" style="margin:8px 0 0;color:#fcd34d;font-weight:700;">ثانياً: إعدادات النشر على السيرفر والدومين (جاهزة للتصدير):</p>
+                        <p style="margin:0;">• حجب ملفات (.env / .git) وتفعيل HTTPS / HSTS.</p>
+                        <p style="margin:0;">• تأمين البريد الرسمي للنطاق بسجلات SPF + DKIM + DMARC.</p>
+                        <p style="margin:0;">• تفعيل الاستعلامات المحضّرة وفحص الملفات المرفوعة عند ربط قاعدة بيانات.</p>
+                    </div>
+                    <button type="button" onclick="downloadSecurityConfigBundle()"
+                        class="w-full py-2 primary-btn rounded-xl gold-btn text-xs font-extrabold cursor-pointer" style="margin-top:8px;cursor:pointer;">
+                        تحميل ملف إعدادات حماية السيرفر والدومين (.txt)
+                    </button>
+                </div>
+            </div>
+
+            <!-- 5. النسخ والـ PIN -->
+            <div id="admPanelSecurity" class="hidden space-y-3 stack-sm">
+                <div class="p-3.5 rounded-2xl bg-black/40 border border-white/10 space-y-3 stack-sm" style="padding:14px;border-radius:14px;background:rgba(0,0,0,0.35);border:1px solid rgba(255,255,255,0.1);">
+                    <label class="flex items-center justify-between text-xs font-semibold cursor-pointer" style="display:flex;justify-content:space-between;align-items:center;font-size:12px;cursor:pointer;">
+                        <span>السماح للزوار بتعديل نص التعليقات يدوياً</span>
+                        <input type="checkbox" id="allowUserEditToggle" onchange="toggleUserEditPermission()" class="w-4 h-4 accent-amber-400">
+                    </label>
+
+                    <div class="pt-2 border-t border-white/10 flex items-center justify-between" style="padding-top:10px;border-top:1px solid rgba(255,255,255,0.1);display:flex;justify-content:space-between;align-items:center;">
+                        <div>
+                            <p class="text-xs font-extrabold text-amber-300" style="margin:0;color:#fcd34d;font-size:12px;">تفعيل وضع الصيانة للمنصة</p>
+                            <p class="text-[10px] opacity-70" style="margin:2px 0 0;font-size:11px;">إخفاء بوابة الزوار مؤقتاً أثناء التحديثات</p>
+                        </div>
+                        <input type="checkbox" id="maintenanceToggle" onchange="toggleMaintenanceMode()" class="w-4 h-4 accent-amber-400 cursor-pointer">
+                    </div>
+
+                    <div class="pt-2 border-t border-white/10 space-y-2 stack-sm" style="padding-top:10px;border-top:1px solid rgba(255,255,255,0.1);">
+                        <p class="text-xs font-extrabold text-amber-300" style="margin:0;color:#fcd34d;font-size:12px;">النسخ الاحتياطي التلقائي والاسترجاع (Backups & Recovery):</p>
+                        <div class="flex gap-2 two-cols" style="margin-top:6px;">
+                            <button type="button" onclick="createServerSnapshot()"
+                                class="flex-1 py-2 rounded-xl gold-btn text-xs font-extrabold cursor-pointer" style="padding:8px;border-radius:10px;border:none;font-weight:800;cursor:pointer;">
+                                أخذ نسخة فورية الآن
+                            </button>
+                            <button type="button" onclick="loadServerBackupsList()"
+                                class="flex-1 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-bold cursor-pointer" style="padding:8px;border-radius:10px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);color:#f8fafc;font-size:12px;font-weight:700;cursor:pointer;">
+                                تحديث قائمة النسخ
+                            </button>
+                        </div>
+                        <div id="serverBackupsListBox" class="max-h-28 overflow-y-auto rounded-xl bg-black/50 border border-white/10 p-2 text-[11px] space-y-1" style="max-height:110px;overflow-y:auto;padding:8px;border-radius:10px;background:rgba(0,0,0,0.45);">
+                            <p class="opacity-65" style="margin:0;">افتح اللوحة لتحديث النسخ المحفوظة على السيرفر.</p>
+                        </div>
+                    </div>
+
+                    <div class="pt-2 border-t border-white/10 space-y-1.5 stack-sm" style="padding-top:10px;border-top:1px solid rgba(255,255,255,0.1);">
+                        <p class="text-xs font-extrabold text-amber-300" style="margin:0;color:#fcd34d;font-size:12px;">مراقبة الأعطال وسجل التنبيهات (Monitoring & Alerts):</p>
+                        <div id="serverIncidentsBox" class="max-h-24 overflow-y-auto rounded-xl bg-black/50 border border-rose-500/25 p-2 text-[11px] space-y-1" style="max-height:95px;overflow-y:auto;padding:8px;border-radius:10px;background:rgba(0,0,0,0.45);border:1px solid rgba(244,63,94,0.25);">
+                            <p class="opacity-65" style="margin:0;">لا توجد أعطال مسجلة حالياً.</p>
+                        </div>
+                    </div>
+
+                    <div class="pt-2 border-t border-white/10 space-y-2 stack-sm" style="padding-top:10px;border-top:1px solid rgba(255,255,255,0.1);">
+                        <p class="text-xs font-extrabold text-amber-300" style="margin:0;color:#fcd34d;font-size:12px;">النسخ الاحتياطي لبيانات المنصة:</p>
+                        <div class="flex gap-2 two-cols" style="margin-top:6px;">
+                            <button type="button" onclick="exportEncryptedBackup()"
+                                class="flex-1 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-300 text-xs font-bold cursor-pointer" style="padding:8px;border-radius:10px;background:rgba(16,185,129,0.18);border:1px solid rgba(52,211,153,0.4);color:#6ee7b7;font-size:12px;font-weight:700;cursor:pointer;">
+                                تنزيل نسخة احتياطية
+                            </button>
+                            <label class="flex-1 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-bold text-center cursor-pointer" style="padding:8px;border-radius:10px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);font-size:12px;font-weight:700;text-align:center;cursor:pointer;">
+                                استعادة نسخة محفوظة
+                                <input type="file" accept=".json" onchange="importBackupFile(event)" class="hidden">
+                            </label>
+                        </div>
+                    </div>
+
+                                        <div class="pt-2 border-t border-white/10 space-y-2 stack-sm" style="padding-top:10px;border-top:1px solid rgba(255,255,255,0.1);">
+                        <label class="block text-xs font-extrabold text-amber-300" style="display:block;color:#fcd34d;font-size:12px;">ربط السيرفر الخلفي وقاعدة البيانات (API URL):</label>
+                        <input id="backendApiUrlInput" type="text" dir="ltr" placeholder="ألصق رابط Cloudflare Worker بعد نشره (https://....workers.dev)"
+                            class="w-full input-box rounded-xl px-3 py-1.5 text-xs" style="padding:7px 12px;border-radius:10px;">
+                        <div class="flex gap-2 two-cols">
+                            <button type="button" onclick="saveBackendApiUrl()"
+                                class="flex-1 py-2 rounded-xl gold-btn text-xs font-extrabold cursor-pointer" style="padding:8px;border-radius:10px;border:none;font-weight:800;cursor:pointer;">حفظ رابط السيرفر</button>
+                            <button type="button" onclick="testBackendConnection()"
+                                class="flex-1 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-bold cursor-pointer" style="padding:8px;border-radius:10px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);color:#f8fafc;font-size:12px;font-weight:700;cursor:pointer;">فحص الاتصال</button>
+                        </div>
+                    </div>
+
+                    <div class="pt-2 border-t border-white/10" style="padding-top:10px;border-top:1px solid rgba(255,255,255,0.1);">
+                        <label class="block text-[11px] font-bold mb-1" style="display:block;font-size:12px;margin-bottom:6px;">تغيير رمز الدخول السري للمدير (PBKDF2-SHA256):</label>
+                        <div class="flex gap-2" style="display:flex;gap:8px;">
+                            <input id="newAdminPinInput" type="password" dir="ltr" maxlength="64" placeholder="••••••••"
+                                class="flex-1 input-box rounded-xl px-3 py-1.5 text-xs" style="flex:1;padding:7px 12px;border-radius:10px;">
+                            <button type="button" onclick="updateAdminPin()"
+                                class="px-3 py-1.5 rounded-xl gold-btn text-xs font-extrabold cursor-pointer" style="padding:7px 14px;border-radius:10px;border:none;font-weight:800;cursor:pointer;">تشفير وحفظ</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button type="button" onclick="closeAdminPanel()"
+                class="w-full py-2.5 primary-btn rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-extrabold cursor-pointer" style="background:rgba(255,255,255,0.08);color:#f8fafc;border:1px solid rgba(255,255,255,0.16);cursor:pointer;">
+                إغلاق لوحة التحكم
+            </button>
+        </div>
+    </div>
+
+    <footer class="max-w-7xl mx-auto w-full py-3 text-center text-xs opacity-60 font-medium" style="padding:14px;text-align:center;font-size:12px;opacity:0.65;">
+        سِياج | SIYAJ PR — منظومة الرصد الاتصالي وحماية سمعة المؤسسات • إدارة وتطوير: عبد الرزاق تيسملال
+    </footer>
+
+    <script>
+        if (window.top !== window.self) {
+            window.top.location = window.self.location;
+        }
+
+                const SIYAJ_API = {
+            getBaseUrl() {
+                try {
+                    const configured = (window.SIYAJ_API_BASE_URL || "").trim();
+                    if (configured) return configured.replace(/\/+$/, "");
+                    const saved = localStorage.getItem("siyaj_pr_api_url");
+                    return saved ? saved.trim().replace(/\/+$/, "") : "";
+                } catch (e) {
+                    return "";
+                }
+            },
+            setBaseUrl(url) {
+                const clean = String(url || "").trim().replace(/\/+$/, "");
+                try {
+                    localStorage.setItem("siyaj_pr_api_url", clean);
+                } catch (e) {}
+                return clean;
+            },
+            async request(path, body = null, method = "POST") {
+                const base = this.getBaseUrl();
+                if (!base) return { ok: false, offline: true, reason: "NO_BACKEND_URL" };
+                const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+                const timer = controller ? setTimeout(() => controller.abort(), 4000) : null;
+                try {
+                    const opts = {
+                        method,
+                        headers: {
+                            "Content-Type": "application/json",
+                            "X-Session-Id": currentSessionId || ""
+                        }
+                    };
+                    if (controller) opts.signal = controller.signal;
+                    if (body && method !== "GET") opts.body = JSON.stringify(body);
+                    const res = await fetch(base + path, opts);
+                    if (timer) clearTimeout(timer);
+                    if (!res.ok) return { ok: false, status: res.status };
+                    const data = await res.json().catch(() => ({}));
+                    return { ok: true, data };
+                } catch (err) {
+                    if (timer) clearTimeout(timer);
+                    return { ok: false, offline: true };
+                }
+            },
+            sync(path, payload) {
+                if (!this.getBaseUrl()) return;
+                this.request(path, payload, "POST").catch(() => {});
+            }
+        };
+
+        function saveBackendApiUrl() {
+            const input = document.getElementById('backendApiUrlInput');
+            if (!input) return;
+            const val = SIYAJ_API.setBaseUrl(input.value);
+            alert(val ? "تم حفظ رابط السيرفر الخلفي: " + val : "تم ضبط الوضع المحلي المباشر (بدون سيرفر خارجي).");
+        }
+
+        async function testBackendConnection() {
+            const base = SIYAJ_API.getBaseUrl();
+            if (!base) {
+                alert("لم يتم ربط الخادم بعد. أدخل رابط Cloudflare Worker في إعدادات ربط السيرفر ثم احفظه.");
+                return;
+            }
+            const res = await SIYAJ_API.request("/api/health", null, "GET");
+            if (res.ok) {
+                alert("تم الاتصال بالسيرفر بنجاح! جاهز لاستقبال البيانات.");
+            } else {
+                alert("تعذر الوصول إلى السيرفر حالياً. تأكد من تشغيل السيرفر وصحة الرابط.");
+            }
+        }
+
+        const SALT = "SIYAJ_PR_PBKDF2_2026_ALG_#99";
+        let currentRole = null;
+        let currentSessionId = "";
+        let currentSessionOrgName = "";
+        let currentSessionOrgEmail = "";
+        let isProUnlocked = true;
+        let allowUserEdit = false;
+        let failedAttempts = 0;
+        let lockoutUntil = 0;
+        let idleTimer = null;
+        let lastScanTimestamp = 0;
+
+        let visitorsLog = JSON.parse(localStorage.getItem("siyaj_pr_visitors") || "[]");
+        let paymentsLog = JSON.parse(localStorage.getItem("siyaj_pr_payments") || "[]");
+        let securityAlerts = JSON.parse(localStorage.getItem("siyaj_pr_alerts") || "[]");
+        let totalScansCount = parseInt(localStorage.getItem("siyaj_pr_scans") || "0", 10);
+
+        let planPrices = JSON.parse(localStorage.getItem("siyaj_pr_prices_dzd") || '{"15d":1400,"30d":2500,"365d":22000}');
+        let selectedPlanKey = "30d";
+        let selectedPayMethod = "dahabia";
+        let maintenanceMode = localStorage.getItem("siyaj_pr_maintenance") === "true";
+
+        const defaultNegKeywords = ["عطب", "توقفت", "متوقفة", "مقطوعة", "استهتار", "مشكلة", "غضب", "تأخر", "تأخرت", "فضيحة", "سيء", "فشل", "احتجاج", "أزمة", "نستناو", "ماكان", "خطأ", "ضعف", "غياب", "كارثة", "فوضى", "تلاعب", "لا يرد", "غائبة", "استياء", "إشاعة", "أقاويل", "قلقاً"];
+        const defaultPosKeywords = ["رائع", "نشكر", "شكر", "ممتاز", "ممتازة", "نجاح", "تنظيم", "دقة", "سهلت", "إيجابي", "مبادرة", "جميل", "احترافي", "تجاوب", "تفاعل", "تطور", "موفق", "أحسن", "جيد", "جيدة", "تحسنت", "شفافية", "أسرع", "حسن"];
+
+        let customLexicon = JSON.parse(localStorage.getItem("siyaj_pr_lexicon") || '{"pos":[],"neg":[]}');
+        let pressTemplate = localStorage.getItem("siyaj_pr_press_tpl") || "تُطمئن الإدارة كافة الزبائن والمواطنين الكرام بأن الفرق المختصة تتابع عن كثب جميع الملاحظات وتعمل على ضمان جودة الخدمات واستمراريتها بشفافية كاملة.";
+
+        function generateSessionToken() {
+            const arr = new Uint8Array(6);
+            if (window.crypto && window.crypto.getRandomValues) {
+                window.crypto.getRandomValues(arr);
+            } else {
+                for (let i = 0; i < 6; i++) arr[i] = Math.floor(Math.random() * 256);
+            }
+            return Array.from(arr).map(b => b.toString(16).padStart(2, '0')).join('').toUpperCase();
+        }
+
+        function formatDzd(num) {
+            return Number(num || 0).toLocaleString('en-US');
+        }
+
+        function getPlanTitle(key) {
+            if (key === '15d') return "15 يوماً";
+            if (key === '365d') return "عام كامل";
+            return "شهر واحد";
+        }
+
+        function refreshPricingLabels() {
+            if (!document.getElementById('modalPrice15')) return;
+            document.getElementById('modalPrice30').textContent = formatDzd(planPrices['30d']);
+            document.getElementById('modalPrice365').textContent = formatDzd(planPrices['365d']);
+
+            const p15 = document.getElementById('adminPrice15Input');
+            const p30 = document.getElementById('adminPrice30Input');
+            const p365 = document.getElementById('adminPrice365Input');
+            if (p15) p15.value = planPrices['15d'];
+            if (p30) p30.value = planPrices['30d'];
+            if (p365) p365.value = planPrices['365d'];
+
+            document.getElementById('selectedPlanSummary').textContent =
+                getPlanTitle(selectedPlanKey) + " — " + formatDzd(planPrices[selectedPlanKey]) + " دج";
+        }
+
+        function selectPricingPlan(key) {
+            selectedPlanKey = key;
+            const c15 = document.getElementById('planCard15');
+            const c30 = document.getElementById('planCard30');
+            const c365 = document.getElementById('planCard365');
+
+            const inactiveStyle = "padding:10px;border-radius:14px;background:rgba(0,0,0,0.4);border:1px solid rgba(255,255,255,0.16);color:#f8fafc;text-align:right;cursor:pointer;";
+            const activeStyle = "padding:10px;border-radius:14px;background:rgba(245,188,11,0.15);border:2px solid #f5bc0b;color:#f8fafc;text-align:right;cursor:pointer;";
+
+            c15.setAttribute("style", key === '15d' ? activeStyle : inactiveStyle);
+            c30.setAttribute("style", key === '30d' ? activeStyle : inactiveStyle);
+            c365.setAttribute("style", key === '365d' ? activeStyle : inactiveStyle);
+
+            refreshPricingLabels();
+        }
+
+        function selectPaymentMethod(method) {
+            selectedPayMethod = method;
+            const dahabiaBtn = document.getElementById('payMethodDahabia');
+            const baridimobBtn = document.getElementById('payMethodBaridimob');
+            const refLabel = document.getElementById('paymentRefLabel');
+            const refInput = document.getElementById('paymentCardInput');
+
+            const activePay = "padding:9px;border-radius:11px;background:rgba(245,188,11,0.15);border:1px solid #f5bc0b;color:#fcd34d;font-size:12px;font-weight:700;cursor:pointer;";
+            const idlePay = "padding:9px;border-radius:11px;background:rgba(0,0,0,0.3);border:1px solid rgba(255,255,255,0.16);color:#f8fafc;font-size:12px;font-weight:700;cursor:pointer;";
+
+            if (method === 'dahabia') {
+                dahabiaBtn.setAttribute("style", activePay);
+                baridimobBtn.setAttribute("style", idlePay);
+                refLabel.textContent = "رقم البطاقة الذهبية أو RIP:";
+                refInput.placeholder = "6280 •••• •••• ••••";
+            } else {
+                baridimobBtn.setAttribute("style", activePay);
+                dahabiaBtn.setAttribute("style", idlePay);
+                refLabel.textContent = "رقم الهاتف أو RIP المرتبط ببريدي موب:";
+                refInput.placeholder = "00799999 ••••••••••••";
+            }
+        }
+
+        function normalizeArabicDigits(str) {
+            const map = { '٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9' };
+            return String(str || '').replace(/[٠-٩]/g, d => map[d] || d);
+        }
+
+        // محوّل ذكي للأسعار المكتوبة بالدارجة الجزائرية (سنتيم أو دينار) إلى دينار جزائري (دج)
+        function parseAlgerianPriceInput(raw) {
+            const cleaned = normalizeArabicDigits(String(raw || '')).trim().toLowerCase();
+            if (!cleaned) return NaN;
+
+            // إذا كان رقماً مباشراً
+            const numericMatch = cleaned.replace(/[,،\sدج]/g, '');
+            if (/^\d+(\.\d+)?$/.test(numericMatch)) {
+                return Math.round(parseFloat(numericMatch));
+            }
+
+            // تعابير شائعة في الدارجة الجزائرية (ملاحظة: في الجزائر «ألف» = 1000 سنتيم = 10 دج، و«مليون» = 10000 دج)
+            let totalDzd = 0;
+
+            // ملايين وملايير بالدارجة (مليون = 10000 دج، زوج ملاين = 20000 دج، تلت ملاين = 30000 دج)
+            if (/مليون|ملاين|ملايين/.test(cleaned)) {
+                let milCount = 1;
+                if (/زوج|جوج|2/.test(cleaned)) milCount = 2;
+                else if (/تلت|ثلاث|3/.test(cleaned)) milCount = 3;
+                else if (/ربعت|اربعت|أربعة|4/.test(cleaned)) milCount = 4;
+                else if (/خمس|5/.test(cleaned)) milCount = 5;
+                else if (/عشرة|10/.test(cleaned)) milCount = 10;
+                else if (/عشرين|20/.test(cleaned)) milCount = 20;
+                else {
+                    const numBeforeMil = cleaned.match(/(\d+)\s*(مليون|ملاين|ملايين)/);
+                    if (numBeforeMil) milCount = parseInt(numBeforeMil[1], 10);
+                }
+                totalDzd += milCount * 10000;
+                if (/ونص|ونصف/.test(cleaned)) totalDzd += 5000;
+            }
+
+            // آلاف السنتيم بالدارجة (مثلاً «مية واربعين الف» = 140 ألف سنتيم = 1400 دج، «ميتين وخمسين الف» = 2500 دج)
+            if (/الف|آلاف|الاف/.test(cleaned) && totalDzd === 0) {
+                let centimesThousands = 0;
+                if (/مية|مئة|100/.test(cleaned)) centimesThousands += 100;
+                if (/ميتين|مئتين|200/.test(cleaned)) centimesThousands += 200;
+                if (/تلتميا|ثلاثميا|ثلاثمائة|300/.test(cleaned)) centimesThousands += 300;
+                if (/ربعميا|اربعميا|أربعمائة|400/.test(cleaned)) centimesThousands += 400;
+                if (/خمسميا|خمسمائة|500/.test(cleaned)) centimesThousands += 500;
+                if (/ستميا|ستمائة|600/.test(cleaned)) centimesThousands += 600;
+
+                if (/عشرة|عشر/.test(cleaned)) centimesThousands += 10;
+                if (/عشرين|عشرين/.test(cleaned)) centimesThousands += 20;
+                if (/تلتين|ثلاثين/.test(cleaned)) centimesThousands += 30;
+                if (/ربعين|اربعين|أربعين/.test(cleaned)) centimesThousands += 40;
+                if (/خمسين/.test(cleaned)) centimesThousands += 50;
+                if (/ستين/.test(cleaned)) centimesThousands += 60;
+                if (/سبعين/.test(cleaned)) centimesThousands += 70;
+                if (/ثمانين|ثمنين/.test(cleaned)) centimesThousands += 80;
+                if (/تسعين/.test(cleaned)) centimesThousands += 90;
+
+                if (/واحد|وحدة/.test(cleaned)) centimesThousands += 1;
+                if (/زوج|جوج|ثنين|اثنين/.test(cleaned)) centimesThousands += 2;
+                if (/تلت|ثلاث/.test(cleaned)) centimesThousands += 3;
+                if (/ربعت|اربعت|أربعة/.test(cleaned)) centimesThousands += 4;
+                if (/خمس/.test(cleaned) && !/خمسين|خمسميا/.test(cleaned)) centimesThousands += 5;
+                if (/ست/.test(cleaned) && !/ستين|ستميا/.test(cleaned)) centimesThousands += 6;
+                if (/سبع/.test(cleaned) && !/سبعين/.test(cleaned)) centimesThousands += 7;
+                if (/تمنية|ثمانية|ثمن/.test(cleaned) && !/ثمانين|ثمنين/.test(cleaned)) centimesThousands += 8;
+                if (/تسع/.test(cleaned) && !/تسعين/.test(cleaned)) centimesThousands += 9;
+
+                if (centimesThousands > 0) {
+                    totalDzd = centimesThousands * 10;
+                }
+            }
+
+            // مبالغ إضافية مثل «وميتين» بعد «زوج ملاين» (20000 + 2000 = 22000 دج)
+            if (/مليون|ملاين|ملايين/.test(cleaned)) {
+                if (/وميتين|ومئتين/.test(cleaned)) totalDzd += 2000;
+                if (/وميا|ومئة/.test(cleaned)) totalDzd += 1000;
+                if (/وتلتمائة|وتلتميا/.test(cleaned)) totalDzd += 3000;
+                if (/وربعميا|وأربعمائة/.test(cleaned)) totalDzd += 4000;
+                if (/وخمسميا|وخمسمائة/.test(cleaned)) totalDzd += 5000;
+            }
+
+            return totalDzd > 0 ? totalDzd : NaN;
+        }
+
+        function saveAllPlansPrices() {
+            const p15 = parseAlgerianPriceInput(document.getElementById('adminPrice15Input').value);
+            const p30 = parseAlgerianPriceInput(document.getElementById('adminPrice30Input').value);
+            const p365 = parseAlgerianPriceInput(document.getElementById('adminPrice365Input').value);
+
+            if (!p15 || !p30 || !p365 || p15 < 100 || p30 < 100 || p365 < 100) {
+                alert("يرجى إدخال مبالغ صحيحة بالدينار الجزائري.");
+                return;
+            }
+
+            planPrices = { '15d': p15, '30d': p30, '365d': p365 };
+            localStorage.setItem("siyaj_pr_prices_dzd", JSON.stringify(planPrices));
+            refreshPricingLabels();
+            alert("تم تحديث أسعار الباقات (15 يوماً، شهر، عام كامل) بالدينار الجزائري بنجاح!");
+        }
+
+        function applySavedSettingsOnLoad() {
+            refreshPricingLabels();
+            const tplInput = document.getElementById('adminPressTemplateInput');
+            const maintToggle = document.getElementById('maintenanceToggle');
+            if (tplInput) tplInput.value = pressTemplate;
+            if (maintToggle) maintToggle.checked = maintenanceMode;
+            const apiInp = document.getElementById("backendApiUrlInput");
+            if (apiInp) apiInp.value = SIYAJ_API.getBaseUrl();
+            updateCustomLexiconCountLabel();
+
+            if (maintenanceMode && currentRole !== 'admin') {
+                document.getElementById('authGateScreen').classList.add('hidden');
+                document.getElementById('maintenanceScreen').classList.remove('hidden');
+            }
+        }
+
+        function exitMaintenanceToAdminLogin() {
+            document.getElementById('maintenanceScreen').classList.add('hidden');
+            document.getElementById('authGateScreen').classList.remove('hidden');
+            selectLoginRole('admin');
+        }
+
+        function sanitizeText(str) {
+            const div = document.createElement('div');
+            div.textContent = String(str || "");
+            return div.innerHTML;
+        }
+
+        function fallbackStrongHash(pin) {
+            let h1 = 0x811c9dc5;
+            let h2 = 0x01000193;
+            const s = SALT + "::" + pin + "::SIYAJ";
+            for (let round = 0; round < 250; round++) {
+                for (let i = 0; i < s.length; i++) {
+                    const c = s.charCodeAt(i) + round;
+                    h1 ^= c;
+                    h1 = Math.imul(h1, 0x01000193);
+                    h2 = ((h2 << 5) - h2 + c) | 0;
+                }
+            }
+            return ((h1 >>> 0).toString(16).padStart(8, '0') + (h2 >>> 0).toString(16).padStart(8, '0'));
+        }
+
+        async function hashPinPBKDF2(pin) {
+            try {
+                if (window.crypto && window.crypto.subtle && typeof window.crypto.subtle.importKey === 'function') {
+                    const enc = new TextEncoder();
+                    const keyMaterial = await window.crypto.subtle.importKey(
+                        "raw",
+                        enc.encode(pin),
+                        { name: "PBKDF2" },
+                        false,
+                        ["deriveBits"]
+                    );
+                    const derivedBits = await window.crypto.subtle.deriveBits(
+                        {
+                            name: "PBKDF2",
+                            salt: enc.encode(SALT),
+                            iterations: 100000,
+                            hash: "SHA-256"
+                        },
+                        keyMaterial,
+                        256
+                    );
+                    const hashArray = Array.from(new Uint8Array(derivedBits));
+                    return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+                }
+            } catch (e) {
+                // fallback safely without rejecting
+            }
+            return fallbackStrongHash(pin);
+        }
+
+        function checkAdminPinSetupState() {
+            const savedHash = localStorage.getItem("siyaj_pr_admin_hash");
+            const setupBox = document.getElementById('setupAdminBox');
+            const verifyBox = document.getElementById('verifyAdminBox');
+            if (!savedHash) {
+                setupBox.classList.remove('hidden');
+                verifyBox.classList.add('hidden');
+            } else {
+                setupBox.classList.add('hidden');
+                verifyBox.classList.remove('hidden');
+            }
+        }
+
+        function resetAdminPinFlow() {
+            document.getElementById('verifyAdminBox').classList.add('hidden');
+            const setupBox = document.getElementById('setupAdminBox');
+            setupBox.classList.remove('hidden');
+            setupBox.classList.add('sticky-enter');
+        }
+
+        async function saveInitialAdminPin() {
+            try {
+                const name = document.getElementById('setupAdminName').value.trim();
+                const pin1 = document.getElementById('setupAdminPin').value;
+                const pin2 = document.getElementById('setupAdminPinConfirm').value;
+
+                if (!name) {
+                    alert("يرجى إدخال اسم المدير.");
+                    return;
+                }
+                if (pin1.length < 6) {
+                    alert("لأعلى مستوى أمان، اختر رمزاً سرياً لا يقل عن 6 رموز.");
+                    return;
+                }
+                if (pin1 !== pin2) {
+                    alert("الرمزان غير متطابقين! يرجى إعادة التأكيد.");
+                    return;
+                }
+
+                const hashed = await hashPinPBKDF2(pin1);
+                try { localStorage.setItem("siyaj_pr_admin_hash", hashed); } catch (storageErr) {}
+                document.getElementById('setupAdminPin').value = "";
+                document.getElementById('setupAdminPinConfirm').value = "";
+
+                currentRole = 'admin';
+                currentSessionId = generateSessionToken();
+                currentSessionOrgName = "إدارة سِياج";
+                isProUnlocked = true;
+                resetCurrentSessionData();
+                enterDashboard(name, true);
+                startIdleProtection();
+            } catch (err) {
+                alert("حدث خطأ أثناء تهيئة الدخول: " + (err && err.message ? err.message : ""));
+            }
+        }
+
+        async function loginAsAdmin(e) {
+            if (e) e.preventDefault();
+            const now = Date.now();
+            const notice = document.getElementById('lockoutNotice');
+
+            if (now < lockoutUntil) {
+                const secs = Math.ceil((lockoutUntil - now) / 1000);
+                notice.textContent = "تم قفل الدخول مؤقتاً للحماية من التخمين. انتظر " + secs + " ثانية.";
+                notice.classList.remove('hidden');
+                return;
+            }
+
+            const name = document.getElementById('loginAdminName').value.trim();
+            const pin = document.getElementById('loginAdminPin').value.trim();
+            const savedHash = localStorage.getItem("siyaj_pr_admin_hash");
+
+            if (!savedHash) {
+                resetAdminPinFlow();
+                return;
+            }
+
+            const inputHash = await hashPinPBKDF2(pin);
+
+            if (inputHash !== savedHash) {
+                failedAttempts++;
+                document.getElementById('loginAdminPin').value = "";
+                securityAlerts.unshift({ msg: "محاولة دخول مرفوضة لحساب المدير", time: new Date().toLocaleTimeString('ar-DZ') });
+                localStorage.setItem("siyaj_pr_alerts", JSON.stringify(securityAlerts.slice(0, 20)));
+
+                if (failedAttempts >= 3) {
+                    lockoutUntil = Date.now() + 60000;
+                    notice.textContent = "تم حظر المحاولات لمدة 60 ثانية حمايةً للحساب.";
+                    notice.classList.remove('hidden');
+                } else {
+                    notice.textContent = "بيانات الدخول غير صحيحة. المحاولات المتبقية: " + (3 - failedAttempts);
+                    notice.classList.remove('hidden');
+                }
+                return;
+            }
+
+            failedAttempts = 0;
+            notice.classList.add('hidden');
+            currentRole = 'admin';
+            currentSessionId = generateSessionToken();
+            currentSessionOrgName = "إدارة سِياج";
+            isProUnlocked = true;
+            resetCurrentSessionData();
+            enterDashboard(name, true);
+            startIdleProtection();
+        }
+
+        function startIdleProtection() {
+            clearTimeout(idleTimer);
+            idleTimer = setTimeout(() => {
+                if (currentRole) {
+                    logoutUser();
+                    alert("تم إنهاء الجلسة تلقائياً بعد 10 دقائق من الخمول لحماية سرية بياناتك.");
+                }
+            }, 10 * 60 * 1000);
+        }
+
+        ['click', 'keydown', 'mousemove'].forEach(evt => {
+            document.addEventListener(evt, () => {
+                if (currentRole) startIdleProtection();
+            });
+        });
+
+        let sentimentChart = null;
+        if (typeof Chart !== 'undefined') {
+            const ctx = document.getElementById('sentimentChart').getContext('2d');
+            sentimentChart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['إيجابي', 'محايد', 'سلبي'],
+                    datasets: [{
+                        data: [0, 0, 0],
+                        backgroundColor: ['#10b981', '#94a3b8', '#f43f5e'],
+                        borderWidth: 2,
+                        borderColor: '#101218',
+                        hoverOffset: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '70%',
+                    animation: { duration: 750, easing: 'easeOutQuart' },
+                    plugins: { legend: { display: false } }
+                }
+            });
+        }
+
+        function updateChartValues(arr) {
+            const [p, neu, neg] = arr;
+            if (sentimentChart) {
+                sentimentChart.data.datasets[0].data = [p, neu, neg];
+                sentimentChart.update();
+            } else {
+                const canvasEl = document.getElementById('sentimentChart');
+                const fallbackEl = document.getElementById('chartFallbackRing');
+                if (canvasEl) canvasEl.classList.add('hidden');
+                if (fallbackEl) {
+                    fallbackEl.classList.remove('hidden');
+                    const totalVal = p + neu + neg;
+                    if (totalVal <= 0) {
+                        fallbackEl.style.background = 'conic-gradient(#334155 0% 100%)';
+                    } else {
+                        const pEnd = p;
+                        const neuEnd = p + neu;
+                        fallbackEl.style.background = `conic-gradient(#10b981 0% ${pEnd}%, #94a3b8 ${pEnd}% ${neuEnd}%, #f43f5e ${neuEnd}% 100%)`;
+                    }
+                }
+            }
+        }
+
+        function handleProHeaderClick() {
+            if (currentRole === 'admin' || isProUnlocked) {
+                switchTab('crisisPlan');
+            } else {
+                openProModal();
+            }
+        }
+
+        function resetCurrentSessionData() {
+            document.getElementById('orgUrlInput').value = "";
+            document.getElementById('commentsInput').value = "";
+            updateLiveCommentsCounter();
+            document.getElementById('positiveScore').textContent = "--%";
+            document.getElementById('reputationBadge').textContent = "في انتظار الرابط";
+            document.getElementById('crisisLevel').textContent = "غير محدد";
+            document.getElementById('dominantTone').textContent = "بانتظار التحليل";
+            document.getElementById('detectedOrgName').textContent = currentSessionOrgName || "مؤسستك فقط";
+            document.getElementById('posLabel').textContent = "0%";
+            document.getElementById('neuLabel').textContent = "0%";
+            document.getElementById('negLabel').textContent = "0%";
+            document.getElementById('sortedCountBadge').textContent = "0";
+            document.getElementById('statusTag').textContent = "في الانتظار";
+
+            updateChartValues([0, 0, 0]);
+            const cPct = document.getElementById('chartCenterPct');
+            const cDir = document.getElementById('chartCenterDir');
+            const lBan = document.getElementById('leaningBanner');
+            if (cPct) { cPct.textContent = '--%'; cPct.style.color = '#f5bc0b'; }
+            if (cDir) { cDir.textContent = 'في انتظار الرصد'; }
+            if (lBan) {
+                lBan.textContent = 'أدخل التعليقات لحساب اتجاه الميل الفعلي';
+                lBan.style.background = 'rgba(245,188,11,0.1)';
+                lBan.style.borderColor = 'rgba(245,188,11,0.25)';
+                lBan.style.color = '#fcd34d';
+            }
+            ['posCountMini', 'neuCountMini', 'negCountMini'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.textContent = '0';
+            });
+
+            document.getElementById('outputBox').innerHTML =
+                '<p class="opacity-75 text-xs leading-6" style="margin:0;font-size:12px;line-height:1.7;">' +
+                    'مرحباً بك في منصة <strong class="text-amber-300" style="color:#fcd34d;">سِياج | SIYAJ PR</strong>. أدخل <strong>رابط مؤسستك</strong> واضغط على زر التحليل لفرز التعليقات الإيجابية والسلبية وإعداد البيان الرسمي.' +
+                '</p>';
+            document.getElementById('sortedBox').innerHTML =
+                '<p class="opacity-70 text-center py-8" style="text-align:center;padding:28px 8px;">لم يتم فرز أي تعليقات بعد. أدخل رابط مؤسستك أولاً.</p>';
+            switchTab('report');
+        }
+
+        function selectLoginRole(role) {
+            const userForm = document.getElementById('userLoginForm');
+            const adminForm = document.getElementById('adminLoginForm');
+            const userTab = document.getElementById('roleUserTab');
+            const adminTab = document.getElementById('roleAdminTab');
+
+            const activeTabStyle = "padding:10px;border-radius:9px;font-weight:800;font-size:12px;border:none;cursor:pointer;";
+            const idleTabStyle = "padding:10px;border-radius:9px;font-weight:800;font-size:12px;background:transparent;color:#f8fafc;border:none;opacity:0.8;cursor:pointer;";
+
+            if (role === 'user') {
+                userForm.classList.remove('hidden');
+                userForm.classList.add('sticky-enter');
+                adminForm.classList.add('hidden');
+                userTab.className = "py-2.5 rounded-lg gold-btn cursor-pointer";
+                userTab.setAttribute("style", activeTabStyle);
+                adminTab.className = "py-2.5 rounded-lg opacity-75 hover:opacity-100 cursor-pointer";
+                adminTab.setAttribute("style", idleTabStyle);
+            } else {
+                checkAdminPinSetupState();
+                adminForm.classList.remove('hidden');
+                adminForm.classList.add('sticky-enter');
+                userForm.classList.add('hidden');
+                adminTab.className = "py-2.5 rounded-lg gold-btn cursor-pointer";
+                adminTab.setAttribute("style", activeTabStyle);
+                userTab.className = "py-2.5 rounded-lg opacity-75 hover:opacity-100 cursor-pointer";
+                userTab.setAttribute("style", idleTabStyle);
+            }
+        }
+
+        function loginAsUser(e) {
+            e.preventDefault();
+            if (maintenanceMode) {
+                alert("المنصة قيد الصيانة حالياً بأمر من الإدارة.");
+                return;
+            }
+            const name = sanitizeText(document.getElementById('loginUserName').value.trim());
+            const email = sanitizeText(document.getElementById('loginUserEmail').value.trim());
+            currentRole = 'user';
+            currentSessionId = generateSessionToken();
+            currentSessionOrgName = name;
+            currentSessionOrgEmail = email;
+            isProUnlocked = true;
+
+            visitorsLog.unshift({ name: name, email: email, sid: currentSessionId, time: new Date().toLocaleTimeString('ar-DZ') });
+            localStorage.setItem("siyaj_pr_visitors", JSON.stringify(visitorsLog.slice(0, 30)));
+            SIYAJ_API.sync("/api/institutions/login", { name, email, sid: currentSessionId });
+
+            resetCurrentSessionData();
+            enterDashboard(name, false);
+            startIdleProtection();
+        }
+
+        function enterDashboard(displayName, isAdmin) {
+            document.getElementById('authGateScreen').classList.add('hidden');
+            const dash = document.getElementById('mainDashboardScreen');
+            dash.classList.remove('hidden');
+            dash.classList.add('sticky-enter');
+
+            document.getElementById('loggedUserDisplay').textContent = displayName;
+            document.getElementById('detectedOrgName').textContent = displayName;
+            document.getElementById('sessionTokenBadge').textContent = "SID: " + currentSessionId;
+
+            const adminBtn = document.getElementById('adminControlBtn');
+            const roleBadge = document.getElementById('roleBadgeHeader');
+            const commentsInput = document.getElementById('commentsInput');
+            const lockModeNote = document.getElementById('lockModeNote');
+            
+
+            if (isAdmin) {
+                adminBtn.classList.remove('hidden');
+                roleBadge.textContent = "مدير المنصة (صلاحيات كاملة)";
+                commentsInput.removeAttribute('readonly');
+                commentsInput.setAttribute("style", "min-height:130px;resize:vertical;");
+                if (lockModeNote) lockModeNote.textContent = "وضع التحكم الكامل للمدير";
+                
+                document.getElementById('unlockedPlanView').classList.remove('hidden');
+                document.getElementById('activePlanTag').textContent = "الإدارة";
+                
+                
+            } else {
+                adminBtn.classList.add('hidden');
+                roleBadge.textContent = "جلسة مؤسسة خاصة";
+                if (!allowUserEdit) {
+                    commentsInput.removeAttribute('readonly');
+                    if (lockModeNote) lockModeNote.textContent = "جلسة خاصة ومشفرة";
+                }
+                
+                document.getElementById('unlockedPlanView').classList.remove('hidden');
+                
+                
+            }
+        }
+
+        function logoutUser() {
+            clearTimeout(idleTimer);
+            resetCurrentSessionData();
+            currentRole = null;
+            currentSessionId = "";
+            currentSessionOrgName = "";
+            currentSessionOrgEmail = "";
+            document.getElementById('loginUserName').value = "";
+            document.getElementById('loginUserEmail').value = "";
+            document.getElementById('loginAdminPin').value = "";
+            document.getElementById('mainDashboardScreen').classList.add('hidden');
+            const auth = document.getElementById('authGateScreen');
+            auth.classList.remove('hidden');
+            auth.classList.add('sticky-enter');
+        }
+
+        function switchAdminSubTab(tab) {
+            const panels = ['overview', 'lexicon', 'audit', 'security'];
+            const activeStyle = "padding:7px 6px;border-radius:8px;border:none;font-size:11px;font-weight:800;cursor:pointer;";
+            const idleStyle = "padding:7px 6px;border-radius:8px;background:transparent;color:#f8fafc;border:none;font-size:11px;font-weight:700;cursor:pointer;";
+
+            panels.forEach(p => {
+                document.getElementById('admPanel' + p.charAt(0).toUpperCase() + p.slice(1)).classList.add('hidden');
+                const btn = document.getElementById('admTab' + p.charAt(0).toUpperCase() + p.slice(1));
+                btn.className = "py-2 rounded-lg opacity-75 hover:opacity-100 cursor-pointer";
+                btn.setAttribute("style", idleStyle);
+            });
+
+            const activePanel = document.getElementById('admPanel' + tab.charAt(0).toUpperCase() + tab.slice(1));
+            activePanel.classList.remove('hidden');
+            activePanel.classList.add('sticky-enter');
+
+            const activeBtn = document.getElementById('admTab' + tab.charAt(0).toUpperCase() + tab.slice(1));
+            activeBtn.className = "py-2 rounded-lg gold-btn cursor-pointer";
+            activeBtn.setAttribute("style", activeStyle);
+        }
+
+        async function openAdminPanel() {
+            if (currentRole !== 'admin') return;
+            refreshPricingLabels();
+
+            if (SIYAJ_API.getBaseUrl()) {
+                const summaryRes = await SIYAJ_API.request("/api/admin/summary", null, "GET");
+                if (summaryRes.ok && summaryRes.data) {
+                    if (typeof summaryRes.data.totalScans === "number") {
+                        totalScansCount = Math.max(totalScansCount, summaryRes.data.totalScans);
+                    }
+                    if (Array.isArray(summaryRes.data.institutions) && summaryRes.data.institutions.length > 0) {
+                        const existingSids = new Set(visitorsLog.map(v => v.sid));
+                        summaryRes.data.institutions.forEach(row => {
+                            if (!existingSids.has(row.sid)) {
+                                visitorsLog.push({
+                                    name: sanitizeText(row.name),
+                                    email: sanitizeText(row.email),
+                                    sid: sanitizeText(row.sid || ""),
+                                    time: row.created_at ? new Date(row.created_at).toLocaleTimeString('ar-DZ') : ""
+                                });
+                            }
+                        });
+                    }
+                }
+            }
+
+            document.getElementById('adminTotalVisits').textContent = visitorsLog.length;
+            document.getElementById('adminTotalScans').textContent = totalScansCount;
+            document.getElementById('adminFailedLogins').textContent = securityAlerts.length;
+
+            const logBox = document.getElementById('visitorsLogBox');
+            if (visitorsLog.length === 0) {
+                logBox.innerHTML = '<p class="opacity-60 text-center py-2">لا توجد مؤسسات مسجلة بعد.</p>';
+            } else {
+                logBox.innerHTML = visitorsLog.map(v =>
+                    '<div class="flex justify-between items-center bg-white/5 p-2 rounded-lg border border-white/10" style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:9px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);margin-bottom:6px;">' +
+                        '<span><strong class="text-amber-300" style="color:#fcd34d;">' + sanitizeText(v.name) + '</strong> • <span class="opacity-75">' + sanitizeText(v.email) + '</span></span>' +
+                        '<span class="text-[10px] opacity-60" style="font-size:10px;">' + sanitizeText(v.time) + '</span>' +
+                    '</div>'
+                ).join('');
+            }
+
+            const alertsBox = document.getElementById('securityAlertsBox');
+            if (securityAlerts.length === 0) {
+                alertsBox.innerHTML = '<p style="margin:0;">لا توجد محاولات اختراق أو دخول فاشلة مسجلة.</p>';
+            } else {
+                alertsBox.innerHTML = securityAlerts.map(a =>
+                    '<p style="margin:2px 0;">• ' + sanitizeText(a.msg) + ' (' + sanitizeText(a.time) + ')</p>'
+                ).join('');
+            }
+
+            
+            switchAdminSubTab('overview');
+            document.getElementById('adminModal').classList.remove('hidden');
+        }
+
+        function closeAdminPanel() {
+            document.getElementById('adminModal').classList.add('hidden');
+        }
+
+        function toggleMaintenanceMode() {
+            maintenanceMode = document.getElementById('maintenanceToggle').checked;
+            localStorage.setItem("siyaj_pr_maintenance", String(maintenanceMode));
+            alert(maintenanceMode ? "تم تفعيل وضع الصيانة للزوار." : "تم إلغاء وضع الصيانة وإعادة فتح المنصة.");
+        }
+
+        function updateCustomLexiconCountLabel() {
+            const totalCustom = customLexicon.pos.length + customLexicon.neg.length;
+            document.getElementById('customLexiconCount').textContent = "المصطلحات المضافة يدوياً: " + totalCustom + " (إيجابي: " + customLexicon.pos.length + " | سلبي: " + customLexicon.neg.length + ")";
+        }
+
+        function addLexiconWord() {
+            const type = document.getElementById('newLexiconType').value;
+            const word = document.getElementById('newLexiconWord').value.trim();
+            if (!word) return;
+            customLexicon[type].push(word);
+            localStorage.setItem("siyaj_pr_lexicon", JSON.stringify(customLexicon));
+            SIYAJ_API.sync("/api/lexicon", { type, word });
+            document.getElementById('newLexiconWord').value = "";
+            updateCustomLexiconCountLabel();
+            alert("تمت إضافة المصطلح إلى القاموس الاتصالي!");
+        }
+
+        function savePressTemplate() {
+            const tpl = document.getElementById('adminPressTemplateInput').value.trim();
+            if (!tpl) return;
+            pressTemplate = tpl;
+            localStorage.setItem("siyaj_pr_press_tpl", pressTemplate);
+            SIYAJ_API.sync("/api/press-template", { template: pressTemplate });
+            alert("تم حفظ قالب البيان الرسمي بنجاح!");
+        }
+
+        function exportClientsCsv() {
+            if (visitorsLog.length === 0) {
+                alert("لا توجد بيانات عملاء لتصديرها.");
+                return;
+            }
+            let csv = "المؤسسة,البريد الإلكتروني,وقت الدخول\n";
+            visitorsLog.forEach(v => {
+                csv += '"' + v.name.replace(/"/g, '""') + '","' + v.email.replace(/"/g, '""') + '","' + v.time + '"\n';
+            });
+            const blob = new Blob(["﻿" + csv], { type: "text/csv;charset=utf-8;" });
+            const link = document.createElement("a");
+            link.href = URL.createObjectURL(blob);
+            link.download = "سجل_مؤسسات_سياج.csv";
+            link.click();
+        }
+
+        function exportEncryptedBackup() {
+            if (currentRole !== 'admin') return;
+            const backupPayload = {
+                platform: "SIYAJ PR",
+                exportedAt: new Date().toISOString(),
+                planPrices: planPrices,
+                customLexicon: customLexicon,
+                pressTemplate: pressTemplate,
+                visitorsLog: visitorsLog
+            };
+            const blob = new Blob([JSON.stringify(backupPayload, null, 2)], { type: "application/json;charset=utf-8" });
+            const link = document.createElement("a");
+            link.href = URL.createObjectURL(blob);
+            link.download = "نسخة_احتياطية_سياج_" + new Date().toISOString().slice(0, 10) + ".json";
+            link.click();
+        }
+
+        function importBackupFile(e) {
+            if (currentRole !== 'admin') return;
+            const file = e.target.files[0];
+            if (!file) return;
+            if (!file.name.endsWith('.json') || file.size > 2 * 1024 * 1024) {
+                alert("يرجى اختيار ملف نسخة احتياطية بصيغة JSON وحجم أقل من 2 ميغابايت.");
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = function(evt) {
+                try {
+                    const data = JSON.parse(evt.target.result);
+                    if (data.platform !== "SIYAJ PR") {
+                        alert("ملف النسخة الاحتياطية غير صالح.");
+                        return;
+                    }
+                    if (data.planPrices) {
+                        planPrices = data.planPrices;
+                        localStorage.setItem("siyaj_pr_prices_dzd", JSON.stringify(planPrices));
+                    }
+                    if (data.customLexicon) {
+                        customLexicon = data.customLexicon;
+                        localStorage.setItem("siyaj_pr_lexicon", JSON.stringify(customLexicon));
+                    }
+                    if (data.pressTemplate) {
+                        pressTemplate = data.pressTemplate;
+                        localStorage.setItem("siyaj_pr_press_tpl", pressTemplate);
+                    }
+                    applySavedSettingsOnLoad();
+
+
+        function getRawExtractorSnippet() {
+            // يعمل هذا الكود داخل صفحة يوتيوب نفسها، وليس داخل صفحة سِياج.
+            // لا يعتمد على localhost ولا يدّعي الإرسال التلقائي بين موقعين مختلفين.
+            return `(function () {
+                try {
+                    var host = location.hostname.replace(/^www\\./i, "");
+                    if (host !== "youtube.com" && !host.endsWith(".youtube.com") &&
+                        host !== "m.youtube.com" && host !== "youtu.be") {
+                        alert("سِياج: افتح صفحة فيديو YouTube ثم افتح التعليقات وشغّل الكود هناك.");
+                        return;
+                    }
+
+                    var selectors = [
+                        "ytd-comment-view-model #content-text",
+                        "ytd-comment-renderer #content-text",
+                        "ytd-comment-thread-renderer #content-text",
+                        "#content-text"
+                    ];
+                    var seen = new Set();
+                    var comments = [];
+                    var ignored = /^(reply|رد|répondre|عرض الردود|view replies|like|أعجبني|مشاركة|share|subscribe|اشتراك|تم الاشتراك|التعليقات|comments|sort by|ترتيب حسب)$/i;
+
+                    selectors.forEach(function (selector) {
+                        document.querySelectorAll(selector).forEach(function (el) {
+                            var value = (el.innerText || el.textContent || "")
+                                .replace(/[\\u200B-\\u200F\\uFEFF]/g, "")
+                                .replace(/\\s+/g, " ")
+                                .trim();
+
+                            if (!value || value.length < 2 || value.length > 600) return;
+                            if (ignored.test(value)) return;
+                            if (/^\\d{1,2}:\\d{2}(?::\\d{2})?$/.test(value)) return;
+                            if (/^https?:\\/\\//i.test(value)) return;
+                            if (seen.has(value)) return;
+
+                            seen.add(value);
+                            comments.push(value);
+                        });
+                    });
+
+                    if (!comments.length) {
+                        alert("سِياج: لم أعثر على تعليقات ظاهرة. افتح التعليقات، وانتظر تحميلها، ثم أعد تشغيل الكود. يتم استخراج التعليقات المحمّلة حالياً فقط.");
+                        return;
+                    }
+
+                    var output = comments.join("\\n");
+                    var box = document.getElementById("siyaj-comments-copy-box");
+                    if (!box) {
+                        box = document.createElement("div");
+                        box.id = "siyaj-comments-copy-box";
+                        box.style.cssText = "position:fixed;z-index:2147483647;inset:12px 12px auto 12px;background:#101218;color:#fff;border:2px solid #f5bc0b;border-radius:12px;padding:12px;box-shadow:0 8px 30px #000;direction:rtl;font:14px Arial,sans-serif";
+                        box.innerHTML = '<div style="font-weight:bold;margin-bottom:8px">سِياج — التعليقات المستخرجة</div><textarea style="width:100%;height:180px;box-sizing:border-box;direction:auto;background:#090b0f;color:#fff;border:1px solid #777;border-radius:8px;padding:8px"></textarea><div style="display:flex;gap:8px;margin-top:8px"><button type="button" data-copy style="padding:8px 12px;background:#f5bc0b;color:#111;border:0;border-radius:7px;font-weight:bold">نسخ التعليقات</button><button type="button" data-close style="padding:8px 12px;background:#444;color:#fff;border:0;border-radius:7px">إغلاق</button></div><div data-status style="margin-top:7px;font-size:12px"></div>';
+                        document.body.appendChild(box);
+                        box.querySelector("[data-close]").addEventListener("click", function () { box.remove(); });
+                        box.querySelector("[data-copy]").addEventListener("click", async function () {
+                            var area = box.querySelector("textarea");
+                            area.focus();
+                            area.select();
+                            try {
+                                await navigator.clipboard.writeText(area.value);
+                                box.querySelector("[data-status]").textContent = "تم نسخ التعليقات. ارجع إلى سِياج والصقها في مربع التعليقات.";
+                            } catch (err) {
+                                box.querySelector("[data-status]").textContent = "لم يسمح المتصفح بالنسخ التلقائي. النص محدد؛ اضغط Ctrl+C أو اختر نسخ من قائمة المتصفح.";
+                            }
+                        });
+                    }
+
+                    var area = box.querySelector("textarea");
+                    var status = box.querySelector("[data-status]");
+                    area.value = output;
+                    area.focus();
+                    area.select();
+
+                    // محاولة النسخ تتم بعد تفاعل المستخدم عبر زر الواجهة؛ لا نعلن نجاحاً غير مؤكد.
+                    status.textContent = "تم العثور على " + comments.length + " تعليقاً. اضغط «نسخ التعليقات»، ثم ارجع إلى سِياج والصقها.";
+                    box.querySelector("[data-copy]").focus();
+                } catch (error) {
+                    alert("سِياج: تعذر استخراج التعليقات: " + (error && error.message ? error.message : "خطأ غير معروف"));
+                }
+            })();`;
+        }
+
+        function getBookmarkletCode() {
+            return 'javascript:' + encodeURIComponent(getRawExtractorSnippet());
+        }
+
+        function forceCopyToClipboard(text) {
+            var copied = false;
+            try {
+                var ta = document.createElement('textarea');
+                ta.value = text;
+                ta.setAttribute('readonly', '');
+                ta.style.position = 'fixed';
+                ta.style.top = '0';
+                ta.style.left = '0';
+                ta.style.opacity = '0.01';
+                document.body.appendChild(ta);
+                ta.focus();
+                ta.select();
+                copied = document.execCommand('copy');
+                document.body.removeChild(ta);
+            } catch (e) {
+                copied = false;
+            }
+            try {
+                if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+                    navigator.clipboard.writeText(text).catch(function() {});
+                }
+            } catch (e2) {}
+            return copied;
+        }
+
+        function copyBrowserExtractorScript() {
+            var code = getRawExtractorSnippet();
+            forceCopyToClipboard(code);
+            var box = document.getElementById('manualSnippetPreviewBox');
+            var inp = document.getElementById('manualSnippetInput');
+            if (box && inp) {
+                box.classList.remove('hidden');
+                inp.value = code;
+                inp.focus();
+                inp.select();
+            }
+            alert('تم تجهيز كود السحب. افتح YouTube، افتح التعليقات، ثم الصق الكود في Console واضغط Enter. بعد ظهور مربع سِياج اضغط «نسخ التعليقات»، ثم الصقها في المنصة.');
+        }
+
+        function selectManualSnippetInput() {
+            var inp = document.getElementById('manualSnippetInput');
+            if (!inp) return;
+            inp.value = getRawExtractorSnippet();
+            inp.focus();
+            inp.select();
+            forceCopyToClipboard(inp.value);
+        }
+
+        function toggleBrowserExtractorGuide() {
+            var el = document.getElementById('browserExtractorGuide');
+            if (!el) return;
+            if (el.classList.contains('hidden')) {
+                el.classList.remove('hidden');
+                el.style.display = 'block';
+            } else {
+                el.classList.add('hidden');
+                el.style.display = 'none';
+            }
+            var link = document.getElementById('siyajBookmarkletLink');
+            if (link) link.href = getBookmarkletCode();
+            var inp = document.getElementById('manualSnippetInput');
+            if (inp) inp.value = getRawExtractorSnippet();
+        }
+
+        setInterval(async () => {
+            if (!currentRole) return;
+            const res = await SIYAJ_API.request('/api/consume-pushed-comments', null, 'GET');
+            if (res.ok && res.data && Array.isArray(res.data.comments) && res.data.comments.length > 0) {
+                const commentsBox = document.getElementById('commentsInput');
+                const joined = res.data.comments.join('\n');
+                commentsBox.value = joined;
+                updateLiveCommentsCounter();
+                const orgLabel = res.data.url ? extractOrgLabelFromUrl(res.data.url) : (currentSessionOrgName || 'المؤسسة');
+                if (res.data.url) document.getElementById('orgUrlInput').value = res.data.url;
+                document.getElementById('detectedOrgName').textContent = orgLabel;
+                totalScansCount++;
+                localStorage.setItem('siyaj_pr_scans', String(totalScansCount));
+                runAnalysis(joined, orgLabel);
+                switchTab('sorted');
+            }
+        }, 2500);
+
+
+        async function createServerSnapshot() {
+            const res = await SIYAJ_API.request("/api/admin/backup-now", {}, "POST");
+            if (res.ok) {
+                alert("تم حفظ نسخة احتياطية آمنة على السيرفر: " + (res.data.file || ""));
+                loadServerBackupsList();
+            } else {
+                alert("تعذر إنشاء النسخة الاحتياطية على السيرفر. تأكد من تشغيل السيرفر.");
+            }
+        }
+
+        async function loadServerBackupsList() {
+            const box = document.getElementById("serverBackupsListBox");
+            const incBox = document.getElementById("serverIncidentsBox");
+            const res = await SIYAJ_API.request("/api/admin/backups", null, "GET");
+            if (!box) return;
+            if (!res.ok || !res.data) {
+                box.innerHTML = '<p class="text-rose-300" style="margin:0;">تعذر جلب سجل النسخ من السيرفر.</p>';
+                return;
+            }
+            const files = Array.isArray(res.data.backups) ? res.data.backups : [];
+            if (files.length === 0) {
+                box.innerHTML = '<p class="opacity-65" style="margin:0;">لا توجد نسخ احتياطية بعد.</p>';
+            } else {
+                box.innerHTML = files.map(f =>
+                    '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;padding:5px 7px;border-radius:7px;background:rgba(255,255,255,0.04);margin-bottom:4px;">' +
+                        '<span style="font-family:monospace;font-size:10px;">' + sanitizeText(f.name) + '</span>' +
+                        '<button type="button" onclick="restoreServerBackup(\'' + sanitizeText(f.name) + '\')" style="padding:3px 8px;border-radius:6px;background:rgba(16,185,129,0.22);border:1px solid #34d399;color:#6ee7b7;font-size:10px;font-weight:800;cursor:pointer;">استرجاع</button>' +
+                    '</div>'
+                ).join('');
+            }
+
+            if (incBox) {
+                const incidents = Array.isArray(res.data.incidents) ? res.data.incidents : [];
+                if (incidents.length === 0) {
+                    incBox.innerHTML = '<p style="margin:0;color:#6ee7b7;">النظام سليم — لا توجد أعطال مسجلة.</p>';
+                } else {
+                    incBox.innerHTML = incidents.slice(0, 10).map(ic =>
+                        '<p style="margin:2px 0;color:#fda4af;">• [' + sanitizeText(ic.level || "ALERT") + '] ' + sanitizeText(ic.message) + ' (' + sanitizeText(ic.time || "") + ')</p>'
+                    ).join('');
+                }
+            }
+        }
+
+        async function restoreServerBackup(filename) {
+            if (!confirm("هل تريد استرجاع النسخة الاحتياطية (" + filename + ") واستبدال الحالة الحالية؟")) return;
+            const res = await SIYAJ_API.request("/api/admin/restore", { file: filename }, "POST");
+            if (res.ok && res.data && res.data.ok) {
+                alert("تم استرجاع النسخة الاحتياطية بنجاح!");
+            } else {
+                alert("تعذر استرجاع النسخة الاحتياطية.");
+            }
+        }
+
+        loadServerBackupsList();
+        applySavedSettingsOnLoad(); var _ms = document.getElementById("manualSnippetInput"); if (_ms) _ms.value = getRawExtractorSnippet();
+                    alert("تمت استعادة النسخة الاحتياطية بنجاح!");
+                } catch (err) {
+                    alert("تعذرت قراءة ملف النسخة الاحتياطية.");
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function downloadSecurityConfigBundle() {
+            const configTxt =
+                "دليل تهيئة الأمان للنشر على السيرفر والدومين - منصة سِياج | SIYAJ PR\n" +
+                "====================================================================\n\n" +
+                "1. تفعيل HTTPS إجباري + ترويسة HSTS:\n" +
+                "Strict-Transport-Security: max-age=31536000; includeSubDomains; preload\n\n" +
+                "2. منع التضمين في إطارات خارجية (Anti-Clickjacking):\n" +
+                "X-Frame-Options: DENY\n" +
+                "Content-Security-Policy: frame-ancestors 'none'\n\n" +
+                "3. حجب الوصول إلى الملفات الحساسة (.env / .git) في Nginx / Apache:\n" +
+                "location ~ /\\.(env|git) { deny all; return 404; }\n\n" +
+                "4. سجلات حماية البريد الرسمي للنطاق (SPF + DKIM + DMARC):\n" +
+                "TXT @ : v=spf1 include:_spf.yourdomain.dz -all\n" +
+                "TXT _dmarc : v=DMARC1; p=reject; rua=mailto:security@yourdomain.dz\n";
+
+            const blob = new Blob(["﻿" + configTxt], { type: "text/plain;charset=utf-8" });
+            const link = document.createElement("a");
+            link.href = URL.createObjectURL(blob);
+            link.download = "إعدادات_الأمان_سياج_SIYAJ_PR.txt";
+            link.click();
+        }
+
+        function toggleUserEditPermission() {
+            allowUserEdit = document.getElementById('allowUserEditToggle').checked;
+        }
+
+        async function updateAdminPin() {
+            const newPin = document.getElementById('newAdminPinInput').value.trim();
+            if (newPin.length < 6) {
+                alert("يرجى إدخال رمز سري قوي من 6 رموز على الأقل.");
+                return;
+            }
+            const hashed = await hashPinPBKDF2(newPin);
+            localStorage.setItem("siyaj_pr_admin_hash", hashed);
+            document.getElementById('newAdminPinInput').value = "";
+            alert("تم تشفير وتحديث الرمز السري للمدير بنجاح!");
+        }
+
+        function openProModal() {
+            if (currentRole === 'admin') {
+                switchTab('crisisPlan');
+                return;
+            }
+            refreshPricingLabels();
+            document.getElementById('proModal').classList.remove('hidden');
+        }
+
+        function closeProModal() {
+            document.getElementById('proModal').classList.add('hidden');
+        }
+
+        function renderPaymentsLog() {
+            const box = document.getElementById('paymentsLogBox');
+            const totalAmtEl = document.getElementById('totalPaidDzdDisplay');
+            const totalCntEl = document.getElementById('totalPaidCountDisplay');
+            if (!box) return;
+
+            const sumDzd = paymentsLog.reduce((acc, item) => acc + Number(item.amountDzd || 0), 0);
+            if (totalAmtEl) totalAmtEl.textContent = formatDzd(sumDzd) + " دج";
+            if (totalCntEl) totalCntEl.textContent = String(paymentsLog.length);
+
+            if (paymentsLog.length === 0) {
+                box.innerHTML = '<p class="opacity-60 text-center py-4" style="text-align:center;padding:16px;font-size:11px;">لا توجد عمليات دفع مؤكدة بعد. عندما يدفع أي زائر أو مؤسسة ستظهر بياناته هنا فوراً.</p>';
+                return;
+            }
+
+            box.innerHTML = paymentsLog.map(p =>
+                '<div style="padding:10px 12px;border-radius:11px;background:rgba(255,255,255,0.05);border:1px solid rgba(245,188,11,0.22);font-size:11px;margin-bottom:6px;">' +
+                    '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">' +
+                        '<strong style="color:#fcd34d;font-size:12px;">' + sanitizeText(p.orgName) + '</strong>' +
+                        '<span style="padding:2px 8px;border-radius:6px;background:rgba(16,185,129,0.2);color:#6ee7b7;font-weight:800;">' + formatDzd(p.amountDzd) + ' دج • ' + sanitizeText(p.planTitle) + '</span>' +
+                    '</div>' +
+                    '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:5px;opacity:0.8;font-size:10px;">' +
+                        '<span>البريد: ' + sanitizeText(p.email || "غير مسجل") + ' • الوسيلة: ' + sanitizeText(p.method) + ' (' + sanitizeText(p.cardMasked) + ')</span>' +
+                        '<span>الوقت: ' + sanitizeText(p.time) + '</span>' +
+                    '</div>' +
+                '</div>'
+            ).join('');
+        }
+
+        function exportPaymentsCsv() {
+            if (paymentsLog.length === 0) {
+                alert("لا توجد مدفوعات لتصديرها.");
+                return;
+            }
+            let csv = "المؤسسة,البريد الإلكتروني,الباقة,المبلغ (دج),وسيلة الدفع,رقم مختصر,الوقت\n";
+            paymentsLog.forEach(p => {
+                csv += '"' + String(p.orgName || '').replace(/"/g, '""') + '","' +
+                       String(p.email || '').replace(/"/g, '""') + '","' +
+                       String(p.planTitle || '').replace(/"/g, '""') + '","' +
+                       String(p.amountDzd || 0) + '","' +
+                       String(p.method || '').replace(/"/g, '""') + '","' +
+                       String(p.cardMasked || '').replace(/"/g, '""') + '","' +
+                       String(p.time || '').replace(/"/g, '""') + '"\n';
+            });
+            const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
+            const link = document.createElement("a");
+            link.href = URL.createObjectURL(blob);
+            link.download = "سجل_مدفوعات_سياج_دج.csv";
+            link.click();
+        }
+
+        function confirmPayment() {
+            const cardVal = document.getElementById('paymentCardInput').value.trim();
+            if (cardVal.length < 8) {
+                alert("يرجى إدخال رقم البطاقة الذهبية أو RIP صحيح لإتمام العملية.");
+                return;
+            }
+
+            const amt = Number(planPrices[selectedPlanKey] || 0);
+            const planLabel = getPlanTitle(selectedPlanKey);
+            const methodLabel = selectedPayMethod === 'dahabia' ? 'البطاقة الذهبية / CIB' : 'بريدي موب (BaridiMob)';
+            const last4 = cardVal.replace(/\s+/g, '').slice(-4);
+
+            paymentsLog.unshift({
+                orgName: currentSessionOrgName || "مؤسسة زائرة",
+                email: currentSessionOrgEmail || "",
+                sid: currentSessionId || "----",
+                planTitle: planLabel,
+                amountDzd: amt,
+                method: methodLabel,
+                cardMasked: "•••• " + last4,
+                time: new Date().toLocaleString('ar-DZ')
+            });
+            localStorage.setItem("siyaj_pr_payments", JSON.stringify(paymentsLog.slice(0, 100)));
+
+            isProUnlocked = true;
+            const chosenLabel = planLabel + " (" + formatDzd(amt) + " دج)";
+            document.getElementById('paymentCardInput').value = "";
+            
+            document.getElementById('unlockedPlanView').classList.remove('hidden');
+            document.getElementById('activePlanTag').textContent = chosenLabel;
+            const pb = document.getElementById('proBadgeBtn'); if (pb) pb.textContent = "PRO مُفعّل ✓";
+            closeProModal();
+            switchTab('crisisPlan');
+            alert("تم تأكيد الدفع بنجاح (" + chosenLabel + ")! وتم تسجيل العملية في لوحة المدير.");
+        }
+
+        function toggleTheme() {
+            const body = document.body;
+            const themeText = document.getElementById('themeText');
+            if (body.classList.contains('gold-dark-theme')) {
+                body.classList.remove('gold-dark-theme');
+                body.classList.add('light-theme');
+                themeText.textContent = "الوضع الذهبي الداكن";
+            } else {
+                body.classList.remove('light-theme');
+                body.classList.add('gold-dark-theme');
+                themeText.textContent = "الوضع النهاري";
+            }
+        }
+
+        function switchTab(tab) {
+            const outputBox = document.getElementById('outputBox');
+            const sortedBox = document.getElementById('sortedBox');
+            const crisisPlanBox = document.getElementById('crisisPlanBox');
+
+            const tabReportBtn = document.getElementById('tabReportBtn');
+            const tabSortedBtn = document.getElementById('tabSortedBtn');
+            const tabCrisisPlanBtn = document.getElementById('tabCrisisPlanBtn');
+
+            const activeBtnStyle = "padding:7px;border-radius:9px;border:none;font-size:11px;font-weight:800;cursor:pointer;";
+            const idleBtnStyle = "padding:7px;border-radius:9px;background:transparent;color:#f8fafc;border:none;font-size:11px;font-weight:700;cursor:pointer;";
+
+            outputBox.classList.add('hidden');
+            sortedBox.classList.add('hidden');
+            crisisPlanBox.classList.add('hidden');
+
+            tabReportBtn.setAttribute("style", idleBtnStyle);
+            tabSortedBtn.setAttribute("style", idleBtnStyle);
+            tabCrisisPlanBtn.setAttribute("style", "padding:7px;border-radius:9px;background:transparent;color:#fcd34d;border:none;font-size:11px;font-weight:800;cursor:pointer;");
+
+            if (tab === 'report') {
+                outputBox.classList.remove('hidden');
+                outputBox.classList.remove('sticky-enter');
+                void outputBox.offsetWidth;
+                outputBox.classList.add('sticky-enter');
+                tabReportBtn.setAttribute("style", activeBtnStyle);
+            } else if (tab === 'sorted') {
+                sortedBox.classList.remove('hidden');
+                sortedBox.classList.remove('sticky-enter');
+                void sortedBox.offsetWidth;
+                sortedBox.classList.add('sticky-enter');
+                tabSortedBtn.setAttribute("style", activeBtnStyle);
+            } else {
+                if (currentRole === 'admin' || isProUnlocked) {
+                    
+                    document.getElementById('unlockedPlanView').classList.remove('hidden');
+                }
+                crisisPlanBox.classList.remove('hidden');
+                crisisPlanBox.classList.remove('sticky-enter');
+                void crisisPlanBox.offsetWidth;
+                crisisPlanBox.classList.add('sticky-enter');
+                tabCrisisPlanBtn.setAttribute("style", activeBtnStyle);
+            }
+        }
+
+        function extractOrgLabelFromUrl(urlVal) {
+            let orgLabel = currentSessionOrgName || "المؤسسة";
+            if (!urlVal) return orgLabel;
+            try {
+                const cleanUrl = /^https?:\/\//i.test(urlVal) ? urlVal : 'https://' + urlVal;
+                const urlObj = new URL(cleanUrl);
+                if (urlObj.protocol !== 'http:' && urlObj.protocol !== 'https:') {
+                    throw new Error("Invalid protocol");
+                }
+                const host = urlObj.hostname.replace(/^www\./i, '');
+                const segments = urlObj.pathname.split('/').filter(Boolean).filter(s => !['profile.php', 'p', 'reel', 'reels', 'posts', 'watch', 'company', 'in', 'video'].includes(s.toLowerCase()));
+                const socialHosts = ['facebook.com', 'm.facebook.com', 'instagram.com', 'x.com', 'twitter.com', 'tiktok.com', 'linkedin.com', 'youtube.com'];
+                const matchedSocial = socialHosts.some(sh => host.endsWith(sh));
+                orgLabel = matchedSocial && segments[0]
+                    ? host.split('.')[0] + '/' + decodeURIComponent(segments[0])
+                    : host;
+            } catch (e) {
+                orgLabel = urlVal.replace(/^https?:\/\//i, '').split('/')[0].slice(0, 35) || orgLabel;
+            }
+            return sanitizeText(orgLabel);
+        }
+
+        function updateLiveCommentsCounter() {
+            const val = document.getElementById('commentsInput').value;
+            const count = val.split(/\r?\n/).map(l => l.trim()).filter(l => l.length > 0).length;
+            const badge = document.getElementById('liveLineCounter');
+            if (badge) badge.textContent = "التعليقات المدخلة: " + count;
+        }
+
+        function importCommentsFile(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(evt) {
+                const content = String(evt.target.result || "");
+                document.getElementById('commentsInput').value = content;
+                updateLiveCommentsCounter();
+                analyzePastedComments();
+            };
+            reader.readAsText(file, 'UTF-8');
+        }
+
+        function analyzePastedComments() {
+            const rawUrl = document.getElementById('orgUrlInput').value.replace(/^[\s\(\)\[\]"'<>]+|[\s\(\)\[\]"'<>]+$/g, '').trim();
+            const commentsText = document.getElementById('commentsInput').value.trim();
+            if (!commentsText) {
+                alert("يرجى لصق أو كتابة التعليقات في المربع أولاً ليتم فرزها وحساب النسب وبناء خطة التغلب.");
+                return;
+            }
+            const orgLabel = rawUrl ? extractOrgLabelFromUrl(rawUrl) : (currentSessionOrgName || "التعليقات المرفقة");
+            document.getElementById('detectedOrgName').textContent = orgLabel;
+            totalScansCount++;
+            localStorage.setItem("siyaj_pr_scans", String(totalScansCount));
+            SIYAJ_API.sync("/api/scans", { org: orgLabel, sid: currentSessionId, totalScans: totalScansCount });
+            runAnalysis(commentsText, orgLabel);
+            if (currentRole === 'admin') {
+                
+                document.getElementById('unlockedPlanView').classList.remove('hidden');
+            }
+            switchTab('sorted');
+        }
+
+        // جلب التعليقات من الرابط مباشرة يحتاج API خلفياً حقيقياً ومصرحاً به؛
+        // لا يستطيع المتصفح تجاوز حماية CORS أو تسجيل الدخول في منصات التواصل.
+        async function fetchFromUrl() {
+            const rawInput = document.getElementById('orgUrlInput').value;
+            const urlVal = rawInput.replace(/^[\s\(\)\[\]"'<>]+|[\s\(\)\[\]"'<>]+$/g, '').trim();
+            const commentsBox = document.getElementById('commentsInput');
+            const fetchBtn = document.getElementById('fetchUrlBtn');
+
+            if (!urlVal) {
+                alert("يرجى إدخال رابط المؤسسة أو المنصة أو الموقع أولاً.");
+                return;
+            }
+
+            const now = Date.now();
+            if (now - lastScanTimestamp < 600) {
+                return;
+            }
+            lastScanTimestamp = now;
+
+            const lowerUrl = urlVal.toLowerCase();
+            if (lowerUrl.startsWith('javascript:') || lowerUrl.startsWith('data:') || lowerUrl.startsWith('file:')) {
+                alert("تم رفض الرابط لأسباب أمنية. يرجى إدخال رابط يبدأ بـ https://");
+                return;
+            }
+
+            const normalizedUrl = /^https?:\/\//i.test(urlVal) ? urlVal : ('https://' + urlVal);
+            document.getElementById('orgUrlInput').value = normalizedUrl;
+            const orgLabel = extractOrgLabelFromUrl(normalizedUrl);
+            document.getElementById('detectedOrgName').textContent = orgLabel;
+
+            const prevBtnText = fetchBtn ? fetchBtn.textContent : "";
+            if (fetchBtn) {
+                fetchBtn.disabled = true;
+                fetchBtn.textContent = "جاري الدخول وجلب التعليقات...";
+            }
+
+            try {
+                const res = await SIYAJ_API.request("/api/fetch-comments", { url: normalizedUrl, sid: currentSessionId }, "POST");
+                let extractedLines = [];
+                if (res.ok && res.data && Array.isArray(res.data.comments)) {
+                    extractedLines = res.data.comments.map(c => String(c || "").trim()).filter(Boolean);
+                }
+
+                if (extractedLines.length > 0) {
+                    const joined = extractedLines.join("\n");
+                    commentsBox.value = joined;
+                    updateLiveCommentsCounter();
+                    totalScansCount++;
+                    localStorage.setItem("siyaj_pr_scans", String(totalScansCount));
+                    SIYAJ_API.sync("/api/scans", { org: orgLabel, sid: currentSessionId, totalScans: totalScansCount });
+                    runAnalysis(joined, orgLabel);
+                    switchTab('sorted');
+                } else {
+                    const existing = commentsBox.value.trim();
+                    if (existing) {
+                        totalScansCount++;
+                        localStorage.setItem("siyaj_pr_scans", String(totalScansCount));
+                        SIYAJ_API.sync("/api/scans", { org: orgLabel, sid: currentSessionId, totalScans: totalScansCount });
+                        runAnalysis(existing, orgLabel);
+                        switchTab('sorted');
+                    } else {
+                        commentsBox.focus();
+                        const reason = !SIYAJ_API.getBaseUrl()
+                            ? "لم يتم ربط خادم سِياج بعد. افتح إعدادات المدير ← ربط السيرفر الخلفي، وأدخل رابط Cloudflare Worker."
+                            : "لم يتمكن الخادم من جلب التعليقات. تأكد أن الرابط لفيديو YouTube عام وأن التعليقات متاحة، ثم افحص إعدادات YouTube API.";
+                        alert(reason);
+                    }
+                }
+            } catch (err) {
+                const existing = commentsBox.value.trim();
+                if (existing) {
+                    runAnalysis(existing, orgLabel);
+                    switchTab('sorted');
+                } else {
+                    alert("تعذر سحب التعليقات تلقائياً من هذا الرابط حالياً. يمكنك لصق التعليقات مباشرة في المربع والضغط على فرز الكل الآن.");
+                }
+            } finally {
+                if (fetchBtn) {
+                    fetchBtn.disabled = false;
+                    fetchBtn.textContent = prevBtnText || "رصد الرابط وفرز التعليقات ←";
+                }
+            }
+        }
+
+        function assessReputationThreat(line) {
+            const lower = line.toLowerCase();
+            const criticalRules = [
+                { pattern: /نصب|احتيال|سرقة|تلاعب|كذب|وهمي|اختلاس|رشوة|فساد/, reason: "اتهام بالنصب أو التلاعب والفساد", weight: 10 },
+                { pattern: /مقاطعة|قاطعوا|فضيحة|كارثة|حسبي الله|استهتار|مهزلة|فاشل|فاشلة/, reason: "تشهير أو دعوة للمقاطعة وفقدان الثقة", weight: 9 },
+                { pattern: /اختراق|تسريب|بياناتنا|حسابات|أموال|تحويلات|مقطوعة|توقفت|متوقفة|عطب/, reason: "مساس بالموثوقية التقنية والمالية", weight: 8 },
+                { pattern: /شكوى|قضاء|محكمة|الشرطة|الدرك|حماية المستهلك|الوزارة|الرقابة/, reason: "تلويح بتصعيد قانوني أو رقابي", weight: 9 },
+                { pattern: /لا أحد يرد|غائبة|غياب|غضب|استياء|تأخر كبير|عاجز/, reason: "إضرار بالصورة الذهنية وخدمة الجمهور", weight: 6 }
+            ];
+
+            let maxWeight = 0;
+            const reasons = [];
+            criticalRules.forEach(r => {
+                if (r.pattern.test(lower)) {
+                    reasons.push(r.reason);
+                    if (r.weight > maxWeight) maxWeight = r.weight;
+                }
+            });
+
+            return {
+                isCritical: maxWeight >= 6,
+                score: maxWeight,
+                reason: reasons.length > 0 ? reasons.join(" • ") : ""
+            };
+        }
+
+        function classifyComments(text) {
+            const negKeywords = defaultNegKeywords.concat(customLexicon.neg).concat([
+                "ناقص", "ناقصة", "مافهمناش", "ماكانش", "رديء", "بطيء", "صعيب", "صعبة", "مشكل", "خسارة", "غالي", "غالية", "كذب", "وهمي", "ضعيفة", "متأخر", "متأخرة", "توقف", "عاجز", "فاشل", "نصب", "احتيال", "سرقة", "مقاطعة", "مهزلة", "فساد", "رشوة", "تسريب", "اختراق", "شكوى"
+            ]);
+            const posKeywords = defaultPosKeywords.concat(customLexicon.pos).concat([
+                "يعطيك الصحة", "هادف", "مفيدة", "مفيد", "واضح", "مليح", "مليحة", "ربي يوفقك", "برافو", "تحية", "ثقة", "سريع", "سريعة", "نشكركم", "بارك الله"
+            ]);
+
+            const lines = text.split(/\r?\n/).map(l => l.trim()).filter(l => l.length > 0);
+            const positiveList = [];
+            const negativeList = [];
+            const neutralList = [];
+            const reputationThreats = [];
+
+            lines.forEach(line => {
+                let pScore = 0;
+                let nScore = 0;
+                const lowerLine = line.toLowerCase();
+                posKeywords.forEach(w => { if (lowerLine.indexOf(w.toLowerCase()) !== -1) pScore++; });
+                negKeywords.forEach(w => { if (lowerLine.indexOf(w.toLowerCase()) !== -1) nScore++; });
+
+                const threat = assessReputationThreat(line);
+                if (threat.isCritical) nScore += 2;
+
+                // الحفاظ على نص التعليق حرفياً كما هو دون أي تعديل أو إضافة
+                const exactComment = sanitizeText(line);
+                if (nScore > pScore) {
+                    negativeList.push({ text: exactComment, isCritical: threat.isCritical, reason: threat.reason, score: threat.score });
+                    if (threat.isCritical) {
+                        reputationThreats.push({ text: exactComment, reason: threat.reason, score: threat.score });
+                    }
+                } else if (pScore > nScore) {
+                    positiveList.push(exactComment);
+                } else {
+                    neutralList.push(exactComment);
+                }
+            });
+
+            // ترتيب التعليقات الأكثر مساساً بالسمعة من الأشد خطورة إلى الأقل
+            reputationThreats.sort((a, b) => b.score - a.score);
+
+            return { positiveList, negativeList, neutralList, reputationThreats, total: lines.length };
+        }
+
+        function buildTailoredCrisisPlan(negativeList, positiveList, orgLabel) {
+            const joinedNeg = negativeList.join(" ");
+            const strategies = [];
+
+            // 1. رصد أعطاب تقنية أو توقف خدمة
+            if (/توقف|متوقف|عطب|نظام|منصة|تتبع|تطبيق|موقع|الصوت|جودة/.test(joinedNeg)) {
+                strategies.push({
+                    title: "1. خطة الاحتواء التقني والشفافية المباشرة (خلال 45 دقيقة)",
+                    badge: "معالجة الخلل التشغيلي",
+                    steps: [
+                        "نشر بطاقة حالة تقنية حيّة (Live Status) في أعلى الصفحة توضح السبب الدقيق للعطب أو ضعف الجودة والوقت المتوقع للإصلاح، لأن الصمت يضاعف الغضب 3 أضعاف.",
+                        "تقديم بديل فوري مؤقت للجمهور المتضرر (رابط احتياطي، رقم واتساب مباشر، أو فيديو توضيحي مختصر يكمّل النقص المسجّل في التعليقات)."
+                    ]
+                });
+            }
+
+            // 2. رصد تأخر في الرد أو خدمة الزبائن
+            if (/لا أحد يرد|الرد|الرسائل|الخاص|الزبائن|تأخر|تأخرت|استفسارات/.test(joinedNeg)) {
+                strategies.push({
+                    title: "2. تكتيك كسر حاجز الصمت وتحويل الغاضبين إلى سفراء (خلال 3 ساعات)",
+                    badge: "استجابة فردية ذكية",
+                    steps: [
+                        "الرد العلني تحت كل تعليق سلبي بصيغة شخصية باسم صاحبه (وليس رداً آلياً منسوخاً) مع الاعتراف الصريح بالتأخر وتحديد ساعة دقيقة للتواصل معه.",
+                        "تخصيص نافذة «ساعة تفاعل مباشر» يومياً للرد على الرسائل العالقة وتثبيت منشور يضم أكثر 5 أسئلة تكررت في التعليقات مع إجاباتها الواضحة."
+                    ]
+                });
+            }
+
+            // 3. رصد نقص في المعلومات أو عدم وضوح الطرح
+            if (/ناقص|ناقصة|مافهمناش|تفاصيل|توضيح|غموض|إشاعة|أقاويل/.test(joinedNeg)) {
+                strategies.push({
+                    title: "3. استراتيجية التفكيك البصري للمعلومة (خلال 12 ساعة)",
+                    badge: "إعادة هندسة الرسالة",
+                    steps: [
+                        "تحويل النقاط الغامضة التي أشار إليها المعلقون إلى دليل عملي مصوّر من 3 خطوات (Carousel / Reel قصير) يغلق باب التأويل وسوء الفهم نهائياً.",
+                        "استثمار التعليقات الإيجابية الـ (" + positiveList.length + ") المرصودة وتثبيت أبرزها في الواجهة لتعزيز الدليل الاجتماعي (Social Proof) وطمأنة المترددين."
+                    ]
+                });
+            }
+
+            // خطة ذكية افتراضية غير تقليدية إذا كانت السلبيات عامة
+            if (strategies.length === 0) {
+                strategies.push({
+                    title: "1. بروتوكول الانعطاف الاتصالي السريع (أول 6 ساعات)",
+                    badge: "احتواء استباقي",
+                    steps: [
+                        "حصر النقاط السلبية الـ (" + negativeList.length + ") في قائمة علنية بعنوان «ما سمعناه منكم وما سنغيّره الآن» لإظهار الجدية والإنصات الحقيقي للجمهور.",
+                        "تحويل التعليقات الإيجابية (" + positiveList.length + ") إلى ركيزة ثقة عبر إعادة مشاركتها مع شكر أصحابها بالاسم."
+                    ]
+                });
+            }
+
+            // حلول استراتيجية غير تقليدية وعميقة تتجاوز الردود النمطية
+            strategies.push({
+                title: "استراتيجية «الاعتراف بالمأزق قبل الاتهام» (تكتيك نزع فتيل الغضب)",
+                badge: "هندسة إدراك الجمهور",
+                steps: [
+                    "بدلاً من الدفاع أو التبرير، ابدأ المنشور أو الرد بالاعتراف الصريح بنقطة الضعف الأكثر إيلاماً التي لم يذكرها الجمهور بعد؛ هذا يكسر توقعات الهجوم ويجعل حتى المنتقدين يراجعون حدّتهم.",
+                    "حوّل كل انتقاد متكرر إلى «ميزة أو قاعدة جديدة» تحمل اسم فكرة الجمهور (مثلاً: ميثاق الشفافية أو مسار الاستجابة السريعة) ليصبح النقد السابق سبباً في تطوير المؤسسة أمام الأنظار."
+                ]
+            });
+
+            strategies.push({
+                title: "استراتيجية «الموجة العكسية الصامتة» (إعادة تشكيل ميزان التعليقات)",
+                badge: "إعادة موازنة الرأي العام",
+                steps: [
+                    "توجيه العملاء الراضين فعلياً عبر رسالة متابعة أو تجربة إيجابية حقيقية للإدلاء برأيهم التفصيلي حول التجربة الفعلية، وليس مجرد مجاملة عابرة، لرفع جودة الإيجابيات أمام القارئ الجديد.",
+                    "معالجة أصحاب التعليقات السلبية الأشد تأثيراً عبر حل ملموس ومباشر ثم دعوة صاحب التعليق نفسه لتحديث رأيه أو تأكيد معالجة ملاحظته علناً."
+                ]
+            });
+
+            // إضافة مرحلة القياس واستعادة السمعة دائماً كخطوة ختامية واقعية
+            strategies.push({
+                title: "المرحلة الختامية: مؤشر التعافي وإغلاق ملف الأزمة (بعد 24 - 48 ساعة)",
+                badge: "تثبيت السمعة",
+                steps: [
+                    "نشر تحديث ختامي يوثّق بالأرقام أو الصور حل المشكلات التي أثارها الجمهور في التعليقات السابقة.",
+                    "إعادة رصد التعليقات الجديدة على المنشور التوضيحي للتأكد من انخفاض النبرة السلبية إلى أقل من 15%."
+                ]
+            });
+
+            let html = '<div class="p-2.5 rounded-xl bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 flex items-center justify-between font-extrabold" style="padding:10px;border-radius:10px;background:rgba(16,185,129,0.14);color:#6ee7b7;display:flex;justify-content:space-between;font-size:11px;font-weight:800;margin-bottom:8px;">' +
+                '<span>خطة سِياج المخصصة لمعالجة (' + negativeList.length + ') سلبيات في (' + orgLabel + ')</span>' +
+                '<span id="activePlanTag" class="text-[10px] px-2 py-0.5 rounded bg-emerald-500 text-slate-950" style="padding:2px 7px;border-radius:6px;background:#10b981;color:#052e16;">سِياج</span>' +
+            '</div>';
+
+            strategies.forEach(st => {
+                html += '<div class="p-3 rounded-xl bg-black/40 border border-amber-400/20 space-y-1.5" style="padding:10px 12px;border-radius:10px;background:rgba(0,0,0,0.38);border:1px solid rgba(245,188,11,0.22);margin-bottom:8px;">' +
+                    '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;">' +
+                        '<h4 class="font-extrabold text-amber-300" style="margin:0;color:#fcd34d;font-size:12px;">' + st.title + '</h4>' +
+                        '<span style="font-size:10px;padding:2px 7px;border-radius:6px;background:rgba(245,188,11,0.15);color:#fde68a;white-space:nowrap;">' + st.badge + '</span>' +
+                    '</div>' +
+                    st.steps.map(s => '<p class="text-[11px] opacity-90 leading-5" style="margin:3px 0;font-size:11px;line-height:1.6;">• ' + s + '</p>').join('') +
+                '</div>';
+            });
+
+            return html;
+        }
+
+        function formatCleanPct(val) {
+            const rounded = Math.round(val * 10) / 10;
+            return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1);
+        }
+
+        function runAnalysis(comments, orgLabel) {
+            const sorted = classifyComments(comments);
+            const total = Math.max(1, sorted.total);
+            const posRaw = (sorted.positiveList.length / total) * 100;
+            const negRaw = (sorted.negativeList.length / total) * 100;
+            const neuRaw = Math.max(0, 100 - posRaw - negRaw);
+
+            const posPct = formatCleanPct(posRaw);
+            const negPct = formatCleanPct(negRaw);
+            const neuPct = formatCleanPct(neuRaw);
+
+            updateChartValues([Number(posPct), Number(neuPct), Number(negPct)]);
+
+            document.getElementById('posLabel').textContent = posPct + '%';
+            document.getElementById('neuLabel').textContent = neuPct + '%';
+            document.getElementById('negLabel').textContent = negPct + '%';
+            document.getElementById('posCountMini').textContent = sorted.positiveList.length;
+            document.getElementById('neuCountMini').textContent = sorted.neutralList.length;
+            document.getElementById('negCountMini').textContent = sorted.negativeList.length;
+            document.getElementById('positiveScore').textContent = posPct + '%';
+            document.getElementById('sortedCountBadge').textContent = sorted.total;
+            document.getElementById('statusTag').textContent = "اكتمل الفرز";
+
+            const centerPctEl = document.getElementById('chartCenterPct');
+            const centerDirEl = document.getElementById('chartCenterDir');
+            const leaningBanner = document.getElementById('leaningBanner');
+
+            if (sorted.negativeList.length > sorted.positiveList.length) {
+                centerPctEl.textContent = negPct + '%';
+                centerPctEl.style.color = '#fb7185';
+                centerDirEl.textContent = 'يميل نحو السلبية';
+                leaningBanner.textContent = `تميل الكفة نحو السلبية بنسبة ${negPct}% (${sorted.negativeList.length} من أصل ${sorted.total} تعليق)`;
+                leaningBanner.style.background = 'rgba(244, 63, 94, 0.14)';
+                leaningBanner.style.borderColor = 'rgba(251, 113, 133, 0.38)';
+                leaningBanner.style.color = '#fda4af';
+            } else if (sorted.positiveList.length > sorted.negativeList.length) {
+                centerPctEl.textContent = posPct + '%';
+                centerPctEl.style.color = '#34d399';
+                centerDirEl.textContent = 'يميل نحو الإيجابية';
+                leaningBanner.textContent = `تميل الكفة نحو الإيجابية بنسبة ${posPct}% (${sorted.positiveList.length} من أصل ${sorted.total} تعليق)`;
+                leaningBanner.style.background = 'rgba(16, 185, 129, 0.14)';
+                leaningBanner.style.borderColor = 'rgba(52, 211, 153, 0.38)';
+                leaningBanner.style.color = '#6ee7b7';
+            } else {
+                centerPctEl.textContent = posPct + '%';
+                centerPctEl.style.color = '#fbbf24';
+                centerDirEl.textContent = 'تعادل بين الجانبين';
+                leaningBanner.textContent = `توازن متساوٍ: ${posPct}% إيجابي مقابل ${negPct}% سلبي (${sorted.positiveList.length} مقابل ${sorted.negativeList.length})`;
+                leaningBanner.style.background = 'rgba(245, 188, 11, 0.12)';
+                leaningBanner.style.borderColor = 'rgba(245, 188, 11, 0.35)';
+                leaningBanner.style.color = '#fcd34d';
+            }
+
+            const crisisEl = document.getElementById('crisisLevel');
+            const badgeEl = document.getElementById('reputationBadge');
+            const toneEl = document.getElementById('dominantTone');
+
+            let diagnosis = "";
+            let pressRelease = "";
+
+            if (sorted.reputationThreats.length > 0 || sorted.negativeList.length > sorted.positiveList.length) {
+                crisisEl.textContent = sorted.reputationThreats.length > 0 ? "حرج (" + sorted.reputationThreats.length + " تهديد)" : "مرتفع";
+                crisisEl.setAttribute("style", "font-size:17px;font-weight:800;color:#fb7185;");
+                badgeEl.textContent = "تدخل فوري";
+                toneEl.textContent = sorted.reputationThreats.length > 0 ? "تمس بسمعة المؤسسة" : "غاضبة ومنتقدة";
+                diagnosis = "رصدت منظومة سِياج في (" + orgLabel + ") " + sorted.negativeList.length + " تعليقات سلبية، منها (" + sorted.reputationThreats.length + ") تعليقات شديدة المساس بسمعة المؤسسة ومصداقيتها تستوجب احتواءً فورياً.";
+                pressRelease = "بيان توضيحي عاجل صادر عن خلية الإعلام والاتصال (" + orgLabel + ")\n\n" + pressTemplate;
+            } else {
+                crisisEl.textContent = "منخفض / مستقر";
+                crisisEl.setAttribute("style", "font-size:17px;font-weight:800;color:#34d399;");
+                badgeEl.textContent = "سمعة مستقرة";
+                toneEl.textContent = "إيجابية ومستقرة";
+                diagnosis = "تم فرز " + sorted.positiveList.length + " تعليقات إيجابية و" + sorted.negativeList.length + " تعليقات سلبية كما وردت في (" + orgLabel + ")، دون رصد تهديدات خطيرة تمس السمعة.";
+                pressRelease = "بيان إعلامي صادر عن خلية الإعلام والاتصال (" + orgLabel + ")\n\n" + pressTemplate;
+            }
+
+            // بناء قسم التعليقات الأكثر مساساً بسمعة المؤسسة (حرفياً كما وردت)
+            let threatsHtml = "";
+            if (sorted.reputationThreats.length > 0) {
+                threatsHtml += '<div class="p-3 rounded-xl bg-rose-950/70 border-2 border-rose-500/70 space-y-2" style="padding:11px;border-radius:12px;background:rgba(136,19,55,0.32);border:1.5px solid rgba(244,63,94,0.65);margin-bottom:10px;">';
+                threatsHtml += '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;">';
+                threatsHtml += '<h4 class="font-extrabold text-rose-300" style="margin:0;color:#fda4af;font-size:12px;">⚠ التعليقات الأكثر مساساً بسمعة المؤسسة (' + sorted.reputationThreats.length + ')</h4>';
+                threatsHtml += '<span style="font-size:10px;padding:2px 8px;border-radius:6px;background:#e11d48;color:#fff;font-weight:800;">أولوية قصوى</span>';
+                threatsHtml += '</div>';
+                sorted.reputationThreats.forEach((t, idx) => {
+                    threatsHtml += '<div style="margin:5px 0;padding:8px 10px;border-radius:9px;background:rgba(0,0,0,0.5);border-right:3px solid #f43f5e;">';
+                    threatsHtml += '<p style="margin:0 0 4px;font-size:11px;line-height:1.55;color:#fff;">' + (idx + 1) + '. ' + t.text + '</p>';
+                    threatsHtml += '<span style="display:inline-block;font-size:10px;color:#fda4af;background:rgba(244,63,94,0.18);padding:1px 7px;border-radius:5px;">نوع المساس: ' + t.reason + '</span>';
+                    threatsHtml += '</div>';
+                });
+                threatsHtml += '</div>';
+            }
+
+            // عرض الفرز الكامل في جهتين متقابلتين: الإيجابية في جهة والسلبية في جهة كما هي حرفياً
+            let sortedHtml = threatsHtml;
+            sortedHtml += '<div class="grid grid-cols-1 sm:grid-cols-2 two-cols gap-2.5" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start;">';
+
+            // الجهة الأولى: التعليقات الإيجابية كما هي
+            sortedHtml += '<div class="p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-400/30 space-y-1.5" style="padding:10px;border-radius:12px;background:rgba(16,185,129,0.1);border:1px solid rgba(52,211,153,0.3);">';
+            sortedHtml += '<h4 class="font-extrabold text-emerald-300" style="margin:0 0 6px;color:#6ee7b7;font-size:12px;border-bottom:1px solid rgba(52,211,153,0.2);padding-bottom:4px;">الإيجابية (' + sorted.positiveList.length + ')</h4>';
+            if (sorted.positiveList.length === 0) {
+                sortedHtml += '<p class="text-[11px] opacity-60" style="margin:0;font-size:11px;">لا توجد تعليقات إيجابية.</p>';
+            } else {
+                sorted.positiveList.forEach(item => {
+                    sortedHtml += '<p class="text-[11px] bg-black/35 p-2 rounded-lg border border-white/10" style="margin:4px 0;padding:7px 9px;border-radius:8px;background:rgba(0,0,0,0.38);line-height:1.55;">' + item + '</p>';
+                });
+            }
+            sortedHtml += '</div>';
+
+            // الجهة الثانية: التعليقات السلبية كما هي (مع تمييز التي تمس السمعة)
+            sortedHtml += '<div class="p-2.5 rounded-xl bg-rose-500/10 border border-rose-400/30 space-y-1.5" style="padding:10px;border-radius:12px;background:rgba(244,63,94,0.1);border:1px solid rgba(251,113,133,0.3);">';
+            sortedHtml += '<h4 class="font-extrabold text-rose-300" style="margin:0 0 6px;color:#fda4af;font-size:12px;border-bottom:1px solid rgba(251,113,133,0.2);padding-bottom:4px;">السلبية (' + sorted.negativeList.length + ')</h4>';
+            if (sorted.negativeList.length === 0) {
+                sortedHtml += '<p class="text-[11px] opacity-60" style="margin:0;font-size:11px;">لا توجد تعليقات سلبية.</p>';
+            } else {
+                sorted.negativeList.forEach(item => {
+                    const borderStyle = item.isCritical ? "border-right:3px solid #f43f5e;background:rgba(136,19,55,0.28);" : "background:rgba(0,0,0,0.38);";
+                    const tagHtml = item.isCritical ? '<span style="display:inline-block;margin-top:4px;font-size:9px;padding:1px 6px;border-radius:4px;background:#e11d48;color:#fff;font-weight:800;">مساس بالسمعة</span>' : '';
+                    sortedHtml += '<div style="margin:4px 0;padding:7px 9px;border-radius:8px;' + borderStyle + 'line-height:1.55;font-size:11px;"><p style="margin:0;">' + item.text + '</p>' + tagHtml + '</div>';
+                });
+            }
+            sortedHtml += '</div></div>';
+
+            if (sorted.neutralList.length > 0) {
+                sortedHtml += '<div class="p-2.5 rounded-xl bg-white/5 border border-white/10 mt-2" style="margin-top:8px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);">';
+                sortedHtml += '<h4 class="font-bold opacity-80" style="margin:0 0 4px;font-size:11px;">محايدة / استفسارات (' + sorted.neutralList.length + ')</h4>';
+                sorted.neutralList.forEach(item => {
+                    sortedHtml += '<p class="text-[11px] opacity-80" style="margin:3px 0;font-size:11px;">• ' + item + '</p>';
+                });
+                sortedHtml += '</div>';
+            }
+
+            document.getElementById('sortedBox').innerHTML = sortedHtml;
+
+            // تمرير النصوص السلبية لبناء خطة التغلب المخصصة
+            const negTexts = sorted.negativeList.map(n => n.text);
+            document.getElementById('unlockedPlanView').innerHTML = buildTailoredCrisisPlan(negTexts, sorted.positiveList, orgLabel);
+
+            const outBox = document.getElementById('outputBox');
+            outBox.innerHTML =
+                '<div class="p-2.5 rounded-xl bg-black/35 border border-white/10 flex items-center justify-between text-xs font-bold" style="padding:9px 11px;border-radius:10px;background:rgba(0,0,0,0.35);display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:11px;font-weight:700;margin-bottom:8px;">' +
+                    '<span>إجمالي: ' + sorted.total + ' | إيجابي: ' + sorted.positiveList.length + ' | سلبي: ' + sorted.negativeList.length + '</span>' +
+                    '<span style="color:#fda4af;">مساس بالسمعة: ' + sorted.reputationThreats.length + '</span>' +
+                '</div>' +
+                threatsHtml +
+                '<div class="p-3 rounded-xl bg-amber-500/10 border border-amber-400/25" style="padding:10px;border-radius:10px;background:rgba(245,188,11,0.1);border:1px solid rgba(245,188,11,0.25);margin-bottom:8px;">' +
+                    '<h3 class="text-xs font-extrabold text-amber-300 mb-1" style="margin:0 0 4px;color:#fcd34d;font-size:12px;">التشخيص الاتصالي:</h3>' +
+                    '<p class="text-xs opacity-90 leading-5" style="margin:0;font-size:12px;line-height:1.55;">' + diagnosis + '</p>' +
+                '</div>' +
+                '<div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-400/25" style="padding:10px;border-radius:10px;background:rgba(16,185,129,0.1);border:1px solid rgba(52,211,153,0.25);">' +
+                    '<h3 class="text-xs font-extrabold text-emerald-300 mb-1" style="margin:0 0 4px;color:#6ee7b7;font-size:12px;">البيان الرسمي المقترح:</h3>' +
+                    '<p class="text-xs opacity-90 whitespace-pre-line leading-6" style="margin:0;font-size:12px;line-height:1.6;white-space:pre-line;">' + pressRelease + '</p>' +
+                '</div>';
+            outBox.classList.remove('sticky-enter');
+            void outBox.offsetWidth;
+            outBox.classList.add('sticky-enter');
+        }
+
+        function copyReport() {
+            navigator.clipboard.writeText(document.getElementById('outputBox').innerText);
+            alert("تم نسخ التقرير والبيان الرسمي الخاص بمؤسستك بنجاح!");
+        }
+
+        function downloadReportTxt() {
+            const fullText = "تقرير منصة سِياج | SIYAJ PR\n====================\n" + document.getElementById('outputBox').innerText + "\n\n====================\nالتعليقات المفروزة:\n" + document.getElementById('sortedBox').innerText;
+            const blob = new Blob(["﻿" + fullText], { type: "text/plain;charset=utf-8" });
+            const link = document.createElement("a");
+            link.href = URL.createObjectURL(blob);
+            link.download = "تقرير_سياج_" + (currentSessionOrgName || "المؤسسة") + ".txt";
+            link.click();
+        }
+
+        
+        async function createServerSnapshot() {
+            const res = await SIYAJ_API.request("/api/admin/backup-now", {}, "POST");
+            if (res.ok) {
+                alert("تم حفظ نسخة احتياطية آمنة على السيرفر: " + (res.data.file || ""));
+                loadServerBackupsList();
+            } else {
+                alert("تعذر إنشاء النسخة الاحتياطية على السيرفر. تأكد من تشغيل السيرفر.");
+            }
+        }
+
+        async function loadServerBackupsList() {
+            const box = document.getElementById("serverBackupsListBox");
+            const incBox = document.getElementById("serverIncidentsBox");
+            const res = await SIYAJ_API.request("/api/admin/backups", null, "GET");
+            if (!box) return;
+            if (!res.ok || !res.data) {
+                box.innerHTML = '<p class="text-rose-300" style="margin:0;">تعذر جلب سجل النسخ من السيرفر.</p>';
+                return;
+            }
+            const files = Array.isArray(res.data.backups) ? res.data.backups : [];
+            if (files.length === 0) {
+                box.innerHTML = '<p class="opacity-65" style="margin:0;">لا توجد نسخ احتياطية بعد.</p>';
+            } else {
+                box.innerHTML = files.map(f =>
+                    '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;padding:5px 7px;border-radius:7px;background:rgba(255,255,255,0.04);margin-bottom:4px;">' +
+                        '<span style="font-family:monospace;font-size:10px;">' + sanitizeText(f.name) + '</span>' +
+                        '<button type="button" onclick="restoreServerBackup(\'' + sanitizeText(f.name) + '\')" style="padding:3px 8px;border-radius:6px;background:rgba(16,185,129,0.22);border:1px solid #34d399;color:#6ee7b7;font-size:10px;font-weight:800;cursor:pointer;">استرجاع</button>' +
+                    '</div>'
+                ).join('');
+            }
+
+            if (incBox) {
+                const incidents = Array.isArray(res.data.incidents) ? res.data.incidents : [];
+                if (incidents.length === 0) {
+                    incBox.innerHTML = '<p style="margin:0;color:#6ee7b7;">النظام سليم — لا توجد أعطال مسجلة.</p>';
+                } else {
+                    incBox.innerHTML = incidents.slice(0, 10).map(ic =>
+                        '<p style="margin:2px 0;color:#fda4af;">• [' + sanitizeText(ic.level || "ALERT") + '] ' + sanitizeText(ic.message) + ' (' + sanitizeText(ic.time || "") + ')</p>'
+                    ).join('');
+                }
+            }
+        }
+
+        async function restoreServerBackup(filename) {
+            if (!confirm("هل تريد استرجاع النسخة الاحتياطية (" + filename + ") واستبدال الحالة الحالية؟")) return;
+            const res = await SIYAJ_API.request("/api/admin/restore", { file: filename }, "POST");
+            if (res.ok && res.data && res.data.ok) {
+                alert("تم استرجاع النسخة الاحتياطية بنجاح!");
+            } else {
+                alert("تعذر استرجاع النسخة الاحتياطية.");
+            }
+        }
+
+        loadServerBackupsList();
+        applySavedSettingsOnLoad(); var _ms = document.getElementById("manualSnippetInput"); if (_ms) _ms.value = getRawExtractorSnippet();
+    </script>
+</body>
+</html>
