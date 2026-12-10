@@ -1,102 +1,440 @@
-function hashPinSync(pin) {
-    var h1 = 0x811c9dc5;
-    var h2 = 0x01000193;
-    var s = SALT + "::" + String(pin || "") + "::SIYAJ_ADMIN";
-    for (var round = 0; round < 300; round++) {
-        for (var i = 0; i < s.length; i++) {
-            var c = s.charCodeAt(i) + round;
-            h1 ^= c;
-            h1 = Math.imul(h1, 0x01000193);
-            h2 = ((h2 << 5) - h2 + c) | 0;
+[10/12/2026 20:34] Tissemlal Abderrazak: document.getElementById("detectedOrgName").textContent = orgLabel;
+            totalScansCount++;
+            try { localStorage.setItem("siyaj_pr_scans", String(totalScansCount)); } catch (e) {}
+            SIYAJ_API.sync("/api/scans", { org: orgLabel, sid: currentSessionId, totalScans: totalScansCount });
+            runAnalysis(commentsText, orgLabel);
+            switchTab("sorted");
         }
-    }
-    return ((h1 >>> 0).toString(16).padStart(8, "0") + (h2 >>> 0).toString(16).padStart(8, "0"));
-}
 
-function saveInitialAdminPin() {
-    var nameEl = document.getElementById("setupAdminName");
-    var pin1El = document.getElementById("setupAdminPin");
-    var pin2El = document.getElementById("setupAdminPinConfirm");
-    var name = nameEl ? nameEl.value.trim() : "";
-    var pin1 = pin1El ? pin1El.value : "";
-    var pin2 = pin2El ? pin2El.value : "";
+        async function fetchFromUrl() {
+            var rawInput = document.getElementById("orgUrlInput").value;
+            var urlVal = rawInput.trim();
+            var commentsBox = document.getElementById("commentsInput");
+            var fetchBtn = document.getElementById("fetchUrlBtn");
 
-    if (!name) { alert("يرجى إدخال اسم المدير."); return; }
-    if (pin1.length < 4) { alert("اختر رمزاً سرياً من 4 رموز على الأقل."); return; }
-    if (pin1 !== pin2) { alert("الرمزان غير متطابقين!"); return; }
-
-    var hashed = hashPinSync(pin1);
-    try { localStorage.setItem("siyaj_pr_admin_hash", hashed); } catch (e) {}
-    if (pin1El) pin1El.value = "";
-    if (pin2El) pin2El.value = "";
-
-    currentRole = "admin";
-    currentSessionId = generateSessionToken();
-    currentSessionOrgName = "إدارة سِياج";
-    resetCurrentSessionData();
-    enterDashboard(name, true);
-    startIdleProtection();
-}
-
-function loginAsAdmin(e) {
-    if (e && e.preventDefault) e.preventDefault();
-    var now = Date.now();
-    var notice = document.getElementById("lockoutNotice");
-
-    if (now < lockoutUntil) {
-        var secs = Math.ceil((lockoutUntil - now) / 1000);
-        if (notice) {
-            notice.textContent = "تم قفل الدخول مؤقتاً. انتظر " + secs + " ثانية.";
-            notice.classList.remove("hidden");
-        }
-        return;
-    }
-
-    var nameEl = document.getElementById("loginAdminName");
-    var pinEl = document.getElementById("loginAdminPin");
-    var name = nameEl ? nameEl.value.trim() : "عبد الرزاق تيسملال";
-    var pin = pinEl ? pinEl.value.trim() : "";
-    var savedHash = null;
-    try { savedHash = localStorage.getItem("siyaj_pr_admin_hash"); } catch (err) {}
-
-    if (!savedHash) {
-        resetAdminPinFlow();
-        return;
-    }
-
-    if (hashPinSync(pin) !== savedHash) {
-        failedAttempts++;
-        if (pinEl) pinEl.value = "";
-        securityAlerts.unshift({ msg: "محاولة دخول مرفوضة لحساب المدير", time: new Date().toLocaleTimeString("ar-DZ") });
-        try { localStorage.setItem("siyaj_pr_alerts", JSON.stringify(securityAlerts.slice(0, 20))); } catch (err2) {}
-
-        if (notice) {
-            if (failedAttempts >= 3) {
-                lockoutUntil = Date.now() + 60000;
-                notice.textContent = "تم حظر المحاولات لمدة 60 ثانية.";
-            } else {
-                notice.textContent = "رمز الدخول غير صحيح. المحاولات المتبقية: " + (3 - failedAttempts);
+            if (!urlVal) {
+                alert("يرجى إدخال رابط المؤسسة أو المنصة أو الموقع أولاً.");
+                return;
             }
-            notice.classList.remove("hidden");
+
+            var now = Date.now();
+            if (now - lastScanTimestamp < 500) return;
+            lastScanTimestamp = now;
+
+            var normalizedUrl = /^https?:\/\//i.test(urlVal) ? urlVal : ("https://" + urlVal);
+            document.getElementById("orgUrlInput").value = normalizedUrl;
+            var orgLabel = extractOrgLabelFromUrl(normalizedUrl);
+            document.getElementById("detectedOrgName").textContent = orgLabel;
+
+            var prevBtnText = fetchBtn ? fetchBtn.textContent : "";
+            if (fetchBtn) {
+                fetchBtn.disabled = true;
+                fetchBtn.textContent = "جاري الرصد عبر الخادم...";
+            }
+
+            try {
+                var res = await SIYAJ_API.request("/api/fetch-comments", { url: normalizedUrl, sid: currentSessionId }, "POST");
+                var extractedLines = [];
+                if (res.ok && res.data && Array.isArray(res.data.comments)) {
+                    extractedLines = res.data.comments.map(function (c) { return String(c || "").trim(); }).filter(Boolean);
+                }
+
+                if (extractedLines.length > 0) {
+                    var joined = extractedLines.join("\n");
+                    commentsBox.value = joined;
+                    updateLiveCommentsCounter();
+                    totalScansCount++;
+                    try { localStorage.setItem("siyaj_pr_scans", String(totalScansCount)); } catch (e) {}
+                    runAnalysis(joined, orgLabel);
+                    switchTab("sorted");
+                } else {
+                    var existing = commentsBox.value.trim();
+                    if (existing) {
+                        totalScansCount++;
+                        try { localStorage.setItem("siyaj_pr_scans", String(totalScansCount)); } catch (e) {}
+                        runAnalysis(existing, orgLabel);
+                        switchTab("sorted");
+                    } else {
+                        commentsBox.focus();
+                        var g = document.getElementById("browserExtractorGuide");
+                        if (g) {
+                            g.classList.remove("hidden");
+                            var l = document.getElementById("siyajBookmarkletLink");
+                            if (l) l.href = getBookmarkletCode();
+                        }
+                        alert("تم ضبط رابط (" + orgLabel + "). الصق التعليقات في المربع أو استخدم أداة السحب المباشر ⚡.");
+                    }
+                }
+            } catch (err) {
+                var existingFallback = commentsBox.value.trim();
+                if (existingFallback) {
+                    runAnalysis(existingFallback, orgLabel);
+                    switchTab("sorted");
+                } else {
+                    alert("يمكنك لصق التعليقات مباشرة في المربع والضغط على فرز الكل الآن.");
+                }
+            } finally {
+                if (fetchBtn) {
+                    fetchBtn.disabled = false;
+                    fetchBtn.textContent = prevBtnText || "رصد الرابط وفرز التعليقات ←";
+                }
+            }
         }
-        return;
-    }
+[10/12/2026 20:34] Tissemlal Abderrazak: function assessReputationThreat(line) {
+            var lower = line.toLowerCase();
+            var criticalRules = [
+                { pattern: /نصب|احتيال|سرقة|تلاعب|كذب|وهمي|اختلاس|رشوة|فساد/, reason: "اتهام بالنصب أو التلاعب والفساد", weight: 10 },
+                { pattern: /مقاطعة|قاطعوا|فضيحة|كارثة|حسبي الله|استهتار|مهزلة|فاشل|فاشلة/, reason: "تشهير أو دعوة للمقاطعة وفقدان الثقة", weight: 9 },
+                { pattern: /اختراق|تسريب|بياناتنا|حسابات|أموال|تحويلات|مقطوعة|توقفت|متوقفة|عطب/, reason: "مساس بالموثوقية التقنية والمالية", weight: 8 },
+                { pattern: /شكوى|قضاء|محكمة|الشرطة|الدرك|حماية المستهلك|الوزارة|الرقابة/, reason: "تلويح بتصعيد قانوني أو رقابي", weight: 9 },
+                { pattern: /لا أحد يرد|غائبة|غياب|غضب|استياء|تأخر كبير|عاجز/, reason: "إضرار بالصورة الذهنية وخدمة الجمهور", weight: 6 }
+            ];
 
-    failedAttempts = 0;
-    if (notice) notice.classList.add("hidden");
-    currentRole = "admin";
-    currentSessionId = generateSessionToken();
-    currentSessionOrgName = "إدارة سِياج";
-    resetCurrentSessionData();
-    enterDashboard(name, true);
-    startIdleProtection();
-}
+            var maxWeight = 0;
+            var reasons = [];
+            criticalRules.forEach(function (r) {
+                if (r.pattern.test(lower)) {
+                    reasons.push(r.reason);
+                    if (r.weight > maxWeight) maxWeight = r.weight;
+                }
+            });
 
-function updateAdminPin() {
-    var pinEl = document.getElementById("newAdminPinInput");
-    var newPin = pinEl ? pinEl.value.trim() : "";
-    if (newPin.length < 4) { alert("يرجى إدخال رمز سري من 4 رموز على الأقل."); return; }
-    try { localStorage.setItem("siyaj_pr_admin_hash", hashPinSync(newPin)); } catch (e) {}
-    if (pinEl) pinEl.value = "";
-    alert("تم تحديث الرمز السري للمدير بنجاح!");
-}
+            return {
+                isCritical: maxWeight >= 6,
+                score: maxWeight,
+                reason: reasons.length > 0 ? reasons.join(" • ") : ""
+            };
+        }
+
+        function classifyComments(text) {
+            var negKeywords = defaultNegKeywords.concat(customLexicon.neg || []);
+            var posKeywords = defaultPosKeywords.concat(customLexicon.pos || []);
+
+            var lines = text.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(function (l) { return l.length > 0; });
+            var positiveList = [];
+            var negativeList = [];
+            var neutralList = [];
+            var reputationThreats = [];
+
+            lines.forEach(function (line) {
+                var pScore = 0;
+                var nScore = 0;
+                var lowerLine = line.toLowerCase();
+                posKeywords.forEach(function (w) { if (lowerLine.indexOf(String(w).toLowerCase()) !== -1) pScore++; });
+                negKeywords.forEach(function (w) { if (lowerLine.indexOf(String(w).toLowerCase()) !== -1) nScore++; });
+
+                var threat = assessReputationThreat(line);
+                if (threat.isCritical) nScore += 2;
+
+                var exactComment = sanitizeText(line);
+                if (nScore > pScore) {
+                    negativeList.push({ text: exactComment, isCritical: threat.isCritical, reason: threat.reason, score: threat.score });
+                    if (threat.isCritical) {
+                        reputationThreats.push({ text: exactComment, reason: threat.reason, score: threat.score });
+                    }
+                } else if (pScore > nScore) {
+                    positiveList.push(exactComment);
+                } else {
+                    neutralList.push(exactComment);
+                }
+            });
+
+            reputationThreats.sort(function (a, b) { return b.score - a.score; });
+
+            return { positiveList: positiveList, negativeList: negativeList, neutralList: neutralList, reputationThreats: reputationThreats, total: lines.length };
+        }
+
+        function buildTailoredCrisisPlan(negativeList, positiveList, orgLabel) {
+            var joinedNeg = negativeList.join(" ");
+            var strategies = [];
+
+            if (/توقف|متوقف|عطب|نظام|منصة|تتبع|تطبيق|موقع|الصوت|جودة/.test(joinedNeg)) {
+                strategies.push({
+                    title: "1. خطة الاحتواء التقني والشفافية المباشرة (خلال 45 دقيقة)",
+                    badge: "معالجة الخلل التشغيلي",
+                    steps: [
+                        "نشر بطاقة حالة تقنية حيّة في أعلى الصفحة توضح السبب الدقيق للعطب والوقت المتوقع للإصلاح.",
+                        "تقديم بديل فوري مؤقت للجمهور المتضرر يكمّل النقص المسجّل في التعليقات."
+                    ]
+                });
+            }
+[10/12/2026 20:34] Tissemlal Abderrazak: if (/لا أحد يرد|الرد|الرسائل|الخاص|الزبائن|تأخر|تأخرت|استفسارات/.test(joinedNeg)) {
+                strategies.push({
+                    title: "2. تكتيك كسر حاجز الصمت والاستجابة الفردية (خلال 3 ساعات)",
+                    badge: "استجابة فردية ذكية",
+                    steps: [
+                        "الرد العلني تحت كل تعليق سلبي بصيغة شخصية باسم صاحبه مع تحديد موعد واضح للمعالجة.",
+                        "تثبيت منشور يضم أكثر 5 أسئلة تكررت في التعليقات مع إجاباتها الواضحة."
+                    ]
+                });
+            }
+
+            if (strategies.length === 0) {
+                strategies.push({
+                    title: "1. بروتوكول الانعطاف الاتصالي السريع (أول 6 ساعات)",
+                    badge: "احتواء استباقي",
+                    steps: [
+                        "حصر النقاط السلبية الـ (" + negativeList.length + ") في قائمة علنية توضح خطة المعالجة.",
+                        "إبراز التعليقات الإيجابية الـ (" + positiveList.length + ") لتعزيز الثقة."
+                    ]
+                });
+            }
+
+            strategies.push({
+                title: "المرحلة الختامية: مؤشر التعافي وإغلاق ملف الأزمة (بعد 24 ساعة)",
+                badge: "تثبيت السمعة",
+                steps: [
+                    "نشر تحديث ختامي يوثّق حل المشكلات التي أثارها الجمهور في التعليقات السابقة.",
+                    "إعادة رصد التعليقات الجديدة للتأكد من انخفاض النبرة السلبية."
+                ]
+            });
+
+            var html = '<div style="padding:10px;border-radius:10px;background:rgba(16,185,129,0.14);color:#6ee7b7;display:flex;justify-content:space-between;font-size:11px;font-weight:800;margin-bottom:8px;">' +
+                '<span>خطة سِياج المخصصة لمعالجة (' + negativeList.length + ') سلبيات في (' + orgLabel + ')</span>' +
+                '<span id="activePlanTag" style="padding:2px 7px;border-radius:6px;background:#10b981;color:#052e16;">سِياج</span>' +
+            '</div>';
+
+            strategies.forEach(function (st) {
+                html += '<div style="padding:10px 12px;border-radius:10px;background:rgba(0,0,0,0.38);border:1px solid rgba(245,188,11,0.22);margin-bottom:8px;">' +
+                    '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;">' +
+                        '<h4 style="margin:0;color:#fcd34d;font-size:12px;">' + st.title + '</h4>' +
+                        '<span style="font-size:10px;padding:2px 7px;border-radius:6px;background:rgba(245,188,11,0.15);color:#fde68a;">' + st.badge + '</span>' +
+                    '</div>' +
+                    st.steps.map(function (s) { return '<p style="margin:3px 0;font-size:11px;line-height:1.6;">• ' + s + '</p>'; }).join("") +
+                '</div>';
+            });
+
+            return html;
+        }
+
+        function formatCleanPct(val) {
+            var rounded = Math.round(val * 10) / 10;
+            return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1);
+        }
+
+        function runAnalysis(comments, orgLabel) {
+            var sorted = classifyComments(comments);
+            var total = Math.max(1, sorted.total);
+            var posRaw = (sorted.positiveList.length / total) * 100;
+            var negRaw = (sorted.negativeList.length / total) * 100;
+            var neuRaw = Math.max(0, 100 - posRaw - negRaw);
+
+            var posPct = formatCleanPct(posRaw);
+            var negPct = formatCleanPct(negRaw);
+            var neuPct = formatCleanPct(neuRaw);
+
+            updateChartValues([Number(posPct), Number(neuPct), Number(negPct)]);
+
+            document.getElementById("posLabel").textContent = posPct + "%";
+            document.getElementById("neuLabel").textContent = neuPct + "%";
+            document.getElementById("negLabel").textContent = negPct + "%";
+[10/12/2026 20:34] Tissemlal Abderrazak: document.getElementById("posCountMini").textContent = sorted.positiveList.length;
+            document.getElementById("neuCountMini").textContent = sorted.neutralList.length;
+            document.getElementById("negCountMini").textContent = sorted.negativeList.length;
+            document.getElementById("positiveScore").textContent = posPct + "%";
+            document.getElementById("sortedCountBadge").textContent = sorted.total;
+            document.getElementById("statusTag").textContent = "اكتمل الفرز";
+
+            var centerPctEl = document.getElementById("chartCenterPct");
+            var centerDirEl = document.getElementById("chartCenterDir");
+            var leaningBanner = document.getElementById("leaningBanner");
+
+            if (sorted.negativeList.length > sorted.positiveList.length) {
+                centerPctEl.textContent = negPct + "%";
+                centerPctEl.style.color = "#fb7185";
+                centerDirEl.textContent = "يميل نحو السلبية";
+                leaningBanner.textContent = "تميل الكفة نحو السلبية بنسبة " + negPct + "% (" + sorted.negativeList.length + " من أصل " + sorted.total + " تعليق)";
+                leaningBanner.style.background = "rgba(244, 63, 94, 0.14)";
+                leaningBanner.style.borderColor = "rgba(251, 113, 133, 0.38)";
+                leaningBanner.style.color = "#fda4af";
+            } else if (sorted.positiveList.length > sorted.negativeList.length) {
+                centerPctEl.textContent = posPct + "%";
+                centerPctEl.style.color = "#34d399";
+                centerDirEl.textContent = "يميل نحو الإيجابية";
+                leaningBanner.textContent = "تميل الكفة نحو الإيجابية بنسبة " + posPct + "% (" + sorted.positiveList.length + " من أصل " + sorted.total + " تعليق)";
+                leaningBanner.style.background = "rgba(16, 185, 129, 0.14)";
+                leaningBanner.style.borderColor = "rgba(52, 211, 153, 0.38)";
+                leaningBanner.style.color = "#6ee7b7";
+            } else {
+                centerPctEl.textContent = posPct + "%";
+                centerPctEl.style.color = "#fbbf24";
+                centerDirEl.textContent = "تعادل بين الجانبين";
+                leaningBanner.textContent = "توازن متساوٍ: " + posPct + "% إيجابي مقابل " + negPct + "% سلبي";
+                leaningBanner.style.background = "rgba(245, 188, 11, 0.12)";
+                leaningBanner.style.borderColor = "rgba(245, 188, 11, 0.35)";
+                leaningBanner.style.color = "#fcd34d";
+            }
+
+            var crisisEl = document.getElementById("crisisLevel");
+            var badgeEl = document.getElementById("reputationBadge");
+            var toneEl = document.getElementById("dominantTone");
+
+            var diagnosis = "";
+            var pressRelease = "";
+
+            if (sorted.reputationThreats.length > 0 || sorted.negativeList.length > sorted.positiveList.length) {
+                crisisEl.textContent = sorted.reputationThreats.length > 0 ? "حرج (" + sorted.reputationThreats.length + " تهديد)" : "مرتفع";
+                crisisEl.setAttribute("style", "font-size:17px;font-weight:800;color:#fb7185;");
+                badgeEl.textContent = "تدخل فوري";
+                toneEl.textContent = sorted.reputationThreats.length > 0 ? "تمس بسمعة المؤسسة" : "غاضبة ومنتقدة";
+                diagnosis = "رصدت منظومة سِياج في (" + orgLabel + ") " + sorted.negativeList.length + " تعليقات سلبية، منها (" + sorted.reputationThreats.length + ") تعليقات شديدة المساس بسمعة المؤسسة.";
+                pressRelease = "بيان توضيحي عاجل صادر عن خلية الإعلام والاتصال (" + orgLabel + ")\n\n" + pressTemplate;
+            } else {
+                crisisEl.textContent = "منخفض / مستقر";
+                crisisEl.setAttribute("style", "font-size:17px;font-weight:800;color:#34d399;");
+[10/12/2026 20:34] Tissemlal Abderrazak: badgeEl.textContent = "سمعة مستقرة";
+                toneEl.textContent = "إيجابية ومستقرة";
+                diagnosis = "تم فرز " + sorted.positiveList.length + " تعليقات إيجابية و" + sorted.negativeList.length + " تعليقات سلبية في (" + orgLabel + ")، دون رصد تهديدات خطيرة.";
+                pressRelease = "بيان إعلامي صادر عن خلية الإعلام والاتصال (" + orgLabel + ")\n\n" + pressTemplate;
+            }
+
+            var threatsHtml = "";
+            if (sorted.reputationThreats.length > 0) {
+                threatsHtml += '<div style="padding:11px;border-radius:12px;background:rgba(136,19,55,0.32);border:1.5px solid rgba(244,63,94,0.65);margin-bottom:10px;">';
+                threatsHtml += '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;">';
+                threatsHtml += '<h4 style="margin:0;color:#fda4af;font-size:12px;">⚠ التعليقات الأكثر مساساً بسمعة المؤسسة (' + sorted.reputationThreats.length + ')</h4>';
+                threatsHtml += '<span style="font-size:10px;padding:2px 8px;border-radius:6px;background:#e11d48;color:#fff;font-weight:800;">أولوية قصوى</span>';
+                threatsHtml += '</div>';
+                sorted.reputationThreats.forEach(function (t, idx) {
+                    threatsHtml += '<div style="margin:5px 0;padding:8px 10px;border-radius:9px;background:rgba(0,0,0,0.5);border-right:3px solid #f43f5e;">';
+                    threatsHtml += '<p style="margin:0 0 4px;font-size:11px;line-height:1.55;color:#fff;">' + (idx + 1) + '. ' + t.text + '</p>';
+                    threatsHtml += '<span style="display:inline-block;font-size:10px;color:#fda4af;background:rgba(244,63,94,0.18);padding:1px 7px;border-radius:5px;">نوع المساس: ' + t.reason + '</span>';
+                    threatsHtml += '</div>';
+                });
+                threatsHtml += '</div>';
+            }
+
+            var sortedHtml = threatsHtml;
+            sortedHtml += '<div class="two-cols" style="align-items:start;">';
+
+            sortedHtml += '<div style="padding:10px;border-radius:12px;background:rgba(16,185,129,0.1);border:1px solid rgba(52,211,153,0.3);">';
+            sortedHtml += '<h4 style="margin:0 0 6px;color:#6ee7b7;font-size:12px;border-bottom:1px solid rgba(52,211,153,0.2);padding-bottom:4px;">الإيجابية (' + sorted.positiveList.length + ')</h4>';
+            if (sorted.positiveList.length === 0) {
+                sortedHtml += '<p style="margin:0;font-size:11px;opacity:0.65;">لا توجد تعليقات إيجابية.</p>';
+            } else {
+                sorted.positiveList.forEach(function (item) {
+                    sortedHtml += '<p style="margin:4px 0;padding:7px 9px;border-radius:8px;background:rgba(0,0,0,0.38);line-height:1.55;font-size:11px;">' + item + '</p>';
+                });
+            }
+            sortedHtml += '</div>';
+
+            sortedHtml += '<div style="padding:10px;border-radius:12px;background:rgba(244,63,94,0.1);border:1px solid rgba(251,113,133,0.3);">';
+            sortedHtml += '<h4 style="margin:0 0 6px;color:#fda4af;font-size:12px;border-bottom:1px solid rgba(251,113,133,0.2);padding-bottom:4px;">السلبية (' + sorted.negativeList.length + ')</h4>';
+            if (sorted.negativeList.length === 0) {
+                sortedHtml += '<p style="margin:0;font-size:11px;opacity:0.65;">لا توجد تعليقات سلبية.</p>';
+            } else {
+                sorted.negativeList.forEach(function (item) {
+                    var borderStyle = item.isCritical ? "border-right:3px solid #f43f5e;background:rgba(136,19,55,0.28);" : "background:rgba(0,0,0,0.38);";
+                    var tagHtml = item.isCritical ? '<span style="display:inline-block;margin-top:4px;font-size:9px;padding:1px 6px;border-radius:4px;background:#e11d48;color:#fff;font-weight:800;">مساس بالسمعة</span>' : '';
+[10/12/2026 20:34] Tissemlal Abderrazak: sortedHtml += '<div style="margin:4px 0;padding:7px 9px;border-radius:8px;' + borderStyle + 'line-height:1.55;font-size:11px;"><p style="margin:0;">' + item.text + '</p>' + tagHtml + '</div>';
+                });
+            }
+            sortedHtml += '</div></div>';
+
+            if (sorted.neutralList.length > 0) {
+                sortedHtml += '<div style="margin-top:8px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);">';
+                sortedHtml += '<h4 style="margin:0 0 4px;font-size:11px;">محايدة / استفسارات (' + sorted.neutralList.length + ')</h4>';
+                sorted.neutralList.forEach(function (item) {
+                    sortedHtml += '<p style="margin:3px 0;font-size:11px;opacity:0.85;">• ' + item + '</p>';
+                });
+                sortedHtml += '</div>';
+            }
+
+            document.getElementById("sortedBox").innerHTML = sortedHtml;
+
+            var negTexts = sorted.negativeList.map(function (n) { return n.text; });
+            document.getElementById("unlockedPlanView").innerHTML = buildTailoredCrisisPlan(negTexts, sorted.positiveList, orgLabel);
+
+            document.getElementById("outputBox").innerHTML =
+                '<div style="padding:9px 11px;border-radius:10px;background:rgba(0,0,0,0.35);display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:11px;font-weight:700;margin-bottom:8px;">' +
+                    '<span>إجمالي: ' + sorted.total + ' | إيجابي: ' + sorted.positiveList.length + ' | سلبي: ' + sorted.negativeList.length + '</span>' +
+                    '<span style="color:#fda4af;">مساس بالسمعة: ' + sorted.reputationThreats.length + '</span>' +
+                '</div>' +
+                threatsHtml +
+                '<div style="padding:10px;border-radius:10px;background:rgba(245,188,11,0.1);border:1px solid rgba(245,188,11,0.25);margin-bottom:8px;">' +
+                    '<h3 style="margin:0 0 4px;color:#fcd34d;font-size:12px;">التشخيص الاتصالي:</h3>' +
+                    '<p style="margin:0;font-size:12px;line-height:1.55;">' + diagnosis + '</p>' +
+                '</div>' +
+                '<div style="padding:10px;border-radius:10px;background:rgba(16,185,129,0.1);border:1px solid rgba(52,211,153,0.25);">' +
+                    '<h3 style="margin:0 0 4px;color:#6ee7b7;font-size:12px;">البيان الرسمي المقترح:</h3>' +
+                    '<p style="margin:0;font-size:12px;line-height:1.6;white-space:pre-line;">' + pressRelease + '</p>' +
+                '</div>';
+        }
+
+        function copyReport() {
+            var txt = document.getElementById("outputBox").innerText;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(txt).catch(function () {});
+            }
+            alert("تم نسخ التقرير والبيان الرسمي بنجاح!");
+        }
+
+        function downloadReportTxt() {
+            var fullText = "تقرير منصة سِياج | SIYAJ PR\n====================\n" + document.getElementById("outputBox").innerText + "\n\n====================\nالتعليقات المفروزة:\n" + document.getElementById("sortedBox").innerText;
+            var blob = new Blob(["\uFEFF" + fullText], { type: "text/plain;charset=utf-8" });
+            var link = document.createElement("a");
+            link.href = URL.createObjectURL(blob);
+            link.download = "تقرير_سياج_" + (currentSessionOrgName || "المؤسسة") + ".txt";
+            link.click();
+        }
+
+        function getRawExtractorSnippet() {
+            return "(function(){var q=['#content-text','[data-e2e=\"comment-level-1\"]','[data-e2e=\"comment-item\"] p','[data-e2e=\"comment-text\"]','div[role=\"article\"] div[dir=\"auto\"]','ul li span[dir=\"auto\"]','.comment-text','.comment-body','.comment-content'];var out=[],seen={};for(var i=0;i<q.length;i++){try{var els=document.querySelectorAll(q[i]);for(var j=0;j<els.length;j++){var t=(els[j].innerTextels[j].textContent'').replace(/\\s+/g,'
+[10/12/2026 20:34] Tissemlal Abderrazak: ').trim();if(t.length>=2&&t.length<=600&&!seen[t]){seen[t]=1;out.push(t);}}}catch(e){}}if(!out.length){alert('افتح التعليقات أولاً ثم أعد المحاولة.');return;}var txt=out.join('\\n');if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).catch(function(){});}alert('تم نسخ '+out.length+' تعليقاً! الصقها في منصة سِياج.');})();";
+        }
+
+        function getBookmarkletCode() {
+            return "javascript:" + encodeURIComponent(getRawExtractorSnippet());
+        }
+
+        function copyBrowserExtractorScript() {
+            var code = getRawExtractorSnippet();
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(code).catch(function () {});
+            }
+            var box = document.getElementById("manualSnippetPreviewBox");
+            var inp = document.getElementById("manualSnippetInput");
+            if (box && inp) {
+                box.classList.remove("hidden");
+                inp.value = code;
+                inp.focus();
+                inp.select();
+            }
+            alert("تم نسخ كود السحب الفوري! الصقه في Console المتصفح داخل صفحة المنشور المفتوحة.");
+        }
+
+        function selectManualSnippetInput() {
+            var inp = document.getElementById("manualSnippetInput");
+            if (!inp) return;
+            inp.value = getRawExtractorSnippet();
+            inp.focus();
+            inp.select();
+        }
+
+        function toggleBrowserExtractorGuide() {
+            var el = document.getElementById("browserExtractorGuide");
+            if (!el) return;
+            el.classList.toggle("hidden");
+            var link = document.getElementById("siyajBookmarkletLink");
+            if (link) link.href = getBookmarkletCode();
+        }
+
+        function applySavedSettingsOnLoad() {
+            var tplInput = document.getElementById("adminPressTemplateInput");
+            var maintToggle = document.getElementById("maintenanceToggle");
+            if (tplInput) tplInput.value = pressTemplate;
+            if (maintToggle) maintToggle.checked = maintenanceMode;
+            var apiInp = document.getElementById("backendApiUrlInput");
+            if (apiInp) apiInp.value = SIYAJ_API.getBaseUrl();
+            updateCustomLexiconCountLabel();
+
+            if (maintenanceMode && currentRole !== "admin") {
+                document.getElementById("authGateScreen").classList.add("hidden");
+                document.getElementById("maintenanceScreen").classList.remove("hidden");
+            }
+        }
+
+        applySavedSettingsOnLoad();
+    </script>
+</body>
+</html>
